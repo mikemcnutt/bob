@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Movie Marquee with Dynamic Overlay</title>
+  <title>Module Overview</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Cinzel:wght@700&family=Source+Sans+3:wght@400;700&display=swap');
 
     * {
       box-sizing: border-box;
@@ -13,20 +13,28 @@
       padding: 0;
     }
 
-    body {
-      background: #000;
-      font-family: 'Orbitron', sans-serif;
+    #advanced-css-theater {
+      width: 100%;
+      min-height: 800px;
+      background-color: #0b141e;
+      background-image: radial-gradient(ellipse at 50% 35%,
+        #1a2c38 0%, #111e29 40%, #0b141e 68%, #060b12 100%);
+      font-family: 'Source Sans 3', system-ui, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding-top: 40px;
-      padding-left: 10px;
-      padding-right: 10px;
+      padding-top: 20px;
+    }
+
+    #main-title,
+    .marquee-heading {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
     }
 
     h1 {
       color: #00ffff;
-      margin-bottom: 30px;
+      margin-bottom: 15px;
       text-align: center;
     }
 
@@ -39,82 +47,286 @@
       font-weight: normal;
     }
 
-    .marquee-wrapper {
-      width: 100%;
+    .marquee-heading {
+      --bulbs: radial-gradient(circle, #e5ffff 0 1.5px, #00ffff 2px, #00ffff55 3px, transparent 5px);
+      width: calc(100% - 20px);
       max-width: 860px;
-      min-height: 150px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 20px;
-      box-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
-      border: 5px solid #00ffff;
+      margin-bottom: 12px;
+      padding: 1.15rem 1.5rem;
+      border: 2px solid #3ce9ef;
+      border-radius: 14px;
+      background:
+        var(--bulbs) top 2px center / 20px 14px repeat-x,
+        var(--bulbs) bottom 2px center / 20px 14px repeat-x,
+        linear-gradient(#26323a, #0b141a 22%, #060d12 78%, #26323a);
+      box-shadow: 0 0 22px #00ffff55, inset 0 0 0 3px #071419;
+      color: #99fbff;
+      font-size: clamp(1.2rem, 4vw, 2rem);
+      letter-spacing: .16em;
+      text-shadow: 0 0 8px #00ffff88;
+      text-transform: uppercase;
+    }
+
+    .marquee-wrapper {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: calc(100% - 20px);
+      max-width: 860px;
+      padding: 16px;
+      margin-bottom: 20px;
+      border: 4px solid #00ffff;
       border-radius: 12px;
       background: #111;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
+      box-shadow: 0 0 30px #00ffff44;
     }
 
     .movie-title {
-      flex: 1 1 45%;
-      margin: 10px;
-      text-align: center;
-      background: rgba(0, 0, 0, 0.6);
-      color: #00ffff;
-      border: 2px solid #00ffff;
-      padding: 10px;
-      font-size: 1.2em;
-      text-shadow: 0 0 8px #00ffff;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      align-items: end;
+      width: 100%;
+      min-height: 170px;
+      aspect-ratio: 3 / 4;
+      border: 2px solid var(--poster-accent);
       border-radius: 8px;
-      transition: transform 0.3s ease;
+      background: #101322;
+      color: #fff;
+      font: 600 clamp(.9rem, 2vw, 1.15rem)/1.3 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      text-align: center;
+      overflow: hidden;
       cursor: pointer;
     }
 
-    .movie-title:hover {
-      transform: scale(1.05);
+    .marquee-wrapper[hidden] {
+      display: none;
     }
 
-    .background {
-      position: relative;
+    .coming-soon-posters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 440px;
+      border-color: #ffc473;
+      box-shadow: 0 0 22px #ffc47333;
+    }
+
+    .marquee-heading.is-current {
+      --bulbs: radial-gradient(circle, #fffdf5 0 1.5px, #fff1d6 2px, #fff1d670 3px, transparent 5px);
+      color: #fff7e8;
+      text-shadow: 0 0 8px #fff1d680;
+      box-shadow: 0 0 18px #fff1d633, inset 0 0 0 3px #071419;
+    }
+
+    .marquee-toggle {
+      width: auto;
+      min-height: 44px;
+      padding: .7rem 1.35rem;
+      border-color: #dba85d;
+      font-size: .95rem;
+      cursor: pointer;
+    }
+
+    .marquee-toggle:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .poster-art {
+      position: absolute;
+      inset: 0;
       width: 100%;
-      max-width: 860px;
-      height: 643px;
-      background: url("background2.png") no-repeat center center;
-      background-size: cover;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .movie-title::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(0deg, #05060c 0%, #05060cef 20%, transparent 64%);
+      pointer-events: none;
+    }
+
+    .movie-title span {
+      padding: .8rem .4rem;
+      text-shadow: 0 2px 4px #000;
+    }
+
+    .poster-overview { --poster-accent: #52f0fa; }
+    .poster-matters { --poster-accent: #ffc473; }
+    .poster-activities { --poster-accent: #f48cdd; }
+    .poster-competency { --poster-accent: #aef488; }
+
+    .movie-title:hover,
+    .movie-title[aria-pressed="true"] {
+      box-shadow: inset 0 0 0 2px var(--poster-accent), 0 0 12px var(--poster-accent);
+    }
+
+    .movie-title .poster-selected {
+      display: none;
+      position: absolute;
+      inset: .4rem auto auto .4rem;
+      padding: .15rem .45rem;
+      border: 2px solid var(--poster-accent);
+      border-radius: 4px;
+      background: #0b141e;
+      color: #fff;
+      font-size: .875rem;
+      text-shadow: none;
+    }
+
+    .movie-title[aria-pressed="true"] .poster-selected {
+      display: block;
+    }
+
+    .theater {
+      --valance-height: clamp(3rem, 4vw, 3.5rem);
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      padding: calc(var(--valance-height) + clamp(1rem, 2.5%, 2rem)) clamp(1rem, 9%, 5rem)
+        max(3.5rem, 16%);
       overflow: hidden;
-      margin-left: 10px;
-      margin-right: 10px;
+      background: #111820 url("https://elearning.kctcs.edu/bbcswebdav/xid-632566284_4")
+        no-repeat center / 100% 100%;
+    }
+
+    .theater::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      height: var(--valance-height);
+      box-sizing: border-box;
+      pointer-events: none;
+      border-top: 3px solid #223645;
+      border-bottom: 2px solid #365367;
+      background:
+        linear-gradient(180deg, #02070cbb, transparent 30%, #02070c55 76%, #02070cef),
+        repeating-linear-gradient(92deg,
+          #030910 0, #0a1926 5px, #22465c 10px,
+          #19374b 14px, #07121d 20px, #030910 25px);
+      box-shadow: 0 6px 14px #000b;
+    }
+
+    .theater-seats {
+      position: absolute;
+      z-index: 2;
+      inset: auto 0 0;
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
     }
 
     .overlay {
-      position: absolute;
-      top: 90px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80%;
-      height: 240px;
-      overflow-y: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      pointer-events: auto;
-      max-width: 570px;
-      background: black;
-      color:white;
-      border: 0;
-      padding: 10px;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 700px;
+      margin-inline: auto;
+      height: clamp(15rem, 36vw, 23rem);
+      overflow: auto;
+      overflow-wrap: anywhere;
+      background: #000;
+      border: 2px solid #56636e;
+      border-radius: 4px;
+      box-shadow: 0 0 20px #000;
+      color: #fff;
+      padding: clamp(.75rem, 2.5vw, 1.5rem);
     }
 
-    .overlay::-webkit-scrollbar {
-      display: none;
+    .screen-status {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .screen-link {
+      position: absolute;
+      z-index: 3;
+      inset-block-start: var(--valance-height);
+      inset-inline-end: clamp(.5rem, 2vw, 1.25rem);
+      transform: translateY(calc(-50% - var(--valance-height) / 2));
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding-inline: .75rem;
+      border-radius: 6px;
+      background: #0b141e;
+      color: #99fbff;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+
+    .screen-link:not(:focus) {
+      width: 1px;
+      min-height: 0;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .scroll-control {
+      margin-bottom: 12px;
+      padding: 8px 14px;
+      min-height: 44px;
+      border: 2px solid #00ffff;
+      border-radius: 8px;
+      background: #111;
+      color: #00ffff;
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .movie-title:focus-visible,
+    .scroll-control:focus-visible,
+    .screen-link:focus-visible,
+    .overlay:focus-visible {
+      outline: 3px solid #00ffff;
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .movie-title { transition: none; }
     }
 
     .scrolling-wrapper {
       position: relative;
-      height: 100%;
+      min-height: 100%;
+      height: auto;
     }
 
     .scrolling-text {
       position: relative;
+    }
+
+    .theater-welcome {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(.5rem, 3vw, 1.5rem);
+    }
+
+    .welcome-popcorn {
+      flex: 0 0 auto;
+      width: clamp(6rem, 22%, 9rem);
+      height: auto;
+    }
+
+    @media (max-width: 480px) {
+      .theater-welcome {
+        flex-direction: column;
+        text-align: center;
+      }
     }
 
     .scrolling-text p {
@@ -122,68 +334,216 @@
       font-size: 16px;
       line-height: 1.5;
       color: white;
-      font-family: sans-serif;
-      color:white;
-      padding:5;
-    }
-
-    .static-content {
-      display: none;
-      width: 100%;
-      max-width: 860px;
-      background: white;
-      color: black;
-      padding: 20px;
-      border: 5px solid #00ffff;
-      border-radius: 12px;
-      font-family: sans-serif;
-      margin-top: 20px;
-      margin-left: 10px;
-      margin-right: 10px;
-      margin-bottom: 20px;
     }
 
     @media (max-width: 768px) {
       .marquee-wrapper {
-        flex-direction: column;
-        align-items: stretch;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .background {
-        display: none;
-      }
+      .movie-title { aspect-ratio: 4 / 3; min-height: 110px; }
 
-      .static-content {
-        display: block;
+      .theater {
+        padding-inline: clamp(.75rem, 5%, 2rem);
       }
     }
+    html,
+    .overlay {
+      scrollbar-width: thin;
+      scrollbar-color: #00ffff #111b21;
+    }
+
+    @supports not (scrollbar-color: auto) {
+      html::-webkit-scrollbar,
+      .overlay::-webkit-scrollbar { width: 7px; height: 7px; }
+
+      html::-webkit-scrollbar-track,
+      .overlay::-webkit-scrollbar-track { background: #111b21; }
+
+      html::-webkit-scrollbar-thumb,
+      .overlay::-webkit-scrollbar-thumb {
+        border: 1px solid #111b21;
+        border-radius: 999px;
+        background: #00ffff;
+      }
+    }
+
+    @media (forced-colors: active) {
+      html,
+      .overlay { scrollbar-color: auto; }
+
+      .movie-title .poster-selected {
+        border-color: ButtonText;
+        background: ButtonFace;
+        color: ButtonText;
+      }
+    }
+
   </style>
 </head>
 <body>
-  <h1 id="main-title">Module 14 - Advanced CSS</h1>
-  <div class="marquee-wrapper" role="navigation" aria-label="Module Navigation">
-    <div class="movie-title" role="button" tabindex="0" aria-label="Module Overview" onclick="loadText('overview')" onkeydown="if(event.key === 'Enter' || event.key === ' ') loadText('overview')">Module Overview</div>
-    <div class="movie-title" role="button" tabindex="0" aria-label="Why It Matters" onclick="loadText('matters')" onkeydown="if(event.key === 'Enter' || event.key === ' ') loadText('matters')">Why It Matters</div>
-    <div class="movie-title" role="button" tabindex="0" aria-label="Module Activities" onclick="loadText('activities')" onkeydown="if(event.key === 'Enter' || event.key === ' ') loadText('activities')">Module Activities</div>
-    <div class="movie-title" role="button" tabindex="0" aria-label="Demonstrate Competency" onclick="loadText('competency')" onkeydown="if(event.key === 'Enter' || event.key === ' ') loadText('competency')">Demonstrate Competency</div>
-  </div>
+  <main id="advanced-css-theater" aria-labelledby="main-title">
+    <h1 id="main-title">Module 14 - Advanced CSS Theater</h1>
+    <h2 class="marquee-heading is-current" id="now-showing">Now Showing</h2>
+    <div class="marquee-wrapper" id="current-posters" role="navigation" aria-labelledby="now-showing">
+      <button class="movie-title poster-overview" type="button" data-section="overview" aria-pressed="false">
+      <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="overview-glow"><stop stop-color="#44dcea" stop-opacity=".72"/><stop offset="1" stop-color="#44dcea" stop-opacity="0"/></radialGradient></defs>
+        <rect width="240" height="320" fill="#0a1222"/>
+        <circle cx="27" cy="157" r="1.5" fill="#d7ffff" opacity="0.9"/><circle cx="134" cy="63" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="65" cy="74" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="168" cy="115" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="175" cy="101" r="1" fill="#d7ffff" opacity="0.35"/><circle cx="67" cy="57" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="206" cy="66" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="161" cy="132" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="141" cy="170" r="1.5" fill="#d7ffff" opacity="0.65"/><circle cx="42" cy="2" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="31" cy="152" r="1" fill="#d7ffff" opacity="0.35"/><circle cx="21" cy="70" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="103" cy="149" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="24" cy="164" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="148" cy="150" r="1.5" fill="#d7ffff" opacity="0.9"/><circle cx="93" cy="46" r="0.6" fill="#d7ffff" opacity="0.9"/><circle cx="223" cy="124" r="1.5" fill="#d7ffff" opacity="0.9"/><circle cx="49" cy="69" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="55" cy="124" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="65" cy="26" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="71" cy="71" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="41" cy="189" r="1" fill="#d7ffff" opacity="0.35"/><circle cx="175" cy="134" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="108" cy="122" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="136" cy="98" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="124" cy="117" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="152" cy="24" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="100" cy="60" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="125" cy="17" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="125" cy="180" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="112" cy="4" r="1.5" fill="#d7ffff" opacity="0.65"/><circle cx="108" cy="5" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="145" cy="94" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="91" cy="77" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="10" cy="160" r="1.5" fill="#d7ffff" opacity="0.65"/><circle cx="204" cy="65" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="25" cy="8" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="6" cy="0" r="1.5" fill="#d7ffff" opacity="0.9"/><circle cx="72" cy="133" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="29" cy="8" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="0" cy="58" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="67" cy="46" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="154" cy="174" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="184" cy="194" r="1" fill="#d7ffff" opacity="0.35"/><circle cx="143" cy="152" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="130" cy="165" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="125" cy="98" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="139" cy="141" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="234" cy="156" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="164" cy="109" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="22" cy="67" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="51" cy="13" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="54" cy="66" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="32" cy="139" r="1" fill="#d7ffff" opacity="0.35"/><circle cx="200" cy="27" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="94" cy="138" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="32" cy="113" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="37" cy="185" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="4" cy="171" r="0.6" fill="#d7ffff" opacity="0.9"/><circle cx="220" cy="168" r="1" fill="#d7ffff" opacity="0.9"/><circle cx="168" cy="142" r="1.5" fill="#d7ffff" opacity="0.35"/><circle cx="147" cy="104" r="1" fill="#d7ffff" opacity="0.65"/><circle cx="120" cy="82" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="15" cy="174" r="1.5" fill="#d7ffff" opacity="0.9"/><circle cx="138" cy="24" r="0.6" fill="#d7ffff" opacity="0.65"/><circle cx="214" cy="29" r="0.6" fill="#d7ffff" opacity="0.9"/><circle cx="238" cy="43" r="0.6" fill="#d7ffff" opacity="0.35"/><circle cx="203" cy="173" r="1" fill="#d7ffff" opacity="0.35"/>
+  <circle cx="120" cy="112" r="79" fill="url(#overview-glow)"/>
+  <circle cx="120" cy="112" r="50" fill="#071825" stroke="#7bf9ff" stroke-width="2"/>
+  <ellipse cx="120" cy="112" rx="88" ry="17" transform="rotate(-24 120 112)" fill="none" stroke="#7bf9ff" stroke-width="3"/>
+  <path d="M0 224 45 184 74 198 119 163 154 185 205 162 240 188V320H0Z" fill="#142d42"/>
+  <path d="M0 242 51 216 102 231 152 198 240 230V320H0Z" fill="#070d1b"/>
+  <path d="m106 178 14-41 14 41-14-8z" fill="#e0ffff"/><path d="m116 172 4 24 4-24" fill="#4ff6ff"/>
+      </svg>
+      <span>Module Overview</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span></button>
+      <button class="movie-title poster-matters" type="button" data-section="matters" aria-pressed="false">
+      <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="matters-glow"><stop stop-color="#ffab63" stop-opacity=".72"/><stop offset="1" stop-color="#ffab63" stop-opacity="0"/></radialGradient></defs>
+        <rect width="240" height="320" fill="#0a1222"/>
+        <circle cx="120" cy="112" r="94" fill="url(#matters-glow)"/>
+  <circle cx="120" cy="105" r="47" fill="#ffd48a"/>
+  <path d="M0 185 51 124 90 165 141 132 184 158 223 118 240 139V320H0Z" fill="#563749"/>
+  <path d="M0 200 53 178 99 185 150 168 240 197V320H0Z" fill="#221b30"/>
+  <path d="m0 248 107-65h25l108 65v28L126 195h-12L0 276z" fill="#ffb967" opacity=".8"/>
+  <path d="M110 186V95q10-19 20 0v91z" fill="#171427" stroke="#ffdb9a" stroke-width="2"/>
+  <path d="M118 107h4v50h-4z" fill="#ffdb9a"/>
+  <path d="M22 79h32m132 0h32M33 89h12m150 0h12" stroke="#ffe5bc" opacity=".5"/>
+      </svg>
+      <span>Why It Matters</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span></button>
+      <button class="movie-title poster-activities" type="button" data-section="activities" aria-pressed="false">
+      <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><radialGradient id="mission-glow"><stop stop-color="#6b286d"/><stop offset="1" stop-color="#0c1020"/></radialGradient></defs>
+        <rect width="240" height="320" fill="url(#mission-glow)"/>
+        <path d="M30 195h180l28 48H2zm15-105h150v83H45z" fill="#18112c" stroke="#f48cdd" stroke-width="2"/>
+        <path d="M45 108h150M59 123h56v36H59zm69 0h53m-53 13h44m-44 13h38M45 173l-15 22m165-22 15 22M73 215h94" stroke="#ffd0f4" fill="none" stroke-width="2"/>
+        <path d="M21 90V66h28m170 24V66h-28M21 158v24h16m182-24v24h-16" stroke="#f48cdd" fill="none" opacity=".65"/>
+      </svg>
+      <span>Module Activities</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span></button>
+      <button class="movie-title poster-competency" type="button" data-section="competency" aria-pressed="false">
+      <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs><radialGradient id="competency-glow"><stop stop-color="#76de9d" stop-opacity=".72"/><stop offset="1" stop-color="#76de9d" stop-opacity="0"/></radialGradient></defs>
+        <rect width="240" height="320" fill="#0a1222"/>
+        <circle cx="120" cy="109" r="100" fill="url(#competency-glow)"/>
+  <path d="M0 204h240M0 220h240M0 244h240M0 279h240M8 290l98-98m126 98-98-98m-75 97 55-97m69 97-55-97" fill="none" stroke="#62d6a1" opacity=".36"/>
+  <path d="M120 48 174 80v70l-54 33-54-33V80z" fill="#102c2c" stroke="#b4ffbd" stroke-width="3"/>
+  <path d="m120 62 42 25v56l-42 26-42-26V87z" fill="none" stroke="#62d6a1"/>
+  <path d="m120 76 9 30 31 1-25 19 9 30-24-18-24 18 9-30-25-19 31-1z" fill="#b4ffbd"/>
+  <path d="M66 96H24l-7-8m157 8h42l7-8M66 133H33l-16 15m157-15h33l16 15" stroke="#9afeb2" fill="none" opacity=".7"/>
+      </svg>
+      <span>Demonstrate Competency</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span></button>
+    </div>
 
-  <div class="background" role="region" aria-labelledby="main-title" aria-live="polite">
-    <div class="overlay">
-      <div class="scrolling-wrapper">
-        <div class="scrolling-text" id="text-content">
-          <p>Welcome! Click on a title above to display its description here. For content that is too long for the screen please hover your mouse over the screen and manuaaly scroll throught the content.</p>
+    <div class="marquee-wrapper coming-soon-posters" id="upcoming-posters" role="group" aria-labelledby="now-showing" hidden>
+      <button class="movie-title poster-matters" type="button" data-section="finalProject" aria-pressed="false">
+        <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="project-glow"><stop stop-color="#945525"/><stop offset="1" stop-color="#0b1020"/></radialGradient></defs>
+          <rect width="240" height="320" fill="url(#project-glow)"/>
+          <path d="m120 42 48 29v129l-48 31-48-31V71zm0 59 48-30m-48 30L72 71m48 30v130M72 106l48 30 48-30m-96 34 48 30 48-30m-96 34 48 30 48-30" fill="#191527" stroke="#ffc473" stroke-width="2"/>
+          <path d="m120 42 48 29-48 30-48-30z" fill="#ffe2aa" stroke="#fff4ce" stroke-width="2"/>
+          <path d="m35 229 37-29m133 29-37-29M120 28V10" stroke="#ffc473" opacity=".55"/>
+        </svg>
+        <span>The Final Project</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span>
+      </button>
+      <button class="movie-title poster-overview" type="button" data-section="endgame" aria-pressed="false">
+        <svg class="poster-art" viewBox="0 0 240 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><radialGradient id="eclipse-glow"><stop stop-color="#59f1ff"/><stop offset="1" stop-color="#0a1020" stop-opacity="0"/></radialGradient></defs>
+          <rect width="240" height="320" fill="#0a1020"/>
+          <circle cx="120" cy="118" r="100" fill="url(#eclipse-glow)"/>
+          <circle cx="120" cy="118" r="53" fill="#080b17" stroke="#7bf6ff" stroke-width="3"/>
+          <path d="M0 218q120-57 240 0v102H0z" fill="#101929" stroke="#3f9aaa" stroke-width="2"/>
+          <path d="M0 191h240m-120-13v26" stroke="#7bf6ff" opacity=".32"/>
+        </svg>
+        <span>Endgame</span>
+        <span class="poster-selected" aria-hidden="true">Selected</span>
+      </button>
+    </div>
+
+    <button type="button" class="marquee-heading marquee-toggle" id="lineup-toggle" aria-controls="current-posters upcoming-posters" hidden>Coming Soon</button>
+
+    <button id="scroll-control" class="scroll-control" type="button" aria-controls="theater-screen" hidden>Pause auto-scroll</button>
+
+    <div class="screen-status" id="screen-status" role="status"></div>
+
+    <div class="theater" role="region" aria-labelledby="main-title">
+      <a class="screen-link" id="screen-link" href="#theater-screen">Skip to theater screen</a>
+      <div class="overlay" id="theater-screen" tabindex="0" role="region" aria-label="Theater screen. Use arrow keys or Page Up and Page Down to scroll.">
+        <div class="scrolling-wrapper">
+          <div class="scrolling-text" id="text-content">
+            <div class="theater-welcome">
+              <p>Welcome to the Advanced CSS Theater! Click on any movie poster above for a free screening!</p>
+              <svg class="welcome-popcorn" viewBox="0 0 160 170" width="160" height="170" aria-hidden="true" focusable="false">
+                <defs>
+                  <clipPath id="popcorn-bucket-clip">
+                    <path d="M17 63h126l-18 91q-45 16-90 0z"/>
+                  </clipPath>
+                  <path id="popcorn-kernel" d="M-11 9c-8-3-9-13-3-17 2-2 5-2 7-1 1-7 11-8 14-2 7-3 13 4 10 10 5 7-1 13-7 12-6 5-15 4-21-2z"/>
+                </defs>
+                <g fill="#fff0ba" stroke="#c69448" stroke-width="2">
+                  <use href="#popcorn-kernel" transform="translate(62 22) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(75 17) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(89 20) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(48 32) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(61 34) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(76 30) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(92 33) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(105 33) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(35 44) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(49 46) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(63 46) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(77 43) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(91 46) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(105 45) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(119 45) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(26 55) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(40 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(54 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(68 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(82 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(96 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(110 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(124 56) scale(.48)"/>
+                  <use href="#popcorn-kernel" transform="translate(135 55) scale(.48)"/>
+                </g>
+                <g clip-path="url(#popcorn-bucket-clip)">
+                  <path fill="#152b44" d="M0 63h160v107H0z"/>
+                  <path fill="#fff2cf" d="M23 63h16l14 102H41zm31 0h17l5 102H64zm35 0h17l-9 102H84zm32 0h16l-18 102h-12z"/>
+                </g>
+                <path d="M17 63h126l-18 91q-45 16-90 0z" fill="none" stroke="#72eaff" stroke-width="2"/>
+                <path d="M17 63h126" stroke="#fff2cf" stroke-width="6" stroke-linecap="round"/>
+                <path d="M53 82h54l-5 48-22 8-22-8z" fill="#e44d26" stroke="#fff2cf" stroke-width="2"/>
+                <path d="M80 86h22l-4 41-18 7z" fill="#f16529"/>
+                <path d="M93 94H67l2 17h17l-1 8-5 2-6-2v-4h-6l1 9 11 4 11-4 2-19H74l-1-5h19z" fill="#fff"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
+      <img class="theater-seats" src="https://elearning.kctcs.edu/bbcswebdav/xid-632566283_4" alt="" width="2172" height="724">
     </div>
-  </div>
-
-  <div class="static-content" id="mobile-content">
-    <p>Welcome! Click on a selection above to display its content here.</p>
-  </div>
+  </main>
 
   <script>
     const texts = {
+      finalProject: `
+        <h2>The Final Project</h2><br>
+        <p><strong>From first draft to final cut.</strong></p>
+        <p>Your final website is about to take shape. Bring together the HTML and CSS skills you've practiced to build a site that has a clear purpose, uses consistent navigation, and meets the specifications listed in the final module.</p>
+        <p>Don't forget to post your site to GitHub and include a video demonstrating the site and explaining some of the coding techniques used to create it.</p>
+      `,
+      endgame: `
+        <h2>Endgame</h2><br>
+        <p><strong>One last showing.</strong></p>
+        <p>Before the credits roll, take a look back at what you can build now. Your final project would look great in a digital portfolio that you could show to potential employers.</p>
+        <p>Give your work a final pass, check Blackboard for any remaining submissions, and save a copy of the work you'd like to revisit or show someone later.</p>
+      `,
       overview: `
         <h2>Module Overview</h2><br>
         <p>Modern websites use a variety of techniques to help make their pages more stylish. This week I have added several videos going over some advanced techniques to demonstrate this. </p><br>
@@ -200,7 +560,7 @@
       activities: `
         <h2>Module Activities</h2><br>
         <ul>
-          <li>Test 4 - This test covers the material from chapters 10-12. Test questions may be in the form of fill in the blank, multiple answer, multiple choice, short answer and/or true/false.</li>
+          <li>Test 4 - This test covers the material from chapters 10-12. The test consists of 25 multiple-choice questions.</li>
           <li>Watch CSS Videos</li>
           <li>Barebones Website Assignment</li>
         </ul>
@@ -220,12 +580,115 @@
       `
     };
 
-    function loadText(key) {
-      const container = document.getElementById('text-content');
-      const mobile = document.getElementById('mobile-content');
-      container.innerHTML = texts[key];
-      mobile.innerHTML = texts[key];
+    const overlay = document.getElementById('theater-screen');
+    const container = document.getElementById('text-content');
+    const scrollControl = document.getElementById('scroll-control');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let autoScrollTimer;
+    let autoScrollDelay;
+    let paused = reducedMotion.matches;
+
+    function canScroll() {
+      return overlay.clientHeight > 0 && overlay.scrollHeight - overlay.clientHeight > 1;
     }
+
+    function stopAutoScroll() {
+      clearInterval(autoScrollTimer);
+      clearTimeout(autoScrollDelay);
+    }
+
+    function updateControl() {
+      scrollControl.hidden = !canScroll();
+      scrollControl.textContent = paused ? 'Resume auto-scroll' : 'Pause auto-scroll';
+    }
+
+    function pauseAutoScroll() {
+      stopAutoScroll();
+      paused = true;
+      updateControl();
+    }
+
+    function startAutoScroll() {
+      stopAutoScroll();
+      updateControl();
+      if (paused || !canScroll()) return;
+
+      autoScrollDelay = setTimeout(() => {
+        autoScrollTimer = setInterval(() => {
+          const bottom = overlay.scrollHeight - overlay.clientHeight;
+          if (!canScroll() || overlay.scrollTop >= bottom - 1) {
+            stopAutoScroll();
+            scrollControl.textContent = 'Restart auto-scroll';
+            return;
+          }
+          overlay.scrollTop = Math.min(bottom, overlay.scrollTop + 1);
+        }, 90);
+      }, 1000);
+    }
+
+    const lineupToggle = document.getElementById('lineup-toggle');
+    const currentPosters = document.getElementById('current-posters');
+    const upcomingPosters = document.getElementById('upcoming-posters');
+    const lineupHeading = document.getElementById('now-showing');
+
+    lineupToggle.hidden = false;
+    lineupToggle.addEventListener('click', () => {
+      const showUpcoming = upcomingPosters.hidden;
+      currentPosters.hidden = showUpcoming;
+      upcomingPosters.hidden = !showUpcoming;
+      lineupHeading.classList.toggle('is-current', !showUpcoming);
+      lineupToggle.classList.toggle('is-current', showUpcoming);
+      lineupHeading.textContent = showUpcoming ? 'Coming Soon' : 'Now Showing';
+      lineupToggle.textContent = showUpcoming ? 'Back to Now Showing' : 'Coming Soon';
+    });
+
+    const screenStatus = document.getElementById('screen-status');
+    document.getElementById('screen-link').addEventListener('click', event => {
+      event.preventDefault();
+      overlay.focus();
+    });
+
+    const posters = document.querySelectorAll('[data-section]');
+    posters.forEach(poster => {
+      poster.addEventListener('click', () => {
+        posters.forEach(button => button.setAttribute('aria-pressed', String(button === poster)));
+        loadText(poster.dataset.section);
+        screenStatus.textContent = poster.querySelector('span').textContent.trim() + " loaded.";
+      });
+    });
+
+    function loadText(key) {
+      container.innerHTML = texts[key];
+      overlay.scrollTop = 0;
+      startAutoScroll();
+    }
+
+    scrollControl.addEventListener('click', () => {
+      const atEnd = overlay.scrollTop >= overlay.scrollHeight - overlay.clientHeight - 1;
+      if (!paused && !atEnd) {
+        pauseAutoScroll();
+        return;
+      }
+      if (atEnd) {
+        overlay.scrollTop = 0;
+      }
+      paused = false;
+      startAutoScroll();
+    });
+
+    overlay.addEventListener('focus', pauseAutoScroll);
+    overlay.addEventListener('wheel', pauseAutoScroll, { passive: true });
+    overlay.addEventListener('pointerdown', pauseAutoScroll);
+    overlay.addEventListener('keydown', event => {
+      if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '].includes(event.key)) {
+        pauseAutoScroll();
+      }
+    });
+    reducedMotion.addEventListener('change', event => {
+      if (event.matches) pauseAutoScroll();
+    });
+    window.addEventListener('resize', startAutoScroll);
+    window.addEventListener('load', startAutoScroll);
   </script>
 </body>
 </html>
