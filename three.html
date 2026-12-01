@@ -143,25 +143,61 @@ async function startGraphics() {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-7, 7, 4, -4, .1, 60);
-  camera.position.set(1, 9, 15);
+  const camera = new THREE.OrthographicCamera(-9, 9, 4, -4, .1, 60);
+  camera.position.set(0, 10, 15);
   camera.lookAt(0, 0, 0);
   const devices = {
-    a: [-5, 1.2, 'PC A', 0x52d8f5],
-    switch: [-2.5, 0, 'Switch', 0x75a8ff],
-    b: [-2.5, -2.65, 'PC B', 0x52d8f5],
-    router: [1, 0, 'Router', 0xffba68],
-    server: [4.85, 0, 'Server', 0xc3a3ff]
+    a: [-7, -2.9, 'PC A', 0x55cef5],
+    b: [-7, 3.1, 'PC B', 0x55cef5],
+    switch: [-3, 0, 'Switch', 0x77aaff],
+    router: [1.7, 0, 'Router', 0xffba68],
+    server: [6.8, 0, 'Server', 0xc3a3ff]
   };
-  function box(w, h, d, color, x, y, z) {
-    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({color}));
-    mesh.position.set(x, y, z);
-    scene.add(mesh);
-  }
-  for (const [key, [x, z, name, color]] of Object.entries(devices)) {
-    const height = key === 'server' || key === 'a' || key === 'b' ? 1.2 : .55;
-    box(1.25, height, .86, color, x, height / 2, z);
-    for (const offset of [-.25, 0, .25]) box(.1, .075, .025, 0xe6fbff, x + offset, .23, z + .44);
+  for (const [key, [x, z, name, accent]] of Object.entries(devices)) {
+    const dark = 0x192c43;
+    const trim = 0x405c75;
+    function part(w, h, d, color, dx, y, dz) {
+      const material = new THREE.MeshStandardMaterial({ color });
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+      mesh.position.set(x + dx, y, z + dz);
+      scene.add(mesh);
+    }
+    let height;
+    if (key === 'a' || key === 'b') {
+      height = 1.65;
+      part(.53, 1.4, .94, dark, -.73, .7, 0);
+      part(.34, .09, .03, trim, -.73, 1.09, .48);
+      part(.11, .11, .03, accent, -.73, .35, .48);
+      part(1.16, .83, .16, dark, .27, 1.23, .13);
+      part(1.01, .66, .025, accent, .27, 1.23, .22);
+      part(.15, .55, .18, trim, .27, .58, .13);
+      part(.65, .09, .47, dark, .27, .09, .23);
+    } else if (key === 'switch') {
+      height = .42;
+      part(2.32, height, 1.12, dark, 0, height / 2, 0);
+      for (let port = 0; port < 8; port++) {
+        const dx = (port - 3.5) * .24;
+        part(.17, .15, .035, accent, dx, .22, .57);
+        part(.11, .09, .02, dark, dx, .22, .59);
+      }
+    } else if (key === 'router') {
+      height = .67;
+      part(1.86, height, 1.27, dark, 0, height / 2, 0);
+      part(1.65, .055, 1.07, trim, 0, height, 0);
+      for (const dx of [-.55, -.28, .31, .58]) part(.13, .12, .03, accent, dx, .29, .65);
+      part(.85, .018, .09, accent, 0, .71, 0);
+      part(.09, .018, .65, accent, 0, .71, 0);
+      for (const dx of [-.38, .38]) part(.11, .018, .23, accent, dx, .71, 0);
+      for (const dz of [-.28, .28]) part(.23, .018, .11, accent, 0, .71, dz);
+    } else {
+      height = 1.92;
+      part(1.55, height, 1.05, dark, 0, height / 2, 0);
+      for (const y of [.3, .69, 1.08, 1.47]) {
+        part(1.38, .28, .055, trim, 0, y, .53);
+        part(.69, .04, .025, dark, -.19, y, .57);
+        part(.1, .08, .025, accent, .49, y, .57);
+      }
+    }
     const label = document.createElement('canvas');
     label.width = 256;
     label.height = 64;
@@ -178,16 +214,31 @@ async function startGraphics() {
     sprite.position.set(x, height + .55, z);
     scene.add(sprite);
   }
-  const point = (key, height) => new THREE.Vector3(devices[key][0], height, devices[key][1]);
   const links = new Map();
-  for (const [from, to] of [['a','switch'], ['switch','b'], ['switch','router'], ['router','server']]) {
-    const a = point(from, .15);
-    const b = point(to, .15);
-    const link = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, a.distanceTo(b), 8), new THREE.MeshBasicMaterial({color: 0x5382a6}));
-    link.position.copy(a).lerp(b, .5);
-    link.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.sub(a).normalize());
-    scene.add(link);
-    links.set(from + ':' + to, link);
+  const cableRoutes = [
+    ['a', 'switch', [[-7, -2.9], [-4.3, -2.9], [-4.3, -.34], [-3, -.34]]],
+    ['switch', 'b', [[-3, .34], [-4.3, .34], [-4.3, 3.1], [-7, 3.1]]],
+    ['switch', 'router', [[-3, 0], [1.7, 0]]],
+    ['router', 'server', [[1.7, 0], [6.8, 0]]]
+  ];
+  for (const [from, to, corners] of cableRoutes) {
+    const material = new THREE.MeshBasicMaterial({ color: 0x5382a6 });
+    const points = corners.map(([x, z]) => new THREE.Vector3(x, .17, z));
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1];
+      const b = points[i];
+      const segment = new THREE.Mesh(new THREE.CylinderGeometry(.044, .044, a.distanceTo(b), 8), material);
+      segment.position.copy(a).lerp(b, .5);
+      segment.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize());
+      scene.add(segment);
+    }
+    const path = new THREE.CurvePath();
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1].clone().setY(.52);
+      const b = points[i].clone().setY(.52);
+      path.add(new THREE.LineCurve3(a, b));
+    }
+    links.set(from + ':' + to, { material, path });
   }
   scene.add(new THREE.HemisphereLight(0xe1f4ff, 0x435275, 2.1));
   const light = new THREE.DirectionalLight(0xffffff, 2);
@@ -203,7 +254,7 @@ async function startGraphics() {
     const width = Math.max(1, stage.clientWidth);
     const height = Math.max(1, stage.clientHeight);
     const aspect = width / height;
-    const halfWidth = Math.max(6.65, 3.4 * aspect);
+    const halfWidth = Math.max(8.7, 3.8 * aspect);
     camera.left = -halfWidth;
     camera.right = halfWidth;
     camera.top = halfWidth / aspect;
@@ -218,13 +269,14 @@ async function startGraphics() {
     for (const [key, link] of links) link.material.color.setHex(key === from + ':' + to ? 0xffec8b : 0x5382a6);
     packet.visible = Boolean(from);
     if (!packet.visible) { render(); return; }
-    const start = point(from, .55);
-    const end = point(to, .55);
+    const { path } = links.get(from + ':' + to);
+    const start = path.getPoint(0);
+    const end = path.getPoint(1);
     if (reducedMotion.matches) { packet.position.copy(end); render(); return; }
     const begin = performance.now();
     function animate(time) {
       const progress = Math.min(1, (time - begin) / 650);
-      packet.position.copy(start).lerp(end, progress);
+      packet.position.copy(path.getPoint(progress));
       render();
       if (progress < 1) animation = requestAnimationFrame(animate);
     }
