@@ -153,36 +153,41 @@ async function startGraphics() {
     router: [1.7, 0, 'Router', 0xffba68],
     server: [6.8, 0, 'Server', 0xc3a3ff]
   };
+  const outline = new THREE.LineBasicMaterial({ color: 0xd0e9ff });
   for (const [key, [x, z, name, accent]] of Object.entries(devices)) {
-    const dark = 0x192c43;
-    const trim = 0x405c75;
+    const chassis = 0x6585a7;
+    const trim = 0x9cb5cb;
+    const recess = 0x17283c;
     function part(w, h, d, color, dx, y, dz) {
       const material = new THREE.MeshStandardMaterial({ color });
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
       mesh.position.set(x + dx, y, z + dz);
+      if (color === chassis) {
+        mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry), outline));
+      }
       scene.add(mesh);
     }
     let height;
     if (key === 'a' || key === 'b') {
       height = 1.65;
-      part(.53, 1.4, .94, dark, -.73, .7, 0);
+      part(.53, 1.4, .94, chassis, -.73, .7, 0);
       part(.34, .09, .03, trim, -.73, 1.09, .48);
       part(.11, .11, .03, accent, -.73, .35, .48);
-      part(1.16, .83, .16, dark, .27, 1.23, .13);
+      part(1.16, .83, .16, chassis, .27, 1.23, .13);
       part(1.01, .66, .025, accent, .27, 1.23, .22);
       part(.15, .55, .18, trim, .27, .58, .13);
-      part(.65, .09, .47, dark, .27, .09, .23);
+      part(.65, .09, .47, chassis, .27, .09, .23);
     } else if (key === 'switch') {
       height = .42;
-      part(2.32, height, 1.12, dark, 0, height / 2, 0);
+      part(2.32, height, 1.12, chassis, 0, height / 2, 0);
       for (let port = 0; port < 8; port++) {
         const dx = (port - 3.5) * .24;
         part(.17, .15, .035, accent, dx, .22, .57);
-        part(.11, .09, .02, dark, dx, .22, .59);
+        part(.11, .09, .02, recess, dx, .22, .59);
       }
     } else if (key === 'router') {
       height = .67;
-      part(1.86, height, 1.27, dark, 0, height / 2, 0);
+      part(1.86, height, 1.27, chassis, 0, height / 2, 0);
       part(1.65, .055, 1.07, trim, 0, height, 0);
       for (const dx of [-.55, -.28, .31, .58]) part(.13, .12, .03, accent, dx, .29, .65);
       part(.85, .018, .09, accent, 0, .71, 0);
@@ -191,10 +196,10 @@ async function startGraphics() {
       for (const dz of [-.28, .28]) part(.23, .018, .11, accent, 0, .71, dz);
     } else {
       height = 1.92;
-      part(1.55, height, 1.05, dark, 0, height / 2, 0);
+      part(1.55, height, 1.05, chassis, 0, height / 2, 0);
       for (const y of [.3, .69, 1.08, 1.47]) {
         part(1.38, .28, .055, trim, 0, y, .53);
-        part(.69, .04, .025, dark, -.19, y, .57);
+        part(.69, .04, .025, recess, -.19, y, .57);
         part(.1, .08, .025, accent, .49, y, .57);
       }
     }
