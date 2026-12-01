@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIT 155 | Three.js Cube Test</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #eef6ff; background: #091322; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 48rem; margin: auto; padding: clamp(1rem, 4vw, 2rem); }
+  h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.4rem); }
+  #stage { display: grid; place-items: center; height: clamp(12rem, 48vw, 21rem); background: radial-gradient(#1b3551, #0b1628); border: 1px solid #7088a5; border-radius: .75rem; overflow: hidden; }
+  canvas { display: block; }
+  #fallback { color: #a5f3fc; padding: 1rem; text-align: center; }
+  #controls { margin-top: .75rem; }
+  button { font: inherit; min-height: 44px; margin: .25rem; padding: .4rem .8rem; border: 1px solid #8ab5cf; border-radius: .4rem; background: #16324f; color: white; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #ffe07b; outline-offset: 2px; }
+</style>
+<main>
+  <h1>Three.js Cube Test</h1>
+  <p>Use the buttons to turn the cube 15 degrees at a time, or start a continuous spin.</p>
+  <div id="stage" aria-hidden="true"><span id="fallback">Static view: a cube tilted to show three faces.</span></div>
+  <div id="controls" role="group" aria-label="Cube controls" hidden>
+    <button id="left" type="button">Rotate left</button>
+    <button id="right" type="button">Rotate right</button>
+    <button id="reset" type="button">Reset view</button>
+    <button id="spin" type="button" aria-pressed="false">Auto-rotate</button>
+  </div>
+  <p id="status" role="status">The 3D preview requires JavaScript and WebGL 2.</p>
+</main>
+<script type="module">
+  const get = id => document.getElementById(id);
+  const status = get('status');
+  status.textContent = 'Loading Three.js…';
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+    const stage = get('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 50);
+    camera.position.z = 5;
+
+    const geometry = new THREE.BoxGeometry(1.55, 1.55, 1.55);
+    const colors = [0x39bff2, 0x2739b4, 0x8ae8ff, 0x143575, 0x167fae, 0x505ad4];
+    const cube = new THREE.Mesh(geometry, colors.map(color => new THREE.MeshBasicMaterial({ color })));
+    cube.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry), new THREE.LineBasicMaterial({ color: 0xd7fbff })));
+    cube.rotation.x = 0.42;
+    scene.add(cube);
+
+    const spin = get('spin');
+    let angle = 30;
+    function draw() {
+      cube.rotation.y = THREE.MathUtils.degToRad(angle);
+      renderer.render(scene, camera);
+    }
+    function resize() {
+      const width = Math.max(1, stage.clientWidth);
+      const height = Math.max(1, stage.clientHeight);
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
+      draw();
+    }
+    function stop() {
+      renderer.setAnimationLoop(null);
+      spin.setAttribute('aria-pressed', 'false');
+    }
+    function turn(value) {
+      stop();
+      angle = (value + 360) % 360;
+      draw();
+      status.textContent = 'Cube angle: ' + Math.round(angle) + ' degrees.';
+    }
+
+    get('left').onclick = () => turn(angle - 15);
+    get('right').onclick = () => turn(angle + 15);
+    get('reset').onclick = () => turn(30);
+    spin.onclick = () => {
+      if (spin.getAttribute('aria-pressed') === 'true') {
+        turn(angle);
+        return;
+      }
+      spin.setAttribute('aria-pressed', 'true');
+      status.textContent = 'Auto-rotation is on.';
+      let lastTime;
+      renderer.setAnimationLoop(time => {
+        const seconds = lastTime === undefined ? 0 : Math.min((time - lastTime) / 1000, 0.05);
+        angle = (angle + seconds * 45) % 360;
+        lastTime = time;
+        draw();
+      });
+    };
+
+    resize();
+    get('fallback').hidden = true;
+    stage.appendChild(renderer.domElement);
+    get('controls').hidden = false;
+    new ResizeObserver(resize).observe(stage);
+    status.textContent = 'Three.js is running. Cube angle: 30 degrees.';
+  } catch (error) {
+    console.error(error);
+    status.textContent = 'The 3D preview could not start. Check that the frame can load Three.js and that your browser supports WebGL 2.';
+  }
+</script>
+</html>
