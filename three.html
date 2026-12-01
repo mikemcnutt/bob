@@ -21,7 +21,7 @@ button { cursor: pointer; }
 button:disabled { opacity: .65; cursor: default; }
 #send { background: #8ce6ff; color: #071b2e; font-weight: 700; }
 :focus-visible { outline: 3px solid #ffd780; outline-offset: 3px; }
-#stage { height: clamp(13rem, 43vw, 24rem); background: radial-gradient(ellipse at center, #36536e, #243a51); border-radius: .5rem; overflow: hidden; }
+#stage { height: clamp(13rem, 43vw, 24rem); background: radial-gradient(ellipse at center, #173453, #0b1729); border-radius: .5rem; overflow: hidden; }
 canvas { display: block; width: 100%; height: 100%; }
 #step { padding-inline-start: .75rem; border-inline-start: 3px solid #8ce6ff; }
 .trace { overflow-x: auto; }
@@ -154,14 +154,10 @@ async function startGraphics() {
     server: [6.8, 0, 'Server', 0xc3a3ff]
   };
   for (const [key, [x, z, name, accent]] of Object.entries(devices)) {
-    const chassis = 0x8eabc6;
-    const trim = 0x819ebd;
-    const recess = 0x17283c;
+    const dark = 0x192c43;
+    const trim = 0x405c75;
     function part(w, h, d, color, dx, y, dz) {
-      const material = color === chassis
-        ? [0x7d9ab6, 0x7190ad, 0xa9c1d7, 0x6f8aa4, chassis, 0x7895b1]
-            .map(faceColor => new THREE.MeshBasicMaterial({ color: faceColor, toneMapped: false }))
-        : new THREE.MeshBasicMaterial({ color, toneMapped: false });
+      const material = new THREE.MeshStandardMaterial({ color });
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
       mesh.position.set(x + dx, y, z + dz);
       scene.add(mesh);
@@ -169,24 +165,24 @@ async function startGraphics() {
     let height;
     if (key === 'a' || key === 'b') {
       height = 1.65;
-      part(.53, 1.4, .94, chassis, -.73, .7, 0);
+      part(.53, 1.4, .94, dark, -.73, .7, 0);
       part(.34, .09, .03, trim, -.73, 1.09, .48);
       part(.11, .11, .03, accent, -.73, .35, .48);
-      part(1.16, .83, .16, chassis, .27, 1.23, .13);
+      part(1.16, .83, .16, dark, .27, 1.23, .13);
       part(1.01, .66, .025, accent, .27, 1.23, .22);
       part(.15, .55, .18, trim, .27, .58, .13);
-      part(.65, .09, .47, chassis, .27, .09, .23);
+      part(.65, .09, .47, dark, .27, .09, .23);
     } else if (key === 'switch') {
       height = .42;
-      part(2.32, height, 1.12, chassis, 0, height / 2, 0);
+      part(2.32, height, 1.12, dark, 0, height / 2, 0);
       for (let port = 0; port < 8; port++) {
         const dx = (port - 3.5) * .24;
         part(.17, .15, .035, accent, dx, .22, .57);
-        part(.11, .09, .02, recess, dx, .22, .59);
+        part(.11, .09, .02, dark, dx, .22, .59);
       }
     } else if (key === 'router') {
       height = .67;
-      part(1.86, height, 1.27, chassis, 0, height / 2, 0);
+      part(1.86, height, 1.27, dark, 0, height / 2, 0);
       part(1.65, .055, 1.07, trim, 0, height, 0);
       for (const dx of [-.55, -.28, .31, .58]) part(.13, .12, .03, accent, dx, .29, .65);
       part(.85, .018, .09, accent, 0, .71, 0);
@@ -195,10 +191,10 @@ async function startGraphics() {
       for (const dz of [-.28, .28]) part(.23, .018, .11, accent, 0, .71, dz);
     } else {
       height = 1.92;
-      part(1.55, height, 1.05, chassis, 0, height / 2, 0);
+      part(1.55, height, 1.05, dark, 0, height / 2, 0);
       for (const y of [.3, .69, 1.08, 1.47]) {
         part(1.38, .28, .055, trim, 0, y, .53);
-        part(.69, .04, .025, recess, -.19, y, .57);
+        part(.69, .04, .025, dark, -.19, y, .57);
         part(.1, .08, .025, accent, .49, y, .57);
       }
     }
@@ -226,7 +222,7 @@ async function startGraphics() {
     ['router', 'server', [[1.7, 0], [6.8, 0]]]
   ];
   for (const [from, to, corners] of cableRoutes) {
-    const material = new THREE.MeshBasicMaterial({ color: 0x86b7df });
+    const material = new THREE.MeshBasicMaterial({ color: 0x5382a6 });
     const points = corners.map(([x, z]) => new THREE.Vector3(x, .17, z));
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1];
@@ -244,6 +240,10 @@ async function startGraphics() {
     }
     links.set(from + ':' + to, { material, path });
   }
+  scene.add(new THREE.HemisphereLight(0xe1f4ff, 0x435275, 2.1));
+  const light = new THREE.DirectionalLight(0xffffff, 2);
+  light.position.set(-3, 7, 4);
+  scene.add(light);
   const packet = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), new THREE.MeshBasicMaterial({color: 0xffec8b}));
   packet.visible = false;
   scene.add(packet);
@@ -266,7 +266,7 @@ async function startGraphics() {
   let animation;
   drawLink = (from, to) => {
     cancelAnimationFrame(animation);
-    for (const [key, link] of links) link.material.color.setHex(key === from + ':' + to ? 0xffec8b : 0x86b7df);
+    for (const [key, link] of links) link.material.color.setHex(key === from + ':' + to ? 0xffec8b : 0x5382a6);
     packet.visible = Boolean(from);
     if (!packet.visible) { render(); return; }
     const { path } = links.get(from + ':' + to);
