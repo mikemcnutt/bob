@@ -21,7 +21,7 @@ button { cursor: pointer; }
 button:disabled { opacity: .65; cursor: default; }
 #send { background: #8ce6ff; color: #071b2e; font-weight: 700; }
 :focus-visible { outline: 3px solid #ffd780; outline-offset: 3px; }
-#stage { height: clamp(13rem, 43vw, 24rem); background: radial-gradient(ellipse at center, #173453, #0b1729); border-radius: .5rem; overflow: hidden; }
+#stage { height: clamp(13rem, 43vw, 24rem); background: radial-gradient(ellipse at center, #0b192b, #03070e); border-radius: .5rem; overflow: hidden; }
 canvas { display: block; width: 100%; height: 100%; }
 #step { padding-inline-start: .75rem; border-inline-start: 3px solid #8ce6ff; }
 .trace { overflow-x: auto; }
@@ -153,13 +153,16 @@ async function startGraphics() {
     router: [1.7, 0, 'Router', 0xffba68],
     server: [6.8, 0, 'Server', 0xc3a3ff]
   };
-  const outline = new THREE.LineBasicMaterial({ color: 0xd0e9ff });
+  const outline = new THREE.LineBasicMaterial({ color: 0xffffff });
   for (const [key, [x, z, name, accent]] of Object.entries(devices)) {
-    const chassis = 0x6585a7;
-    const trim = 0x9cb5cb;
+    const chassis = 0xe2ecf8;
+    const trim = 0x819ebd;
     const recess = 0x17283c;
     function part(w, h, d, color, dx, y, dz) {
-      const material = new THREE.MeshStandardMaterial({ color });
+      const material = color === chassis
+        ? [0xb4c8df, 0xa9c0db, 0xf7fbff, 0x7f9bbc, chassis, 0xb4c8df]
+            .map(faceColor => new THREE.MeshBasicMaterial({ color: faceColor, toneMapped: false }))
+        : new THREE.MeshBasicMaterial({ color, toneMapped: false });
       const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
       mesh.position.set(x + dx, y, z + dz);
       if (color === chassis) {
@@ -227,7 +230,7 @@ async function startGraphics() {
     ['router', 'server', [[1.7, 0], [6.8, 0]]]
   ];
   for (const [from, to, corners] of cableRoutes) {
-    const material = new THREE.MeshBasicMaterial({ color: 0x5382a6 });
+    const material = new THREE.MeshBasicMaterial({ color: 0x86b7df });
     const points = corners.map(([x, z]) => new THREE.Vector3(x, .17, z));
     for (let i = 1; i < points.length; i++) {
       const a = points[i - 1];
@@ -245,10 +248,6 @@ async function startGraphics() {
     }
     links.set(from + ':' + to, { material, path });
   }
-  scene.add(new THREE.HemisphereLight(0xe1f4ff, 0x435275, 2.1));
-  const light = new THREE.DirectionalLight(0xffffff, 2);
-  light.position.set(-3, 7, 4);
-  scene.add(light);
   const packet = new THREE.Mesh(new THREE.SphereGeometry(.17, 16, 12), new THREE.MeshBasicMaterial({color: 0xffec8b}));
   packet.visible = false;
   scene.add(packet);
@@ -271,7 +270,7 @@ async function startGraphics() {
   let animation;
   drawLink = (from, to) => {
     cancelAnimationFrame(animation);
-    for (const [key, link] of links) link.material.color.setHex(key === from + ':' + to ? 0xffec8b : 0x5382a6);
+    for (const [key, link] of links) link.material.color.setHex(key === from + ':' + to ? 0xffec8b : 0x86b7df);
     packet.visible = Boolean(from);
     if (!packet.visible) { render(); return; }
     const { path } = links.get(from + ':' + to);
