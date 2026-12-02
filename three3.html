@@ -53,6 +53,24 @@ summary { cursor:pointer; font-weight:700; }
     <li><strong>Know what Neighbor Discovery does.</strong> IPv6 uses Neighbor Discovery to find a neighbor's MAC address. For an on-link destination, that neighbor is the destination itself. For off-link traffic, it is the router. This activity assumes those MAC addresses are already known.</li>
   </ul>
 </section>
+<section aria-labelledby="shortening">
+  <h2 id="shortening">Worked examples of shortening IPv6 addresses</h2>
+  <ol class="primer">
+    <li><strong>Drop leading zeros in each group</strong><br>
+      Full: <code>2001:0db8:0010:000a:000b:000c:000d:0025</code><br>
+      Shortened: <code>2001:db8:10:a:b:c:d:25</code><br>
+      Keep zeros that come after a nonzero digit. For example, <code>0010</code> becomes <code>10</code>.</li>
+    <li><strong>Compress a run of zero groups</strong><br>
+      Full: <code>2001:0db8:0010:0000:0000:0000:0000:0020</code><br>
+      Shortened: <code>2001:db8:10::20</code><br>
+      After dropping leading zeros, replace the four consecutive zero groups with <code>::</code>. This is PC B’s address in the activity below.</li>
+    <li><strong>Use the longest run of zero groups</strong><br>
+      Full: <code>2001:0db8:0000:0000:0001:0000:0000:0000</code><br>
+      Shortened: <code>2001:db8:0:0:1::</code><br>
+      The last three zero groups form the longest run. Use <code>::</code> there and keep the earlier two zero groups as <code>0:0</code>.</li>
+  </ol>
+  <p>Use <code>::</code> at most once. If two runs of zero groups tie for longest, use the first run when writing the standard shortened form.</p>
+</section>
 <section aria-labelledby="activity">
   <h2 id="activity">Predict the path from PC A</h2>
   <p><strong>LAN A · <code>2001:db8:10:0::/64</code></strong><br>
