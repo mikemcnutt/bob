@@ -21,7 +21,7 @@ fieldset { margin:.8rem 0; padding:.6rem .8rem; border:1px solid #7290ac; }
 legend { font-weight:700; }
 label { display:block; }
 fieldset label { display:flex; align-items:center; gap:.6rem; min-height:44px; }
-select, button { max-width:100%; min-height:44px; padding:.45rem .75rem; font:inherit; border:1px solid #9bd7ef; border-radius:.4rem; color:inherit; background:#244462; }
+select, button, .shorten input { max-width:100%; min-height:44px; padding:.45rem .75rem; font:inherit; border:1px solid #9bd7ef; border-radius:.4rem; color:inherit; background:#244462; }
 button { cursor:pointer; }
 #check { background:#a1e9f4; color:#102238; font-weight:700; }
 button:disabled { opacity:.66; cursor:default; }
@@ -35,6 +35,11 @@ button:disabled { opacity:.66; cursor:default; }
 #marker { position:absolute; inset:0 auto auto 0; z-index:2; width:14px; height:14px; margin:-7px; border:2px solid #102238; border-radius:50%; background:#ffda7f; pointer-events:none; }
 #feedback p { margin:.45rem 0; }
 #feedback:not(:empty) { padding:.7rem .85rem; border-inline-start:4px solid #9ce8f5; background:#0d2137; }
+.shorten + .shorten { margin-top:.9rem; }
+.shorten label { margin-bottom:.35rem; }
+.shorten input { width:min(100%,27ch); margin:.2rem .35rem .2rem 0; font-family:monospace; }
+.short-feedback { margin:.35rem 0; }
+.short-feedback:empty { margin:0; }
 summary { cursor:pointer; font-weight:700; }
 </style>
 </head>
@@ -71,6 +76,37 @@ summary { cursor:pointer; font-weight:700; }
   </ol>
   <p>Use <code>::</code> at most once. If two runs of zero groups tie for longest, use the first run when writing the standard shortened form.</p>
 </section>
+<section aria-labelledby="practice-title">
+  <h2 id="practice-title">Practice shortening IPv6 addresses</h2>
+  <p>Write each address in its shortest standard form. If two runs of zero groups tie, compress the first one.</p>
+  <form class="shorten" data-full="2001:0db8:0020:000a:000b:000c:000d:0035" data-answer="2001:db8:20:a:b:c:d:35" data-hint="Check for leading zeros in each group." hidden>
+    <label for="short-1">1. Shorten <code>2001:0db8:0020:000a:000b:000c:000d:0035</code></label>
+    <input id="short-1" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="short-feedback-1" required>
+    <button type="submit">Check address</button>
+    <p id="short-feedback-1" class="short-feedback" role="status" aria-atomic="true"></p>
+  </form>
+  <form class="shorten" data-full="2001:0db8:0020:0000:0000:0000:0000:0020" data-answer="2001:db8:20::20" data-hint="Look for four consecutive zero groups after the third group." hidden>
+    <label for="short-2">2. Shorten <code>2001:0db8:0020:0000:0000:0000:0000:0020</code></label>
+    <input id="short-2" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="short-feedback-2" required>
+    <button type="submit">Check address</button>
+    <p id="short-feedback-2" class="short-feedback" role="status" aria-atomic="true"></p>
+  </form>
+  <form class="shorten" data-full="2001:0db8:0000:0000:0042:0000:0000:0000" data-answer="2001:db8:0:0:42::" data-hint="There are two runs of zeros. Compress the longer run." hidden>
+    <label for="short-3">3. Shorten <code>2001:0db8:0000:0000:0042:0000:0000:0000</code></label>
+    <input id="short-3" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="short-feedback-3" required>
+    <button type="submit">Check address</button>
+    <p id="short-feedback-3" class="short-feedback" role="status" aria-atomic="true"></p>
+  </form>
+  <noscript><p>Try the addresses on paper, then compare your work with the answers.</p></noscript>
+  <details>
+    <summary>Show practice answers</summary>
+    <ol>
+      <li><code>2001:0db8:0020:000a:000b:000c:000d:0035</code> → <code>2001:db8:20:a:b:c:d:35</code></li>
+      <li><code>2001:0db8:0020:0000:0000:0000:0000:0020</code> → <code>2001:db8:20::20</code></li>
+      <li><code>2001:0db8:0000:0000:0042:0000:0000:0000</code> → <code>2001:db8:0:0:42::</code></li>
+    </ol>
+  </details>
+</section>
 <section aria-labelledby="activity">
   <h2 id="activity">Predict the path from PC A</h2>
   <p><strong>LAN A · <code>2001:db8:10:0::/64</code></strong><br>
@@ -105,6 +141,45 @@ summary { cursor:pointer; font-weight:700; }
 </section>
 </main>
 <script>
+function expandAddress(address) {
+  const sides = address.split('::');
+  if (sides.length > 2) return null;
+  const groups = sides.map(side => side === '' ? [] : side.split(':'));
+  if (!groups.flat().every(group => /^[0-9a-f]{1,4}$/.test(group))) return null;
+  const count = groups.flat().length;
+  if (sides.length === 1 && count !== 8) return null;
+  if (sides.length === 2 && count >= 8) return null;
+  const expanded = sides.length === 2
+    ? [...groups[0], ...Array(8 - count).fill('0'), ...groups[1]]
+    : groups[0];
+  return expanded.map(group => group.padStart(4, '0')).join(':');
+}
+
+document.querySelectorAll('.shorten').forEach(exercise => {
+  const input = exercise.querySelector('input');
+  const result = exercise.querySelector('[role="status"]');
+  exercise.addEventListener('input', () => {
+    result.textContent = '';
+    input.removeAttribute('aria-invalid');
+  });
+  exercise.addEventListener('submit', event => {
+    event.preventDefault();
+    const answer = input.value.trim().toLowerCase();
+    const expanded = expandAddress(answer);
+    const correct = answer === exercise.dataset.answer;
+    input.setAttribute('aria-invalid', String(!correct));
+    if (correct) {
+      result.textContent = 'Correct. ' + exercise.dataset.answer + ' is the shortest standard form.';
+    } else if (!expanded) {
+      result.textContent = 'That is not valid IPv6 notation. Use hexadecimal groups and at most one double colon.';
+    } else if (expanded === exercise.dataset.full) {
+      result.textContent = 'That represents the right address. Try the shortest standard form. ' + exercise.dataset.hint;
+    } else {
+      result.textContent = 'That represents a different IPv6 address. Check that shortening preserves all eight groups. ' + exercise.dataset.hint;
+    }
+  });
+  exercise.hidden = false;
+});
 const form = document.getElementById('prediction');
 const destination = document.getElementById('destination');
 const check = document.getElementById('check');
