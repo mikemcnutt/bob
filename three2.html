@@ -67,7 +67,7 @@ code { color: #b6efff; overflow-wrap: anywhere; }
     <h2 id="inspect-title">Inspect an Ethernet frame</h2>
     <p class="hint">The pieces are listed in the order they appear on the wire, starting with the Ethernet header. Open a piece to see what it does.</p>
     <div class="toolbar" id="build-controls" hidden>
-      <button type="button" id="add">Add next piece</button>
+      <button type="button" id="add">Add first piece</button>
       <button type="button" id="reset">Reset build</button>
     </div>
     <p id="build-status" role="status" aria-atomic="true"></p>
@@ -94,24 +94,25 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       </div>
       <p class="hint">*The data field includes padding when needed. A standard untagged frame is 64–1518 bytes from Destination MAC through FCS, excluding the preamble and delimiter.</p>
     </figure>
-    <details style="--layer:#90b4d2">
+    <details data-explain="6" style="--layer:#90b4d2">
       <summary>What the preamble and Start Frame Delimiter do</summary>
       <p><strong>Preamble:</strong> Seven <code>0x55</code> bytes create an alternating bit pattern. This helps the receiving Ethernet interface synchronize to the incoming signal before it reads the frame.</p>
       <p><strong>Start Frame Delimiter (SFD):</strong> The next byte, <code>0xD5</code>, breaks that alternating pattern. It tells the receiver that the next byte is the first byte of the destination MAC address. The preamble and SFD travel before the MAC frame and are outside the FCS coverage.</p>
     </details>
     <noscript><p>Enable JavaScript for the step-by-step build. The frame explanations are available below.</p></noscript>
     <ol id="layers">
-      <li style="--layer:#fbc682"><details open><summary>Ethernet header</summary><p>Contains the source and destination MAC addresses for this link. On the first link to a remote network, the destination MAC address belongs to the default gateway. The EtherType field identifies IPv4 as the encapsulated protocol.</p></details></li>
-      <li style="--layer:#88dbff"><details open><summary>IPv4 header</summary><p>Contains the source and destination IP addresses. Routers use the destination address to decide where to forward the packet. The protocol field identifies TCP, and the TTL decreases at every router.</p></details></li>
-      <li style="--layer:#b8aaff"><details open><summary>TCP header</summary><p>Contains source and destination ports. This example uses destination port <code>80</code> for HTTP. Sequence and acknowledgment numbers support reliable, ordered delivery.</p></details></li>
-      <li style="--layer:#a2e9ab"><details open><summary>Application data</summary><p>The bytes from the application. In this example, they contain an HTTP request such as <code>GET /index.html HTTP/1.1</code>. TCP can split a larger request across multiple segments.</p></details></li>
-      <li style="--layer:#f6aebc"><details open><summary>Ethernet trailer (FCS)</summary><p>The frame check sequence helps the receiver detect transmission errors. It is appended after the payload. When a router builds a new Ethernet frame for the next link, that frame gets a new FCS.</p></details></li>
+      <li data-explain="4" style="--layer:#fbc682"><details open><summary>Ethernet header</summary><p>Contains the source and destination MAC addresses for this link. On the first link to a remote network, the destination MAC address belongs to the default gateway. The EtherType field identifies IPv4 as the encapsulated protocol.</p></details></li>
+      <li data-explain="3" style="--layer:#88dbff"><details open><summary>IPv4 header</summary><p>Contains the source and destination IP addresses. Routers use the destination address to decide where to forward the packet. The protocol field identifies TCP, and the TTL decreases at every router.</p></details></li>
+      <li data-explain="2" style="--layer:#b8aaff"><details open><summary>TCP header</summary><p>Contains source and destination ports. This example uses destination port <code>80</code> for HTTP. Sequence and acknowledgment numbers support reliable, ordered delivery.</p></details></li>
+      <li data-explain="1" style="--layer:#a2e9ab"><details open><summary>Application data</summary><p>The bytes from the application. In this example, they contain an HTTP request such as <code>GET /index.html HTTP/1.1</code>. TCP can split a larger request across multiple segments.</p></details></li>
+      <li data-explain="5" style="--layer:#f6aebc"><details open><summary>Ethernet trailer (FCS)</summary><p>The frame check sequence helps the receiver detect transmission errors. It is appended after the payload. When a router builds a new Ethernet frame for the next link, that frame gets a new FCS.</p></details></li>
     </ol>
     <p><strong>Encapsulation order:</strong> TCP adds a header to application data to make a segment. IPv4 wraps the segment in a packet. Ethernet adds a header and trailer to make a frame. The diagram shows the transmission order, with the destination MAC address first in the frame.</p>
   </section>
 </main>
 <script type="module">
 const wire = [...document.querySelectorAll('#wire li')];
+const explanations = [...document.querySelectorAll('[data-explain]')];
 const strip = [...document.querySelectorAll('#frame-strip li')];
 const payloadLabel = document.getElementById('frame-payload');
 const payloadStates = [
@@ -134,6 +135,10 @@ const messages = [
 let step = 0;
 
 function showStep(animate = false) {
+  explanations.forEach(section => {
+    section.hidden = Number(section.dataset.explain) > step;
+  });
+  add.textContent = step === 0 ? 'Add first piece' : 'Add next piece';
   wire.forEach(piece => {
     const order = Number(piece.dataset.step);
     piece.hidden = order > step;
@@ -152,7 +157,7 @@ function showStep(animate = false) {
   add.setAttribute('aria-disabled', String(step === messages.length));
   buildStatus.textContent = step
     ? 'Step ' + step + ' of ' + messages.length + '. ' + messages[step - 1]
-    : 'Select Add next piece to start building the frame.';
+    : 'Select Add first piece to start building the frame.';
 }
 add.addEventListener('click', () => {
   if (step < messages.length) { step++; showStep(true); }
