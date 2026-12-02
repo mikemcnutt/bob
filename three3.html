@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Link or Through the Router? | CIT 160</title>
+<style>
+:root { color-scheme:dark; color:#ecf5ff; background:#0b1728; font:1rem/1.55 system-ui,sans-serif; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; }
+main { max-width:60rem; margin:auto; padding:clamp(1rem,4vw,2rem); }
+h1 { font-size:clamp(1.8rem,5vw,3rem); line-height:1.1; margin:.25rem 0 1rem; }
+h2 { margin:0 0 .6rem; font-size:1.25rem; }
+.course, code { color:#9ce8f5; }
+code { overflow-wrap:anywhere; }
+section { background:#152841; border:1px solid #7290ac; border-radius:.8rem; padding:clamp(.85rem,3vw,1.4rem); margin-block:1rem; }
+.primer { padding-inline-start:1.3rem; }
+.primer li { margin-block:.55rem; }
+fieldset { margin:.8rem 0; padding:.6rem .8rem; border:1px solid #7290ac; }
+legend { font-weight:700; }
+label { display:block; }
+fieldset label { display:flex; align-items:center; gap:.6rem; min-height:44px; }
+select, button { max-width:100%; min-height:44px; padding:.45rem .75rem; font:inherit; border:1px solid #9bd7ef; border-radius:.4rem; color:inherit; background:#244462; }
+button { cursor:pointer; }
+#check { background:#a1e9f4; color:#102238; font-weight:700; }
+button:disabled { opacity:.66; cursor:default; }
+:focus-visible { outline:3px solid #ffda7f; outline-offset:3px; }
+.map { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(4rem,auto)); gap:.8rem .35rem; padding:1rem .35rem; background:#243e59; border-radius:.6rem; margin-block:1rem; }
+.node { align-self:center; justify-self:center; position:relative; z-index:1; display:grid; place-items:center; min-height:3.15rem; width:min(100%,7rem); padding:.25rem; border:2px solid #a3daf2; border-radius:.45rem; text-align:center; font-weight:700; background:#112940; overflow-wrap:anywhere; }
+#a { grid-area:1/1; } #switch { grid-area:1/2; } #router { grid-area:1/3; } #server { grid-area:1/4; } #b { grid-area:2/2; }
+.node.active { border-color:#ffda7f; outline:2px dashed #ffda7f; outline-offset:2px; }
+.cable { position:absolute; height:3px; background:#a3cef0; transform-origin:left center; }
+.cable.active { height:5px; background:#ffda7f; }
+#marker { position:absolute; inset:0 auto auto 0; z-index:2; width:14px; height:14px; margin:-7px; border:2px solid #102238; border-radius:50%; background:#ffda7f; pointer-events:none; }
+#feedback p { margin:.45rem 0; }
+#feedback:not(:empty) { padding:.7rem .85rem; border-inline-start:4px solid #9ce8f5; background:#0d2137; }
+summary { cursor:pointer; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="course">CIT 160 · Intro to Networking</p>
+  <h1>Same Link or Through the Router?</h1>
+</header>
+<section aria-labelledby="primer">
+  <h2 id="primer">What to know about IPv6 first</h2>
+  <ul class="primer">
+    <li><strong>Read the address.</strong> IPv6 addresses are 128 bits, written as eight hexadecimal groups. Leading zeros can be omitted, and <code>::</code> can replace one run of all-zero groups.</li>
+    <li><strong>Compare the on-link prefix.</strong> A <code>/64</code> uses the first 64 bits (four groups) as the prefix. In this activity, PC A has learned that <code>2001:db8:10:0::/64</code> is on-link. A destination in that prefix can be reached without a router.</li>
+    <li><strong>Choose the next device.</strong> If the destination is off-link and no more specific route applies, PC A sends the Ethernet frame to its default router. The packet's destination IPv6 address still identifies the final destination.</li>
+    <li><strong>Know what Neighbor Discovery does.</strong> IPv6 uses Neighbor Discovery to find a neighbor's MAC address. For an on-link destination, that neighbor is the destination itself. For off-link traffic, it is the router. This activity assumes those MAC addresses are already known.</li>
+  </ul>
+</section>
+<section aria-labelledby="activity">
+  <h2 id="activity">Predict the path from PC A</h2>
+  <p><strong>LAN A · <code>2001:db8:10:0::/64</code></strong><br>
+    PC A <code>2001:db8:10::10</code> and PC B <code>2001:db8:10::20</code> share a switch. PC A’s default router is <code>fe80::1</code> on this link.</p>
+  <p><strong>LAN B · <code>2001:db8:20:0::/64</code></strong><br>
+    The server <code>2001:db8:20::20</code> connects to the router on a separate Ethernet link.</p>
+  <form id="prediction" hidden>
+    <label for="destination">Destination</label>
+    <select id="destination"><option value="b">PC B</option><option value="server">Server</option></select>
+    <fieldset>
+      <legend>Which path will PC A use?</legend>
+      <label><input type="radio" name="path" value="direct"> Send directly on this link</label>
+      <label><input type="radio" name="path" value="router"> Send through the default router</label>
+    </fieldset>
+    <button id="check" disabled>Check prediction</button>
+    <button type="reset">Reset</button>
+  </form>
+  <div class="map" id="map" aria-hidden="true" hidden>
+    <span class="node" id="a">PC A</span>
+    <span class="node" id="switch">Switch</span>
+    <span class="node" id="b">PC B</span>
+    <span class="node" id="router">Router</span>
+    <span class="node" id="server">Server</span>
+    <span id="marker" hidden></span>
+  </div>
+  <div id="feedback" role="status" aria-atomic="true"></div>
+  <details>
+    <summary>Read both paths</summary>
+    <p><strong>PC B:</strong> PC A → switch → PC B. The destination is on-link. The switch forwards the frame addressed to PC B’s MAC address.</p>
+    <p><strong>Server:</strong> PC A → switch → router → server. The destination is off-link. The first frame goes to the router’s MAC address. The router then sends the packet in a new frame addressed to the server’s MAC address. The IPv6 destination remains the server, and the router reduces the Hop Limit by one.</p>
+  </details>
+</section>
+</main>
+<script>
+const form = document.getElementById('prediction');
+const destination = document.getElementById('destination');
+const check = document.getElementById('check');
+const map = document.getElementById('map');
+const marker = document.getElementById('marker');
+const feedback = document.getElementById('feedback');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const paths = {
+  b: { answer: 'direct', nodes: ['a', 'switch', 'b'],
+       text: 'PC A → switch → PC B. Both addresses match the on-link prefix 2001:db8:10:0::/64. PC A uses PC B’s MAC address. The switch forwards the frame without routing it.' },
+  server: { answer: 'router', nodes: ['a', 'switch', 'router', 'server'],
+            text: 'PC A → switch → router → server. The server’s prefix is 2001:db8:20:0::/64, so PC A sends the first frame to the default router’s MAC address. The destination IPv6 address stays 2001:db8:20::20. The router decreases the Hop Limit and creates a new frame for LAN B.' }
+};
+const cables = [['a','switch'], ['switch','b'], ['switch','router'], ['router','server']].map(([from,to]) => {
+  const element = document.createElement('span');
+  element.className = 'cable';
+  map.prepend(element);
+  return { from, to, element };
+});
+let route = [];
+let animation;
+function point(id) {
+  const node = document.getElementById(id);
+  return [node.offsetLeft + node.offsetWidth / 2, node.offsetTop + node.offsetHeight / 2];
+}
+function draw(animate = false) {
+  animation?.cancel();
+  cables.forEach(({from,to,element}) => {
+    const [x,y] = point(from), [endX,endY] = point(to);
+    element.style.left = x + 'px';
+    element.style.top = y + 'px';
+    element.style.width = Math.hypot(endX - x,endY - y) + 'px';
+    element.style.transform = 'rotate(' + Math.atan2(endY - y,endX - x) + 'rad)';
+    const index = route.indexOf(from);
+    element.classList.toggle('active', index >= 0 && route[index + 1] === to);
+  });
+  map.querySelectorAll('.node').forEach(node => node.classList.toggle('active',route.includes(node.id)));
+  marker.hidden = route.length === 0;
+  if (marker.hidden) return;
+  const positions = route.map(id => {
+    const [x,y] = point(id);
+    return {transform: 'translate(' + x + 'px,' + y + 'px)'};
+  });
+  marker.style.transform = positions.at(-1).transform;
+  if (animate && !motion.matches && marker.animate) {
+    animation = marker.animate(positions,{duration: (route.length - 1) * 520,easing:'linear'});
+  }
+}
+function clearResult() {
+  route = [];
+  feedback.replaceChildren();
+  draw();
+}
+form.addEventListener('change', event => {
+  if (event.target === destination) {
+    form.querySelectorAll('input[type="radio"]').forEach(input => { input.checked = false; });
+  }
+  check.disabled = !form.querySelector('input:checked');
+  clearResult();
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const guess = form.querySelector('input:checked');
+  if (!guess) return;
+  const path = paths[destination.value];
+  const result = document.createElement('p');
+  result.textContent = (guess.value === path.answer ? 'Correct. ' : 'Compare the prefixes. ') + path.text;
+  route = path.nodes;
+  feedback.replaceChildren(result);
+  draw(true);
+});
+form.addEventListener('reset', () => {
+  check.disabled = true;
+  clearResult();
+});
+form.hidden = false;
+map.hidden = false;
+draw();
+if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(map);
+else window.addEventListener('resize', () => draw());
+motion.addEventListener?.('change', () => draw());
+</script>
+</body>
+</html>
