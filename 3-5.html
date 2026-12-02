@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split a Network for a Small Office | CIT 160</title>
+<style>
+:root{color-scheme:dark;background:#0b1728;color:#edf6ff;font:1rem/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0}
+main{max-width:64rem;margin:auto;padding:clamp(1rem,4vw,2.5rem)}
+header p{color:#a6ebf7;margin:0}
+h1{font-size:clamp(2rem,6vw,3.3rem);line-height:1.08;margin:.35rem 0 1.2rem}
+h2{font-size:1.35rem;margin:0 0 .6rem}
+section{background:#142740;border:1px solid #6384a3;border-radius:.8rem;padding:clamp(.85rem,3vw,1.4rem);margin-block:1rem}
+code{color:#a6ebf7;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+fieldset{min-width:0;margin:0;padding:.75rem;border:1px solid #7795b0;border-radius:.5rem}
+legend{font-weight:700;padding:0 .25rem}
+label{display:block;margin-top:.55rem}
+input,select,button{min-height:44px;max-width:100%;font:inherit;color:inherit;background:#203c59;border:1px solid #9dbcd6;border-radius:.4rem;padding:.4rem .65rem}
+input{width:100%}
+button{cursor:pointer}
+button[type=submit]{background:#a6ebf7;color:#0b1728;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ffdc87;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-block:1rem}
+.row-result{margin:.6rem 0 0}
+.row-result:empty{display:none}
+#summary{font-weight:700}
+.map-row{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin:.65rem 0}
+.track{height:1.25rem;position:relative;border:1px solid #94b5d0;border-radius:.2rem;background:#0b1728}
+.block{position:absolute;inset-block:0;left:var(--start);width:var(--size);background:var(--fill);border:1px solid #0b1728}
+.axis{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+summary{cursor:pointer;font-weight:700;padding-block:.5rem}
+</style>
+</head>
+<body>
+<main>
+<header><p>CIT 160 · Intro to Networking</p><h1>Split a Network for a Small Office</h1></header>
+<section aria-labelledby="intro">
+<h2 id="intro">What to know first</h2>
+<p>A CIDR prefix tells you how many of the 32 IPv4 bits identify the network. Each extra prefix bit cuts the block size in half. In the LAN subnets used here, subtract two addresses from each block for the network and broadcast addresses.</p>
+<p>For example, a <code>/28</code> gives you 16 total addresses and 14 usable host addresses. Within a <code>/24</code>, a <code>/28</code> must start at a multiple of 16 in the last octet, such as <code>.0</code>, <code>.16</code>, or <code>.32</code>.</p>
+</section>
+<section aria-labelledby="challenge">
+<h2 id="challenge">Plan three subnets</h2>
+<p>You have <code>192.168.10.0/24</code>. Give each group the smallest subnet that meets its usable-address requirement. Start with the largest group. The host counts include any gateway addresses the groups need.</p>
+<form id="plan" hidden novalidate>
+<div class="cards">
+  <fieldset data-need="100" data-name="Staff" style="--fill:#8ce5ff">
+    <legend>Staff · 100 hosts</legend>
+    <label for="staff-prefix">Prefix length</label><select id="staff-prefix" aria-describedby="staff-result"></select>
+    <label for="staff-start">Network address last octet</label><input id="staff-start" type="text" inputmode="numeric" maxlength="3" aria-describedby="staff-result">
+    <p class="row-result" id="staff-result"></p>
+  </fieldset>
+  <fieldset data-need="50" data-name="Guest Wi-Fi" style="--fill:#fdd18a">
+    <legend>Guest Wi-Fi · 50 hosts</legend>
+    <label for="guest-prefix">Prefix length</label><select id="guest-prefix" aria-describedby="guest-result"></select>
+    <label for="guest-start">Network address last octet</label><input id="guest-start" type="text" inputmode="numeric" maxlength="3" aria-describedby="guest-result">
+    <p class="row-result" id="guest-result"></p>
+  </fieldset>
+  <fieldset data-need="25" data-name="Office devices" style="--fill:#b5dcaf">
+    <legend>Office devices · 25 hosts</legend>
+    <label for="devices-prefix">Prefix length</label><select id="devices-prefix" aria-describedby="devices-result"></select>
+    <label for="devices-start">Network address last octet</label><input id="devices-start" type="text" inputmode="numeric" maxlength="3" aria-describedby="devices-result">
+    <p class="row-result" id="devices-result"></p>
+  </fieldset>
+</div>
+<div class="actions"><button type="submit">Check plan</button><button type="reset">Reset</button></div>
+<p id="summary" role="status" aria-atomic="true"></p>
+</form>
+<section id="map" aria-labelledby="map-title" hidden>
+<h2 id="map-title">Address map</h2>
+<p>Each row uses the same scale. Compare the bars to spot overlaps.</p>
+<div class="axis" aria-hidden="true"><span>.0</span><span>.63</span><span>.127</span><span>.191</span><span>.255</span></div>
+<div id="allocations"></div>
+<p id="free"></p>
+</section>
+<noscript><p>Try the allocation on paper, then compare it with the example below.</p></noscript>
+<details>
+<summary>Show one valid plan</summary>
+<ul>
+<li>Staff uses <code>192.168.10.0/25</code>, with usable addresses <code>.1–.126</code> and broadcast <code>.127</code>.</li>
+<li>Guest Wi-Fi uses <code>192.168.10.128/26</code>, with usable addresses <code>.129–.190</code> and broadcast <code>.191</code>.</li>
+<li>Office devices use <code>192.168.10.192/27</code>, with usable addresses <code>.193–.222</code> and broadcast <code>.223</code>.</li>
+</ul>
+<p>This leaves <code>192.168.10.224/27</code> available.</p>
+</details>
+</section>
+</main>
+<script>
+function inspect(prefix, octet, need) {
+  if (!Number.isInteger(prefix) || prefix < 24 || prefix > 30) return { prefixError:'Choose a prefix length.' };
+  const size = 2 ** (32 - prefix);
+  const usable = size - 2;
+  const minimum = 2 ** Math.ceil(Math.log2(need + 2));
+  const prefixError = usable < need ? 'A /' + prefix + ' supports only ' + usable + ' usable addresses.'
+    : size > minimum ? 'This block fits, but a /' + (32 - Math.log2(minimum)) + ' is smaller and still fits.' : '';
+  if (!/^\d{1,3}$/.test(octet) || Number(octet) > 255) {
+    return { prefixError, startError:'Enter a last octet from 0 to 255.' };
+  }
+  const start = Number(octet);
+  if (start % size !== 0) return { prefixError, startError:'A /' + prefix + ' must start on a multiple of ' + size + '.' };
+  return { prefixError, start, end:start + size - 1, size, usable };
+}
+
+const form = document.getElementById('plan');
+const summary = document.getElementById('summary');
+const map = document.getElementById('map');
+const allocations = document.getElementById('allocations');
+const free = document.getElementById('free');
+const groups = [...form.querySelectorAll('fieldset')];
+for (const group of groups) {
+  const select = group.querySelector('select');
+  select.add(new Option('Choose a prefix', ''));
+  for (let prefix = 24; prefix <= 30; prefix++) select.add(new Option('/' + prefix, prefix));
+}
+function clear() {
+  map.hidden = true;
+  summary.textContent = '';
+  groups.forEach(group => {
+    group.querySelector('.row-result').textContent = '';
+    group.querySelectorAll('[aria-invalid]').forEach(field => field.removeAttribute('aria-invalid'));
+  });
+}
+form.addEventListener('input', clear);
+form.addEventListener('reset', clear);
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const results = groups.map(group => {
+    const select = group.querySelector('select');
+    const input = group.querySelector('input');
+    return { group, select, input, ...inspect(Number(select.value), input.value.trim(), Number(group.dataset.need)) };
+  });
+  const placed = results.filter(result => result.size);
+  const used = new Set();
+  allocations.replaceChildren();
+  for (const result of results) {
+    const { group, select, input, prefixError, startError, start, end, size, usable } = result;
+    const overlaps = placed.filter(other => other !== result && start <= other.end && other.start <= end);
+    result.valid = !prefixError && !startError && overlaps.length === 0;
+    select.setAttribute('aria-invalid', String(Boolean(prefixError)));
+    input.setAttribute('aria-invalid', String(Boolean(startError || overlaps.length)));
+    const messages = [prefixError, startError].filter(Boolean);
+    if (overlaps.length) messages.push('Overlaps ' + overlaps.map(other => other.group.dataset.name).join(' and ') + '.');
+    if (size) {
+      messages.push('Usable: .' + (start + 1) + '–.' + (end - 1) + ' (' + usable + '). Broadcast: .' + end + '.');
+      for (let address = start; address <= end; address++) used.add(address);
+      const row = document.createElement('div');
+      row.className = 'map-row';
+      const label = document.createElement('span');
+      label.textContent = group.dataset.name + ' · ' + start + '–' + end;
+      const track = document.createElement('div');
+      track.className = 'track';
+      track.setAttribute('aria-hidden','true');
+      const bar = document.createElement('span');
+      bar.className = 'block';
+      bar.style.setProperty('--start', 100 * start / 256 + '%');
+      bar.style.setProperty('--size', 100 * size / 256 + '%');
+      bar.style.setProperty('--fill', group.style.getPropertyValue('--fill'));
+      track.append(bar);
+      row.append(label,track);
+      allocations.append(row);
+    }
+    group.querySelector('.row-result').textContent = messages.join(' ');
+  }
+  const ranges = [];
+  for (let address = 0; address < 256; address++) {
+    if (used.has(address)) continue;
+    const first = address;
+    while (address < 255 && !used.has(address + 1)) address++;
+    ranges.push(first === address ? '.' + first : '.' + first + '–.' + address);
+  }
+  free.textContent = 'Outside the plotted blocks: ' + (ranges.length ? ranges.join(', ') : 'none') + '.';
+  map.hidden = placed.length === 0;
+  summary.textContent = results.every(result => result.valid)
+    ? 'Valid plan. All three groups fit in their smallest blocks without overlap. ' + (256 - used.size) + ' addresses remain unallocated.'
+    : 'Plan needs revision. ' + results.filter(result => !result.valid).map(result => result.group.dataset.name + ': ' + result.group.querySelector('.row-result').textContent).join(' ');
+});
+form.hidden = false;
+</script>
+</body>
+</html>
