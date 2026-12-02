@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Packet | CIT 160</title>
+<style>
+:root { color-scheme: dark; background: #081321; color: #edf6ff; font: 1rem/1.55 system-ui, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 66rem; margin: auto; padding: clamp(1rem, 4vw, 2.5rem); }
+h1 { margin: 0; font-size: clamp(2.3rem, 8vw, 4rem); line-height: 1.06; }
+h2 { font-size: 1.25rem; margin-top: 0; }
+.course { color: #a5e6f5; margin: 0 0 .5rem; }
+.panel { border: 1px solid #526e8a; border-radius: .9rem; padding: clamp(.9rem, 3vw, 1.4rem); margin-block: 1.2rem; background: #102039; }
+#stage { height: clamp(16rem, 48vw, 25rem); border-radius: .65rem; background: radial-gradient(ellipse at center, #375470, #22374f); overflow: hidden; }
+canvas { display: block; width: 100%; height: 100%; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: .9rem; }
+button { color: #0b2032; background: #9ae8f6; border: 2px solid #9ae8f6; border-radius: .45rem; padding: .45rem .85rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
+:focus-visible { outline: 3px solid #ffda82; outline-offset: 3px; }
+#graphic-status, .hint { color: #c6dcef; }
+#layers { padding-left: 1.7rem; }
+#layers > li { margin-block: .55rem; padding-inline-start: .15rem; }
+details { border: 1px solid #5a7591; border-inline-start: .3rem solid var(--layer); border-radius: .4rem; background: #172c46; }
+summary { cursor: pointer; font-weight: 700; min-height: 44px; padding: .65rem .8rem; }
+details p { margin: 0; padding: .15rem .8rem .85rem; max-width: 75ch; }
+summary:hover { background: #203c5b; }
+code { color: #b6efff; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="course">CIT 160 · Intro to Networking</p>
+    <h1>Inside the Packet</h1>
+    <p>Follow a web request as TCP, IPv4, and Ethernet add the information needed to deliver it.</p>
+  </header>
+  <section class="panel" aria-labelledby="inspect-title">
+    <h2 id="inspect-title">Inspect an Ethernet frame</h2>
+    <p class="hint">The pieces are listed in the order they appear on the wire, starting with the Ethernet header. Open a piece to see what it does.</p>
+    <div class="toolbar" id="toolbar" hidden>
+      <button type="button" id="expand" aria-controls="stage">Expand stack</button>
+    </div>
+    <div id="stage" hidden aria-hidden="true"></div>
+    <p id="graphic-status" role="status"></p>
+    <ol id="layers">
+      <li style="--layer:#fbc682"><details open><summary>Ethernet header</summary><p>Contains the source and destination MAC addresses for this link. On the first link to a remote network, the destination MAC address belongs to the default gateway. The EtherType field identifies IPv4 as the encapsulated protocol.</p></details></li>
+      <li style="--layer:#88dbff"><details open><summary>IPv4 header</summary><p>Contains the source and destination IP addresses. Routers use the destination address to decide where to forward the packet. The protocol field identifies TCP, and the TTL decreases at every router.</p></details></li>
+      <li style="--layer:#b8aaff"><details open><summary>TCP header</summary><p>Contains source and destination ports. This example uses destination port <code>80</code> for HTTP. Sequence and acknowledgment numbers support reliable, ordered delivery.</p></details></li>
+      <li style="--layer:#a2e9ab"><details open><summary>Application data</summary><p>The bytes from the application. In this example, they contain an HTTP request such as <code>GET /index.html HTTP/1.1</code>. TCP can split a larger request across multiple segments.</p></details></li>
+      <li style="--layer:#f6aebc"><details open><summary>Ethernet trailer (FCS)</summary><p>The frame check sequence helps the receiver detect transmission errors. It is appended after the payload. When a router builds a new Ethernet frame for the next link, that frame gets a new FCS.</p></details></li>
+    </ol>
+    <p><strong>Encapsulation order:</strong> TCP adds a header to application data to make a segment. IPv4 wraps the segment in a packet. Ethernet adds a header and trailer to make a frame. The 3D stack shows the pieces in wire order, with the Ethernet header on top. The pieces are schematic and their sizes do not represent byte counts.</p>
+  </section>
+</main>
+<script type="module">
+const stage = document.getElementById('stage');
+const toolbar = document.getElementById('toolbar');
+const button = document.getElementById('expand');
+const status = document.getElementById('graphic-status');
+const layers = [...document.querySelectorAll('#layers > li')];
+
+async function start() {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-6, 6, 5, -5, .1, 50);
+  camera.position.set(5, 4, 10);
+  camera.lookAt(0, 0, 0);
+
+  const geometry = new THREE.BoxGeometry(5.8, .47, 2.6);
+  const edgeGeometry = new THREE.EdgesGeometry(geometry);
+  const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x14253a });
+  const slabs = layers.map(layer => {
+    const color = new THREE.Color(layer.style.getPropertyValue('--layer').trim());
+    const side = color.clone().multiplyScalar(.75);
+    const materials = [side, side, color, side, color, side].map(shade =>
+      new THREE.MeshBasicMaterial({ color: shade })
+    );
+    const slab = new THREE.Mesh(geometry, materials);
+    slab.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
+    scene.add(slab);
+    return slab;
+  });
+
+  let expanded = false;
+  function draw() {
+    const spacing = expanded ? 1.27 : .48;
+    slabs.forEach((slab, index) => {
+      slab.position.y = ((slabs.length - 1) / 2 - index) * spacing;
+    });
+    renderer.render(scene, camera);
+  }
+  function resize() {
+    const width = Math.max(1, stage.clientWidth);
+    const height = Math.max(1, stage.clientHeight);
+    const aspect = width / height;
+    camera.top = Math.max(4.2, 4.3 / aspect);
+    camera.bottom = -camera.top;
+    camera.right = camera.top * aspect;
+    camera.left = -camera.right;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width, height, false);
+    draw();
+  }
+
+  stage.append(renderer.domElement);
+  stage.hidden = false;
+  resize();
+  const observer = new ResizeObserver(resize);
+  observer.observe(stage);
+  button.addEventListener('click', () => {
+    expanded = !expanded;
+    button.textContent = expanded ? 'Collapse stack' : 'Expand stack';
+    status.textContent = expanded ? 'The five frame pieces are separated.' : 'The five frame pieces are stacked.';
+    draw();
+  });
+  renderer.domElement.addEventListener('webglcontextlost', () => {
+    observer.disconnect();
+    showTextView();
+  });
+  toolbar.hidden = false;
+}
+
+function showTextView() {
+  const hadFocus = document.activeElement === button;
+  stage.hidden = true;
+  toolbar.hidden = true;
+  status.textContent = 'The 3D view is unavailable. The full frame is described below.';
+  if (hadFocus) layers[0].querySelector('summary').focus();
+}
+start().catch(showTextView);
+</script>
+</body>
+</html>
