@@ -21,10 +21,14 @@ button { color: #0b2032; background: #9ae8f6; border: 2px solid #9ae8f6; border-
 .frame-diagram { margin: 1.15rem 0; }
 .frame-diagram figcaption { font-size: 1.2rem; font-weight: 700; }
 .frame-diagram p { margin: .35rem 0 .75rem; }
-.frame-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19ch), 1fr)); gap: .3rem; padding: 0; margin: 0; }
-.frame-strip li { display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-height: 5rem; padding: .65rem; color: #0b1726; background: var(--field); border: 2px solid transparent; border-radius: .4rem; }
-.frame-strip li.before-frame { color: #edf6ff; background: #203a56; border-color: #90b4d2; border-style: dashed; }
-.frame-strip li[aria-current="step"] { border-color: #fff; outline: 2px solid #0a1b31; outline-offset: -5px; }
+.frame-scroll { overflow-x: auto; padding: .35rem .2rem; }
+.frame-strip { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1.2fr 1.2fr .85fr 2.5fr 1fr; min-width: 44rem; padding: 0; margin: 0; }
+.frame-strip li { display: grid; grid-template-rows: 1fr auto; min-width: 0; color: #0b1726; text-align: center; }
+.frame-strip li[hidden] { display: grid !important; visibility: hidden; }
+.frame-field { display: grid; align-content: center; gap: .25rem; min-height: 6rem; padding: .35rem; background: var(--field); border: 1px solid #142b43; line-height: 1.2; }
+.before-frame .frame-field { color: #edf6ff; background: #203a56; border: 2px dashed #90b4d2; }
+.frame-strip li[aria-current="step"] .frame-field { outline: 2px solid currentColor; outline-offset: -5px; }
+.frame-bytes { color: #edf6ff; border-inline: 1px solid #90b4d2; padding: .25rem; margin-top: .3rem; font-size: .85rem; }
 @media (prefers-reduced-motion: no-preference) {
   .frame-strip li.revealing { animation: reveal-field 420ms ease-out both; }
 }
@@ -35,8 +39,8 @@ button { color: #0b2032; background: #9ae8f6; border: 2px solid #9ae8f6; border-
 .frame-strip code { color: inherit; }
 .frame-value { font-size: .875rem; }
 @media (forced-colors: active) {
-  .frame-strip li { border-color: CanvasText; }
-  .frame-strip li[aria-current="step"] { outline-color: Highlight; }
+  .frame-field, .frame-bytes { border-color: CanvasText; }
+  .frame-strip li[aria-current="step"] .frame-field { outline-color: Highlight; }
 }
 #wire { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
 #wire li { flex: 1 1 10rem; padding: .6rem; border: 2px solid var(--layer); border-radius: .4rem; }
@@ -76,16 +80,19 @@ code { color: #b6efff; overflow-wrap: anywhere; }
     </ol>
     <figure class="frame-diagram" aria-labelledby="frame-caption">
       <figcaption id="frame-caption">Ethernet on the wire</figcaption>
-      <p class="hint">Read in order. The dashed boxes precede the frame. Field widths are schematic.</p>
+      <p class="hint">Read in order. The dashed boxes precede the frame. Field widths are schematic. On narrow screens, scroll the diagram horizontally.</p>
+      <div class="frame-scroll" tabindex="0" role="region" aria-label="Ethernet field diagram">
       <ol class="frame-strip" id="frame-strip">
-        <li class="before-frame" data-reveal="6"><strong>Preamble</strong><span class="frame-value">7 bytes · <code>55 55 55 55 55 55 55</code></span></li>
-        <li class="before-frame" data-reveal="6"><strong>Start Frame Delimiter</strong><span class="frame-value">1 byte · <code>D5</code></span></li>
-        <li style="--field:#9fe0bf" data-reveal="4"><strong>Destination MAC</strong><code>02:00:00:00:10:01</code></li>
-        <li style="--field:#a5e6ef" data-reveal="4"><strong>Source MAC</strong><code>02:00:00:00:10:10</code></li>
-        <li style="--field:#ffd08d" data-reveal="4"><strong>EtherType</strong><code>0x0800 · IPv4</code></li>
-        <li style="--field:#d3c3fb" data-reveal="1"><strong>Payload</strong><span class="frame-value" id="frame-payload">IPv4 packet containing a TCP segment and HTTP data</span></li>
-        <li style="--field:#f6aebc" data-reveal="5"><strong>Frame Check Sequence</strong><span class="frame-value">4 bytes · CRC-32</span></li>
+        <li class="before-frame" data-reveal="6"><div class="frame-field"><strong>Preamble</strong><span class="frame-value">7 bytes · <code>55 55 55 55 55 55 55</code></span></div><span class="frame-bytes">7 bytes</span></li>
+        <li class="before-frame" data-reveal="6"><div class="frame-field"><strong>Start Frame Delimiter</strong><span class="frame-value">1 byte · <code>D5</code></span></div><span class="frame-bytes">1 byte</span></li>
+        <li style="--field:#9fe0bf" data-reveal="4"><div class="frame-field"><strong>Destination MAC</strong><code>02:00:00:00:10:01</code></div><span class="frame-bytes">6 bytes</span></li>
+        <li style="--field:#a5e6ef" data-reveal="4"><div class="frame-field"><strong>Source MAC</strong><code>02:00:00:00:10:10</code></div><span class="frame-bytes">6 bytes</span></li>
+        <li style="--field:#ffd08d" data-reveal="4"><div class="frame-field"><strong>EtherType</strong><code>0x0800 · IPv4</code></div><span class="frame-bytes">2 bytes</span></li>
+        <li style="--field:#d3c3fb" data-reveal="1"><div class="frame-field"><strong>Payload</strong><span class="frame-value" id="frame-payload">IPv4 packet containing a TCP segment and HTTP data</span></div><span class="frame-bytes">46–1500 bytes*</span></li>
+        <li style="--field:#f6aebc" data-reveal="5"><div class="frame-field"><strong>Frame Check Sequence</strong><span class="frame-value">4 bytes · CRC-32</span></div><span class="frame-bytes">4 bytes</span></li>
       </ol>
+      </div>
+      <p class="hint">*The data field includes padding when needed. A standard untagged frame is 64–1518 bytes from Destination MAC through FCS, excluding the preamble and delimiter.</p>
     </figure>
     <details style="--layer:#90b4d2">
       <summary>What the preamble and Start Frame Delimiter do</summary>
