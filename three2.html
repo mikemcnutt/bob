@@ -14,12 +14,30 @@ h1 { margin: 0; font-size: clamp(2.3rem, 8vw, 4rem); line-height: 1.06; }
 h2 { font-size: 1.25rem; margin-top: 0; }
 .course { color: #a5e6f5; margin: 0 0 .5rem; }
 .panel { border: 1px solid #526e8a; border-radius: .9rem; padding: clamp(.9rem, 3vw, 1.4rem); margin-block: 1.2rem; background: #102039; }
-#stage { height: clamp(16rem, 48vw, 25rem); border-radius: .65rem; background: radial-gradient(ellipse at center, #375470, #22374f); overflow: hidden; }
-canvas { display: block; width: 100%; height: 100%; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: .9rem; }
 button { color: #0b2032; background: #9ae8f6; border: 2px solid #9ae8f6; border-radius: .45rem; padding: .45rem .85rem; min-height: 44px; font: inherit; font-weight: 700; cursor: pointer; }
 :focus-visible { outline: 3px solid #ffda82; outline-offset: 3px; }
-#graphic-status, .hint { color: #c6dcef; }
+.hint { color: #c6dcef; }
+.frame-diagram { margin: 1.15rem 0; }
+.frame-diagram figcaption { font-size: 1.2rem; font-weight: 700; }
+.frame-diagram p { margin: .35rem 0 .75rem; }
+.frame-strip { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19ch), 1fr)); gap: .3rem; padding: 0; margin: 0; }
+.frame-strip li { display: flex; flex-direction: column; justify-content: center; gap: .3rem; min-height: 5rem; padding: .65rem; color: #0b1726; background: var(--field); border: 2px solid transparent; border-radius: .4rem; }
+.frame-strip li.before-frame { color: #edf6ff; background: #203a56; border-color: #90b4d2; border-style: dashed; }
+.frame-strip li[aria-current="step"] { border-color: #fff; outline: 2px solid #0a1b31; outline-offset: -5px; }
+@media (prefers-reduced-motion: no-preference) {
+  .frame-strip li.revealing { animation: reveal-field 420ms ease-out both; }
+}
+@keyframes reveal-field {
+  from { opacity: 0; transform: translateY(.65rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.frame-strip code { color: inherit; }
+.frame-value { font-size: .875rem; }
+@media (forced-colors: active) {
+  .frame-strip li { border-color: CanvasText; }
+  .frame-strip li[aria-current="step"] { outline-color: Highlight; }
+}
 #wire { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
 #wire li { flex: 1 1 10rem; padding: .6rem; border: 2px solid var(--layer); border-radius: .4rem; }
 #wire li[aria-current="step"] { background: #234467; }
@@ -49,6 +67,24 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       <button type="button" id="reset">Reset build</button>
     </div>
     <p id="build-status" role="status" aria-atomic="true"></p>
+    <figure class="frame-diagram" aria-labelledby="frame-caption">
+      <figcaption id="frame-caption">Ethernet on the wire</figcaption>
+      <p class="hint">Read in order. The dashed boxes precede the frame. Field widths are schematic.</p>
+      <ol class="frame-strip" id="frame-strip">
+        <li class="before-frame" data-reveal="6"><strong>Preamble</strong><span class="frame-value">7 bytes · <code>55 55 55 55 55 55 55</code></span></li>
+        <li class="before-frame" data-reveal="6"><strong>Start Frame Delimiter</strong><span class="frame-value">1 byte · <code>D5</code></span></li>
+        <li style="--field:#9fe0bf" data-reveal="4"><strong>Destination MAC</strong><code>02:00:00:00:10:01</code></li>
+        <li style="--field:#a5e6ef" data-reveal="4"><strong>Source MAC</strong><code>02:00:00:00:10:10</code></li>
+        <li style="--field:#ffd08d" data-reveal="4"><strong>EtherType</strong><code>0x0800 · IPv4</code></li>
+        <li style="--field:#d3c3fb" data-reveal="1"><strong>Payload</strong><span class="frame-value" id="frame-payload">IPv4 packet containing a TCP segment and HTTP data</span></li>
+        <li style="--field:#f6aebc" data-reveal="5"><strong>Frame Check Sequence</strong><span class="frame-value">4 bytes · CRC-32</span></li>
+      </ol>
+    </figure>
+    <details style="--layer:#90b4d2">
+      <summary>What the preamble and Start Frame Delimiter do</summary>
+      <p><strong>Preamble:</strong> Seven <code>0x55</code> bytes create an alternating bit pattern. This helps the receiving Ethernet interface synchronize to the incoming signal before it reads the frame.</p>
+      <p><strong>Start Frame Delimiter (SFD):</strong> The next byte, <code>0xD5</code>, breaks that alternating pattern. It tells the receiver that the next byte is the first byte of the destination MAC address. The preamble and SFD travel before the MAC frame and are outside the FCS coverage.</p>
+    </details>
     <ol id="wire" aria-label="Frame pieces in wire order" hidden>
       <li style="--layer:#fbc682" data-step="4"><strong>Ethernet header</strong><code>Source MAC: 02:00:00:00:10:10</code><code>Destination MAC: 02:00:00:00:10:01</code><code>EtherType: 0x0800</code></li>
       <li style="--layer:#88dbff" data-step="3"><strong>IPv4 header</strong><code>Source IP: 192.168.10.10</code><code>Destination IP: 192.168.20.20</code><code>TTL: 64 · Protocol: TCP (6)</code></li>
@@ -57,11 +93,6 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       <li style="--layer:#f6aebc" data-step="5"><strong>Ethernet trailer</strong><code>FCS: CRC-32 over the frame</code></li>
     </ol>
     <noscript><p>Enable JavaScript for the step-by-step build. The frame explanations are available below.</p></noscript>
-    <div class="toolbar" id="toolbar" hidden>
-      <button type="button" id="expand" aria-controls="stage">Expand stack</button>
-    </div>
-    <div id="stage" hidden aria-hidden="true"></div>
-    <p id="graphic-status" role="status"></p>
     <ol id="layers">
       <li style="--layer:#fbc682"><details open><summary>Ethernet header</summary><p>Contains the source and destination MAC addresses for this link. On the first link to a remote network, the destination MAC address belongs to the default gateway. The EtherType field identifies IPv4 as the encapsulated protocol.</p></details></li>
       <li style="--layer:#88dbff"><details open><summary>IPv4 header</summary><p>Contains the source and destination IP addresses. Routers use the destination address to decide where to forward the packet. The protocol field identifies TCP, and the TTL decreases at every router.</p></details></li>
@@ -69,29 +100,31 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       <li style="--layer:#a2e9ab"><details open><summary>Application data</summary><p>The bytes from the application. In this example, they contain an HTTP request such as <code>GET /index.html HTTP/1.1</code>. TCP can split a larger request across multiple segments.</p></details></li>
       <li style="--layer:#f6aebc"><details open><summary>Ethernet trailer (FCS)</summary><p>The frame check sequence helps the receiver detect transmission errors. It is appended after the payload. When a router builds a new Ethernet frame for the next link, that frame gets a new FCS.</p></details></li>
     </ol>
-    <p><strong>Encapsulation order:</strong> TCP adds a header to application data to make a segment. IPv4 wraps the segment in a packet. Ethernet adds a header and trailer to make a frame. The 3D stack shows the pieces in wire order, with the Ethernet header on top. The pieces are schematic and their sizes do not represent byte counts.</p>
+    <p><strong>Encapsulation order:</strong> TCP adds a header to application data to make a segment. IPv4 wraps the segment in a packet. Ethernet adds a header and trailer to make a frame. The diagram shows the transmission order, with the destination MAC address first in the frame.</p>
   </section>
 </main>
 <script type="module">
-const stage = document.getElementById('stage');
-const toolbar = document.getElementById('toolbar');
-const button = document.getElementById('expand');
-const status = document.getElementById('graphic-status');
-const layers = [...document.querySelectorAll('#layers > li')];
 const wire = [...document.querySelectorAll('#wire li')];
+const strip = [...document.querySelectorAll('#frame-strip li')];
+const payloadLabel = document.getElementById('frame-payload');
+const payloadStates = [
+  '',
+  'HTTP request',
+  'TCP header + HTTP request',
+  'IPv4 header + TCP header + HTTP request'
+];
 const add = document.getElementById('add');
 const reset = document.getElementById('reset');
 const buildStatus = document.getElementById('build-status');
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const messages = [
   'Start with the HTTP request.',
   'TCP adds the source and destination ports. The result is a TCP segment.',
   'IPv4 adds the end-to-end IP addresses. The result is an IP packet.',
   'Ethernet adds MAC addresses for this link. The destination MAC is the default gateway because the server is on another subnet.',
-  'Ethernet appends the frame check sequence. The frame is ready to transmit.'
+  'Ethernet appends the frame check sequence. The MAC frame is complete.',
+  'For transmission, the Ethernet interface sends seven preamble bytes and a Start Frame Delimiter before the destination MAC address.'
 ];
 let step = 0;
-let redraw = () => {};
 
 function showStep(animate = false) {
   wire.forEach(piece => {
@@ -100,11 +133,19 @@ function showStep(animate = false) {
     if (order === step) piece.setAttribute('aria-current', 'step');
     else piece.removeAttribute('aria-current');
   });
+  strip.forEach(field => {
+    const order = Number(field.dataset.reveal);
+    field.hidden = order > step;
+    field.classList.toggle('revealing', animate && order === step);
+    const active = field.contains(payloadLabel) ? step > 0 && step <= 3 : order === step;
+    if (active) field.setAttribute('aria-current', 'step');
+    else field.removeAttribute('aria-current');
+  });
+  payloadLabel.textContent = payloadStates[Math.min(step, 3)];
   add.setAttribute('aria-disabled', String(step === messages.length));
   buildStatus.textContent = step
     ? 'Step ' + step + ' of ' + messages.length + '. ' + messages[step - 1]
     : 'Select Add next piece to start building the frame.';
-  redraw(animate);
 }
 add.addEventListener('click', () => {
   if (step < messages.length) { step++; showStep(true); }
@@ -114,95 +155,6 @@ document.getElementById('wire').hidden = false;
 document.getElementById('build-controls').hidden = false;
 showStep();
 
-async function start() {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-6, 6, 5, -5, .1, 50);
-  camera.position.set(5, 4, 10);
-  camera.lookAt(0, 0, 0);
-
-  const geometry = new THREE.BoxGeometry(5.8, .47, 2.6);
-  const edgeGeometry = new THREE.EdgesGeometry(geometry);
-  const edgeMaterial = new THREE.LineBasicMaterial({ color: 0x14253a });
-  const slabs = layers.map(layer => {
-    const color = new THREE.Color(layer.style.getPropertyValue('--layer').trim());
-    const side = color.clone().multiplyScalar(.75);
-    const materials = [side, side, color, side, color, side].map(shade =>
-      new THREE.MeshBasicMaterial({ color: shade })
-    );
-    const slab = new THREE.Mesh(geometry, materials);
-    slab.add(new THREE.LineSegments(edgeGeometry, edgeMaterial));
-    scene.add(slab);
-    return slab;
-  });
-
-  let expanded = false;
-  let animation = 0;
-  function draw(offset = 0) {
-    const spacing = expanded ? 1.27 : .48;
-    slabs.forEach((slab, index) => {
-      const order = Number(wire[index].dataset.step);
-      slab.visible = order <= step;
-      slab.position.y = ((slabs.length - 1) / 2 - index) * spacing;
-      slab.position.x = order === step ? offset : 0;
-    });
-    renderer.render(scene, camera);
-  }
-  function resize() {
-    const width = Math.max(1, stage.clientWidth);
-    const height = Math.max(1, stage.clientHeight);
-    const aspect = width / height;
-    camera.top = Math.max(4.2, 4.3 / aspect);
-    camera.bottom = -camera.top;
-    camera.right = camera.top * aspect;
-    camera.left = -camera.right;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-    draw();
-  }
-
-  redraw = animate => {
-    cancelAnimationFrame(animation);
-    if (!animate || motion.matches) { draw(); return; }
-    const startTime = performance.now();
-    function enter(now) {
-      const progress = Math.min(1, (now - startTime) / 420);
-      draw(2.2 * (1 - progress) ** 2);
-      if (progress < 1) animation = requestAnimationFrame(enter);
-    }
-    draw(2.2);
-    animation = requestAnimationFrame(enter);
-  };
-  stage.append(renderer.domElement);
-  stage.hidden = false;
-  resize();
-  const observer = new ResizeObserver(resize);
-  observer.observe(stage);
-  button.addEventListener('click', () => {
-    expanded = !expanded;
-    button.textContent = expanded ? 'Collapse stack' : 'Expand stack';
-    status.textContent = expanded ? 'The five frame pieces are separated.' : 'The five frame pieces are stacked.';
-    draw();
-  });
-  renderer.domElement.addEventListener('webglcontextlost', () => {
-    observer.disconnect();
-    cancelAnimationFrame(animation);
-    showTextView();
-  });
-  toolbar.hidden = false;
-}
-
-function showTextView() {
-  const hadFocus = document.activeElement === button;
-  redraw = () => {};
-  stage.hidden = true;
-  toolbar.hidden = true;
-  status.textContent = 'The 3D view is unavailable. The full frame is described below.';
-  if (hadFocus) layers[0].querySelector('summary').focus();
-}
-start().catch(showTextView);
 </script>
 </body>
 </html>
