@@ -67,6 +67,13 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       <button type="button" id="reset">Reset build</button>
     </div>
     <p id="build-status" role="status" aria-atomic="true"></p>
+    <ol id="wire" aria-label="Frame pieces in wire order" hidden>
+      <li style="--layer:#fbc682" data-step="4"><strong>Ethernet header</strong><code>Source MAC: 02:00:00:00:10:10</code><code>Destination MAC: 02:00:00:00:10:01</code><code>EtherType: 0x0800</code></li>
+      <li style="--layer:#88dbff" data-step="3"><strong>IPv4 header</strong><code>Source IP: 192.168.10.10</code><code>Destination IP: 192.168.20.20</code><code>TTL: 64 · Protocol: TCP (6)</code></li>
+      <li style="--layer:#b8aaff" data-step="2"><strong>TCP header</strong><code>Source port: 51514</code><code>Destination port: 80 (HTTP)</code></li>
+      <li style="--layer:#a2e9ab" data-step="1"><strong>Application data</strong><code>GET /index.html HTTP/1.1</code></li>
+      <li style="--layer:#f6aebc" data-step="5"><strong>Ethernet trailer</strong><code>FCS: CRC-32 over the frame</code></li>
+    </ol>
     <figure class="frame-diagram" aria-labelledby="frame-caption">
       <figcaption id="frame-caption">Ethernet on the wire</figcaption>
       <p class="hint">Read in order. The dashed boxes precede the frame. Field widths are schematic.</p>
@@ -85,13 +92,6 @@ code { color: #b6efff; overflow-wrap: anywhere; }
       <p><strong>Preamble:</strong> Seven <code>0x55</code> bytes create an alternating bit pattern. This helps the receiving Ethernet interface synchronize to the incoming signal before it reads the frame.</p>
       <p><strong>Start Frame Delimiter (SFD):</strong> The next byte, <code>0xD5</code>, breaks that alternating pattern. It tells the receiver that the next byte is the first byte of the destination MAC address. The preamble and SFD travel before the MAC frame and are outside the FCS coverage.</p>
     </details>
-    <ol id="wire" aria-label="Frame pieces in wire order" hidden>
-      <li style="--layer:#fbc682" data-step="4"><strong>Ethernet header</strong><code>Source MAC: 02:00:00:00:10:10</code><code>Destination MAC: 02:00:00:00:10:01</code><code>EtherType: 0x0800</code></li>
-      <li style="--layer:#88dbff" data-step="3"><strong>IPv4 header</strong><code>Source IP: 192.168.10.10</code><code>Destination IP: 192.168.20.20</code><code>TTL: 64 · Protocol: TCP (6)</code></li>
-      <li style="--layer:#b8aaff" data-step="2"><strong>TCP header</strong><code>Source port: 51514</code><code>Destination port: 80 (HTTP)</code></li>
-      <li style="--layer:#a2e9ab" data-step="1"><strong>Application data</strong><code>GET /index.html HTTP/1.1</code></li>
-      <li style="--layer:#f6aebc" data-step="5"><strong>Ethernet trailer</strong><code>FCS: CRC-32 over the frame</code></li>
-    </ol>
     <noscript><p>Enable JavaScript for the step-by-step build. The frame explanations are available below.</p></noscript>
     <ol id="layers">
       <li style="--layer:#fbc682"><details open><summary>Ethernet header</summary><p>Contains the source and destination MAC addresses for this link. On the first link to a remote network, the destination MAC address belongs to the default gateway. The EtherType field identifies IPv4 as the encapsulated protocol.</p></details></li>
