@@ -92,7 +92,9 @@ code { color: #b6efff; overflow-wrap: anywhere; }
         <li style="--field:#f6aebc" data-reveal="5"><div class="frame-field"><strong>Frame Check Sequence</strong><span class="frame-value">4 bytes · CRC-32</span></div><span class="frame-bytes">4 bytes</span></li>
       </ol>
       </div>
-      <p class="hint">*The data field includes padding when needed. A standard untagged frame is 64–1518 bytes from Destination MAC through FCS, excluding the preamble and delimiter.</p>
+      <p class="hint" data-explain="1">*The Ethernet data field includes padding when needed to reach the 46-byte minimum.</p>
+      <p class="hint" data-explain="5">A standard untagged Ethernet frame is 64–1518 bytes, counting from the destination MAC address through the FCS.</p>
+      <p class="hint" data-explain="6">The preamble and Start Frame Delimiter are sent before the frame and are excluded from that byte count.</p>
     </figure>
     <details data-explain="6" style="--layer:#90b4d2">
       <summary>What the preamble and Start Frame Delimiter do</summary>
