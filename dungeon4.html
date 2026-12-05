@@ -9,7 +9,7 @@
   :root { color-scheme: dark; --bg:#101018; --panel:#1d1d2b; --panel2:#282739; --text:#f5eed7; --muted:#d8cebe; --gold:#f6cf75; --edge:#7a684c; --green:#a3efba; --focus:#fff4ad; }
   *,*::before,*::after { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -25%,#373047 0%,#191724 48%,#0e0e17 100%) fixed; font: 1rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  body { margin:0; color:var(--text); background:radial-gradient(ellipse at 50% -25%,#373047 0%,#191724 48%,#0e0e17 100%) fixed; font: 1rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif; }
   button,input { font:inherit; }
   button { cursor:pointer; }
   button:disabled { cursor:not-allowed; }
@@ -22,7 +22,10 @@
   .subtitle { color:var(--muted); margin:12px 0 0; }
   .hud { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; margin:18px 0; padding:18px; background:#252333; border:1px solid var(--edge); border-radius:14px; }
   .hud-identity { display:flex; align-items:center; gap:12px; min-width:0; }
-  .avatar { display:grid; place-items:center; width:54px; height:54px; font-size:1.8rem; background:#393344; border:1px solid #967f5a; border-radius:10px; flex:none; }
+  .avatar { display:grid; place-items:center; width:90px; height:90px; background:linear-gradient(180deg,#4d4458,#2b2735); border:2px solid #b79b63; border-radius:16px; flex:none; box-shadow:inset 0 0 0 1px #0005, 0 6px 14px #0006; overflow:hidden; }
+  .avatar svg { width:100%; height:100%; display:block; }
+  .portrait-svg .bob { animation:portraitBob 3.2s ease-in-out infinite; transform-origin:center; }
+  .portrait-svg .eyes { animation:portraitBlink 5.5s infinite; transform-origin:center; }
   .player-title { font-weight:800; color:#fff1bd; font-size:1.1rem; overflow-wrap:anywhere; }
   .player-sub { font-size:1rem; color:var(--muted); }
   .resources { display:flex; gap:15px; flex-wrap:wrap; justify-content:flex-end; color:#ffe8a4; font-weight:700; }
@@ -44,12 +47,23 @@
   .class-description { margin-top:14px; font-size:1rem; color:var(--text); }
   .class-description ul { padding-left:22px; }
   .section-title { margin:24px 0 12px; color:#ffdfa0; font-size:clamp(1rem,1.6vw,1.15rem); }
-  .map-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-  .map-grid button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:92px; text-align:center; background:#242333; }
-  .map-grid button[aria-current=step] { border-color:#ffd77f; background:#4d3c2b; }
-  .map-grid button.complete { border-color:#8bd3a0; background:#213b32; }
-  .map-grid button:disabled { opacity:.64; border-style:dashed; }
-  .map-title { font-size:1rem; }
+  .map-wrap { background:linear-gradient(180deg,#221f2d,#171620); border:1px solid #7b684b; border-radius:16px; padding:14px; box-shadow:inset 0 0 0 1px #0004; }
+  .map-grid { position:relative; min-height:320px; border:1px solid #5f523c; border-radius:14px; overflow:hidden; background:
+      radial-gradient(circle at 20% 20%, #2c2940 0%, transparent 28%),
+      radial-gradient(circle at 80% 75%, #27233a 0%, transparent 24%),
+      linear-gradient(180deg,#12131d,#0f1018); }
+  .map-grid::before { content:''; position:absolute; inset:0; background-image:radial-gradient(#ffffff10 1px, transparent 1px); background-size:22px 22px; pointer-events:none; }
+  .map-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .map-lines path, .map-lines line { stroke:#7f6c48; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; opacity:.95; }
+  .map-lines .glow { stroke:#d2b06a; stroke-width:3; opacity:.8; }
+  .room-node { position:absolute; width:min(35%, 180px); min-width:140px; transform:translate(-50%,-50%); }
+  .room-node button { width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:102px; text-align:center; background:#242333; border:2px solid #a99262; border-radius:12px; color:#fff0c3; box-shadow:0 8px 16px #0007; padding:12px 10px; }
+  .room-node button:hover:not(:disabled) { background:#685139; }
+  .room-node button[aria-current=step] { border-color:#ffd77f; background:#4d3c2b; }
+  .room-node button.complete { border-color:#8bd3a0; background:#213b32; }
+  .room-node button:disabled { opacity:.7; border-style:dashed; }
+  .room-glyph { font-size:1.35rem; line-height:1; }
+  .map-title { font-size:1rem; font-weight:700; }
   .map-status { color:var(--muted); font-size:1rem; }
   .room { margin:14px 0; padding:22px; background:#1b1b29; border:2px solid #665c50; border-radius:14px; box-shadow:0 8px 22px #0004; scroll-margin-top:15px; }
   .room[data-state=locked] { opacity:.78; }
@@ -87,7 +101,18 @@
   .toast { position:fixed; bottom:20px; right:20px; z-index:50; max-width:min(420px,calc(100vw - 32px)); background:#352c43; border:2px solid #f0c86c; color:#fff4c9; padding:15px; border-radius:12px; box-shadow:0 12px 30px #0009; }
   .toast[hidden],[hidden] { display:none !important; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  @media (max-width:720px) { .setup { grid-template-columns:1fr; } .hud { grid-template-columns:1fr; } .resources { justify-content:flex-start; } .map-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @keyframes portraitBob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-2px); } }
+  @keyframes portraitBlink { 0%, 44%, 48%, 100% { transform:scaleY(1); } 46% { transform:scaleY(.12); } }
+  @media (max-width:720px) { .setup { grid-template-columns:1fr; } .hud { grid-template-columns:1fr; } .resources { justify-content:flex-start; } .room-node { width:min(40%, 170px); min-width:125px; } .map-grid { min-height:340px; } }
+  @media (max-width:560px) {
+    .avatar { width:76px; height:76px; }
+    .map-grid { min-height:430px; }
+    .room-node { width:min(64%, 220px); }
+    .room-node[data-node='0'] { left:50% !important; top:16% !important; }
+    .room-node[data-node='1'] { left:50% !important; top:39% !important; }
+    .room-node[data-node='2'] { left:50% !important; top:62% !important; }
+    .room-node[data-node='3'] { left:50% !important; top:85% !important; }
+  }
   @media (max-width:420px) { .class-buttons { grid-template-columns:1fr; } .room-head { align-items:start; } .room-icon { width:48px;height:48px;font-size:1.4rem; } .room { padding:15px; } }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
 </style>
@@ -136,7 +161,7 @@
   <section aria-labelledby="mapHeading">
     <h2 id="mapHeading" class="section-title pixel">🗺️ Dungeon mini-map</h2>
     <p>Choose an unlocked chamber to jump directly to it. Complete each chamber to open the next.</p>
-    <div class="map-grid" id="mapGrid" aria-label="Chamber navigation"></div>
+    <div class="map-wrap"><div class="map-grid" id="mapGrid" aria-label="Chamber navigation"></div></div>
   </section>
 
   <section aria-labelledby="chambersHeading">
@@ -235,6 +260,15 @@
   const chamberThemes = ['library', 'wisdom', 'training', 'throne'];
   const chamberLocations = ['Ancient Library', 'Hall of Wisdom', 'Training Grounds', 'Throne Room'];
   const classIcons = { Wizard:'🧙', Rogue:'🗡️', Barbarian:'💥', Fighter:'🛡️' };
+  function getPortraitSVG(role) {
+    const portraits = {
+      Wizard: `<svg class="portrait-svg" viewBox="0 0 90 90" aria-hidden="true"><g class="bob"><rect x="0" y="0" width="90" height="90" fill="#2d2938"/><circle cx="45" cy="46" r="18" fill="#f2cfb2"/><path d="M18 31 45 9 72 31 58 34 53 20 45 36 37 20 32 34Z" fill="#5f4db5"/><path d="M24 64q21-16 42 0v16H24Z" fill="#4b3a8e"/><g class="eyes" fill="#2a2332"><rect x="35" y="42" width="5" height="2" rx="1"/><rect x="50" y="42" width="5" height="2" rx="1"/></g><path d="M41 49q4 3 8 0" stroke="#7a4a3a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M70 20 77 27 71 33" stroke="#8ee8ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="19" r="4" fill="#8ee8ff" opacity=".95"/></g></svg>`,
+      Rogue: `<svg class="portrait-svg" viewBox="0 0 90 90" aria-hidden="true"><g class="bob"><rect x="0" y="0" width="90" height="90" fill="#2a2b31"/><path d="M20 66q4-36 25-48 21 12 25 48Z" fill="#3b584f"/><circle cx="45" cy="44" r="16" fill="#e8c2a1"/><path d="M28 36q7-18 17-22 10 4 17 22-11-7-34 0" fill="#20352e"/><g class="eyes" fill="#1c1a1f"><rect x="36" y="42" width="5" height="2" rx="1"/><rect x="49" y="42" width="5" height="2" rx="1"/></g><path d="M41 49q4 2 8 0" stroke="#74453a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M67 57l8-15 4 4-8 15z" fill="#d8d8d8"/><path d="M66 58l3-5 5 5-5 3z" fill="#74453a"/></g></svg>`,
+      Barbarian: `<svg class="portrait-svg" viewBox="0 0 90 90" aria-hidden="true"><g class="bob"><rect x="0" y="0" width="90" height="90" fill="#382823"/><circle cx="45" cy="43" r="17" fill="#dfb08a"/><path d="M26 39q4-17 19-17 15 0 19 17l-5-2-3-7-4 7-7-5-7 5-4-7-3 7Z" fill="#7e4326"/><path d="M28 66q17-11 34 0v16H28Z" fill="#84351f"/><path d="M36 50q9 6 18 0-2 10-9 10t-9-10" fill="#5d2d1d"/><g class="eyes" fill="#1d1715"><rect x="35" y="42" width="5" height="2" rx="1"/><rect x="50" y="42" width="5" height="2" rx="1"/></g><path d="M12 31 22 22l5 5-10 10z" fill="#c7b190"/><path d="M16 27l6-5 7 7-5 6z" fill="#70645a"/></g></svg>`,
+      Fighter: `<svg class="portrait-svg" viewBox="0 0 90 90" aria-hidden="true"><g class="bob"><rect x="0" y="0" width="90" height="90" fill="#262e3b"/><circle cx="45" cy="45" r="16" fill="#efc9aa"/><path d="M27 31q18-18 36 0v17H27Z" fill="#9aa7bb"/><path d="M34 26h22l5 7H29Z" fill="#c8d1dc"/><path d="M39 29v11M51 29v11" stroke="#6c7587" stroke-width="3" stroke-linecap="round"/><g class="eyes" fill="#21242c"><rect x="36" y="43" width="5" height="2" rx="1"/><rect x="49" y="43" width="5" height="2" rx="1"/></g><path d="M41 50q4 2 8 0" stroke="#74453a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M67 57a10 10 0 1 0 0 .1Zm0 0h10" stroke="#d8e3f0" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`
+    };
+    return portraits[role] || `<svg class="portrait-svg" viewBox="0 0 90 90" aria-hidden="true"><g class="bob"><rect x="0" y="0" width="90" height="90" fill="#2e2b38"/><path d="M45 12 63 20v18c0 12-7 22-18 29-11-7-18-17-18-29V20z" fill="#6d5c88" stroke="#cdb27a" stroke-width="3"/><path d="M45 23v28M31 37h28" stroke="#f6eed7" stroke-width="4" stroke-linecap="round"/></g></svg>`;
+  }
   const $ = id => document.getElementById(id);
   const state = { name:'', role:'', completed:[false,false,false,false], open:[false,false,false,false] };
   let storageAvailable = true;
@@ -346,7 +380,7 @@
     $('progressLabel').textContent = `${n} of ${chambers.length} chambers reviewed`;
     $('playerIdentity').textContent = state.name.trim() || 'Adventurer';
     $('playerRole').textContent = state.role || 'Choose your class below';
-    $('playerAvatar').textContent = classIcons[state.role] || '🛡️';
+    $('playerAvatar').innerHTML = getPortraitSVG(state.role);
     document.querySelectorAll('[data-class]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.class === state.role)));
     $('class-description').innerHTML = getClassDescription(state.role);
     $('badges').hidden = n === 0;
@@ -362,24 +396,55 @@
   }
   function renderMap() {
     $('mapGrid').replaceChildren();
+    const mobileMap = window.matchMedia('(max-width: 560px)').matches;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'map-lines');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = mobileMap ? `
+      <path class="main-branch" d="M50 16 L50 39 L50 62 L50 85" />
+      <path class="glow" d="M50 16 L50 39 L50 62 L50 85" />` : `
+      <path class="main-branch" d="M22 24 L50 24 L50 50 L78 50 L78 76" />
+      <path class="glow" d="M22 24 L50 24 L50 50 L78 50 L78 76" />
+      <line x1="22" y1="24" x2="22" y2="50" />
+      <line class="glow" x1="22" y1="24" x2="22" y2="50" />
+      <line x1="50" y1="50" x2="50" y2="76" />
+      <line class="glow" x1="50" y1="50" x2="50" y2="76" />`;
+    $('mapGrid').appendChild(svg);
+    const nodePositions = mobileMap ? [
+      { left:'50%', top:'16%' },
+      { left:'50%', top:'39%' },
+      { left:'50%', top:'62%' },
+      { left:'50%', top:'85%' }
+    ] : [
+      { left:'22%', top:'24%' },
+      { left:'78%', top:'24%' },
+      { left:'22%', top:'76%' },
+      { left:'78%', top:'76%' }
+    ];
     chambers.forEach((ch,i) => {
       const done = state.completed[i], available = unlocked(i);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'room-node';
+      wrapper.dataset.node = String(i);
+      wrapper.style.left = nodePositions[i].left;
+      wrapper.style.top = nodePositions[i].top;
       const button = document.createElement('button');
       button.type = 'button';
       if (done) button.classList.add('complete');
       if (!done && available) button.setAttribute('aria-current','step');
       button.disabled = !available;
       button.setAttribute('aria-label', `${ch.name}: ${done ? 'reviewed' : available ? 'available' : 'locked'}. ${available ? 'Go to chamber.' : ''}`);
-      const title = document.createElement('span'); title.className='map-title'; title.textContent=`${ch.icon} ${['I','II','III','IV'][i]} · ${chamberLocations[i]}`;
-      const small = document.createElement('span'); small.className='map-status'; small.textContent=done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked';
-      button.append(title,small);
+      button.innerHTML = `<span class="room-glyph" aria-hidden="true">${ch.icon}</span><span class="map-title">${['I','II','III','IV'][i]} · ${chamberLocations[i]}</span><span class="map-status">${done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked'}</span>`;
       button.addEventListener('click', () => {
         const room = $(`chamber-${i}`);
         if (!room) return;
         room.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
         room.querySelector('.enter-btn')?.focus({preventScroll:true});
       });
-      $('mapGrid').appendChild(button);
+      wrapper.appendChild(button);
+      $('mapGrid').appendChild(wrapper);
     });
   }
   function renderChambers() {
