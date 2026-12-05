@@ -24,14 +24,14 @@
   .hint { text-align: center; margin: 14px 10px 0; font-size: .95rem; color: #e9d7a8; letter-spacing: 1px; }
 
   /* ---------- 3D wall ---------- */
-  .scene { perspective: 1400px; padding: 20px 10px 50px; }
+  .scene { perspective: 1400px; perspective-origin: 50% 0%; padding: 20px 10px 50px; }
   .wall {
     width: 100%; max-width: 900px; margin: 0 auto; padding: 18px 18px 8px;
     background: linear-gradient(#2a1a12, #1a0f0a);
     border: 12px solid #5a3a22; border-radius: 6px;
     box-shadow: inset 0 0 50px #000, 0 30px 60px rgba(0,0,0,.7);
     transform-style: preserve-3d;
-    transform: rotateX(var(--rx, 2deg)) rotateY(var(--ry, -6deg));
+    transform: rotateX(var(--rx, -4deg)) rotateY(var(--ry, -6deg));
     transition: transform .25s ease-out;
   }
   .row {
@@ -180,6 +180,15 @@
   .b.v4::after { content: "\2726"; position: absolute; left: 0; right: 0; top: 28%; text-align: center; font-size: 12px; line-height: 1; color: #f0d58a; }
   .b.v5::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; border-bottom: 3px double #d9b45a; background: rgba(0,0,0,.25); }
   .b.v5::after { content: "\2756"; position: absolute; left: 0; right: 0; top: 42%; text-align: center; font-size: 13px; line-height: 1; color: #f0d58a; }
+  .sbook { position: relative; flex: 0 0 auto; display: block; transform-style: preserve-3d; transition: transform .3s ease; --d: 60px; }
+  .sbook:hover { transform: translateZ(54px) translateY(-10px); z-index: 5; }
+  .sbook:has(.b.special:focus-visible) { transform: translateZ(54px) translateY(-10px); z-index: 5; }
+  .sbook .b.special { display: block; }
+  .sbook .b.special:hover, .sbook .b.special:focus-visible { transform: none; }
+  .sbook .f { position: absolute; pointer-events: none; }
+  .sbook .f.top { left: 0; top: 0; width: 100%; height: var(--d); transform-origin: top center; transform: rotateX(-90deg); background: linear-gradient(90deg, var(--c) 0 6px, #e9d9ac 6px calc(100% - 6px), var(--c) calc(100% - 6px)); }
+  .sbook .f.sr { top: 0; right: 0; width: var(--d); height: 100%; transform-origin: right center; transform: rotateY(-90deg); background: linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,.1)), var(--c); box-shadow: inset 0 0 0 3px rgba(217,180,90,.5); }
+  .sbook .f.sl { top: 0; left: 0; width: var(--d); height: 100%; transform-origin: left center; transform: rotateY(90deg); background: linear-gradient(270deg, rgba(0,0,0,.35), rgba(0,0,0,.1)), var(--c); box-shadow: inset 0 0 0 3px rgba(217,180,90,.5); }
   .still .dust, .still .lamp { display: none; }
   .still .b.special:not(.read) { animation: none; box-shadow: 0 0 14px 5px rgba(255,214,120,.8); }
   @media (max-width: 700px) { .ladder { display: none; } }
@@ -275,7 +284,7 @@
     document.body.classList.toggle('still', v);
     pauseBtn.setAttribute('aria-pressed', v);
     pauseBtn.textContent = v ? 'Resume animations' : 'Pause animations';
-    if (v) { wall.style.setProperty('--rx', '2deg'); wall.style.setProperty('--ry', '-6deg'); wall.style.setProperty('--lx', '0px'); }
+    if (v) { wall.style.setProperty('--rx', '-4deg'); wall.style.setProperty('--ry', '-6deg'); wall.style.setProperty('--lx', '0px'); }
   }
 
   function updateStatus() {
@@ -289,13 +298,15 @@
   }
 
   function special(bk) {
+    var w = document.createElement('div'); w.className = 'sbook'; w.style.setProperty('--c', bk.color);
     var s = document.createElement('button');
     s.className = 'b special';
     s.setAttribute('data-title', bk.title);
-    s.style.setProperty('--c', bk.color);
     s.innerHTML = '<span class="ribbon" aria-hidden="true"></span><span class="spine-label">' + bk.title + '</span>';
     s.addEventListener('click', function () { openBook(bk, s); });
-    return s;
+    w.appendChild(s);
+    w.insertAdjacentHTML('beforeend', '<i class="f top" aria-hidden="true"></i><i class="f sr" aria-hidden="true"></i><i class="f sl" aria-hidden="true"></i>');
+    return w;
   }
 
   function build() {
@@ -409,7 +420,7 @@
     if (still) return;
     var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
     wall.style.setProperty('--ry', (-6 + x * 10) + 'deg');
-    wall.style.setProperty('--rx', (2 - y * 6) + 'deg');
+    wall.style.setProperty('--rx', (-4 - y * 6) + 'deg');
     wall.style.setProperty('--lx', (x * 24) + 'px');
     var lamp = $('lamp');
     lamp.style.setProperty('--mx', e.clientX + 'px');
