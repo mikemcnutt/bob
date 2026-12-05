@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Module 8 - Library</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 900px; color: #fff;
+    font-family: 'Lora', serif;
+    background: radial-gradient(ellipse at 50% 20%, #4a3326 0%, #1d120c 70%, #0d0705 100%) fixed;
+    overflow-x: hidden;
+  }
+  h1, h2, .spine-label { font-family: 'UnifrakturCook', cursive; }
+
+  .title {
+    width: 96%; max-width: 1100px; min-height: 120px; margin: 10px auto 0; padding: 20px 9%;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    background: url('https://elearning.kctcs.edu/bbcswebdav/xid-629686510_4') center / 100% 100% no-repeat;
+  }
+  .title h1 { margin: 0; font-size: clamp(1.2rem, 3.2vw, 2rem); }
+  .hint { text-align: center; margin: 14px 10px 0; font-size: .95rem; color: #e9d7a8; letter-spacing: 1px; }
+
+  /* ---------- 3D wall ---------- */
+  .scene { perspective: 1400px; padding: 20px 10px 50px; }
+  .wall {
+    width: 100%; max-width: 900px; margin: 0 auto; padding: 18px 18px 8px;
+    background: linear-gradient(#2a1a12, #1a0f0a);
+    border: 12px solid #5a3a22; border-radius: 6px;
+    box-shadow: inset 0 0 50px #000, 0 30px 60px rgba(0,0,0,.7);
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 2deg)) rotateY(var(--ry, -6deg));
+    transition: transform .25s ease-out;
+  }
+  .row {
+    display: flex; align-items: flex-end; gap: 2px; height: 170px; padding: 0 6px;
+    border-bottom: 16px solid #6b4528; margin-bottom: 14px; overflow: hidden;
+    transform-style: preserve-3d;
+    box-shadow: 0 8px 10px -6px #000;
+  }
+  .row { overflow: visible; }
+  .b {
+    flex: 0 0 auto; border: 0; padding: 0; border-radius: 2px 2px 0 0;
+    background-image: linear-gradient(90deg, rgba(0,0,0,.4), rgba(255,255,255,.14) 25%, rgba(0,0,0,.35));
+    box-shadow: 1px 0 2px rgba(0,0,0,.6);
+  }
+  .b.tilt { transform: rotate(-9deg); transform-origin: bottom left; margin-right: 18px; }
+
+  .b.special {
+    position: relative; width: 58px; height: 158px; cursor: pointer; color: #fff;
+    border: 2px solid #d9b45a; border-bottom: 0;
+    background-color: var(--c);
+    transform: translateZ(0);
+    transition: transform .3s ease, box-shadow .3s ease;
+    animation: glow 2.4s ease-in-out infinite;
+    z-index: 2;
+  }
+  .b.special::before, .b.special::after {
+    content: ""; position: absolute; left: 6px; right: 6px; height: 3px; background: #d9b45a;
+  }
+  .b.special::before { top: 12px; } .b.special::after { bottom: 12px; }
+  .b.special:hover, .b.special:focus-visible {
+    transform: translateZ(45px) translateY(-14px); outline: none;
+    animation-play-state: paused;
+    box-shadow: 0 0 18px 8px rgba(255,214,120,.95), 0 0 50px 18px rgba(255,190,70,.6);
+  }
+  .spine-label {
+    writing-mode: vertical-rl; text-orientation: mixed; font-size: 1.05rem; letter-spacing: 1px;
+    display: block; margin: 0 auto; padding: 22px 0; text-shadow: 0 1px 2px #000;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 8px 2px rgba(255,214,120,.55), 0 0 24px 6px rgba(255,190,70,.3); }
+    50%      { box-shadow: 0 0 16px 6px rgba(255,214,120,.95), 0 0 42px 14px rgba(255,190,70,.55); }
+  }
+
+  /* ---------- Open book overlay ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 10; display: none; align-items: center; justify-content: center;
+    background: rgba(5,2,0,.82); padding: 12px;
+  }
+  .overlay.show { display: flex; }
+  .book-wrap { perspective: 2000px; width: min(960px, 100%); }
+  .open-book {
+    position: relative; display: flex; width: 100%; height: min(82vh, 640px);
+    transform: rotateX(8deg) scale(.7); opacity: 0;
+    transition: transform .7s cubic-bezier(.2,.8,.2,1), opacity .5s;
+    transform-style: preserve-3d;
+    box-shadow: 0 30px 60px #000; border-radius: 6px; background: #4a2a18; padding: 10px;
+  }
+  .overlay.show .open-book { transform: rotateX(0) scale(1); opacity: 1; }
+  .page {
+    flex: 1; padding: 28px 30px; color: #2a1a0e; overflow: auto;
+    background: #e8d3a2 url('https://elearning.kctcs.edu/bbcswebdav/xid-460645625_4') center / 100% 100% no-repeat;
+  }
+  .page.left {
+    flex: 0 0 34%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; border-radius: 4px 0 0 4px; box-shadow: inset -16px 0 18px -12px rgba(0,0,0,.45);
+  }
+  .page.right { border-radius: 0 4px 4px 0; box-shadow: inset 16px 0 18px -12px rgba(0,0,0,.45); font-weight: 700; display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+  .page h2 { font-size: 2rem; margin: 0 0 10px; }
+  .orn { font-size: 2.4rem; color: #8a5a22; }
+  .page p, .page li { line-height: 1.55; margin: 0 0 14px; opacity: 0; transform: translateY(10px);
+    transition: opacity .6s ease, transform .6s ease; }
+  .page .vis { opacity: 1; transform: none; }
+  .page ul { padding-left: 22px; margin: 0; }
+
+  .cover {
+    position: absolute; top: 10px; bottom: 10px; right: 10px; width: calc(50% - 10px);
+    background: var(--c, #6b2d2d); border: 3px solid #d9b45a; border-radius: 0 6px 6px 0;
+    transform-origin: left center; backface-visibility: hidden; pointer-events: none;
+    transform: rotateY(0); transition: transform 1s ease .15s, opacity .3s ease 1s;
+  }
+  .overlay.show .cover { transform: rotateY(-175deg); opacity: 0; }
+
+  .close {
+    position: absolute; top: -14px; right: -6px; z-index: 3; width: 42px; height: 42px; border-radius: 50%;
+    border: 2px solid #d9b45a; background: #5a1f1f; color: #fff; font-size: 1.3rem; cursor: pointer;
+  }
+  .close:focus-visible { outline: 3px solid #fff; }
+
+  .wall { position: relative; }
+  .pg { flex: 1; overflow: auto; padding-right: 6px; transform-origin: left center; }
+  .pg:focus-visible { outline: 2px dashed #5a1f1f; outline-offset: 4px; }
+  .pg.out-f { animation: outF .26s ease-in forwards; }
+  .pg.in-f { animation: inF .26s ease-out; }
+  .pg.out-b { transform-origin: right center; animation: outB .26s ease-in forwards; }
+  .pg.in-b { transform-origin: right center; animation: inB .26s ease-out; }
+  @keyframes outF { to { transform: perspective(1200px) rotateY(-80deg); opacity: 0; } }
+  @keyframes inF { from { transform: perspective(1200px) rotateY(25deg); opacity: 0; } }
+  @keyframes outB { to { transform: perspective(1200px) rotateY(80deg); opacity: 0; } }
+  @keyframes inB { from { transform: perspective(1200px) rotateY(-25deg); opacity: 0; } }
+  .pg-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(90,31,31,.4); font-weight: 700; font-size: .95rem; }
+  .pg-nav[hidden] { display: none; }
+  .pg-nav button { font-family: 'UnifrakturCook', cursive; font-size: 1.05rem; background: #5a1f1f; color: #fff; border: 2px solid #d9b45a; border-radius: 4px; padding: 6px 14px; min-height: 44px; cursor: pointer; }
+  .pg-nav button:disabled { opacity: .35; cursor: default; }
+  .pg-nav button:focus-visible, .pause:focus-visible, .close:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .b.special:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .ribbon { display: none; position: absolute; top: -2px; right: 6px; width: 14px; height: 34px; background: #c0392b; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); z-index: 3; }
+  .b.special.read .ribbon { display: block; }
+  .b.special.read { animation: none; box-shadow: 0 0 6px 1px rgba(255,214,120,.3); }
+  .b.special.read:hover, .b.special.read:focus-visible { box-shadow: 0 0 14px 5px rgba(255,214,120,.7); }
+  .status { text-align: center; margin: 6px 10px 0; font-size: .9rem; color: #e9d7a8; }
+  .pause { display: block; margin: 10px auto 0; background: transparent; color: #e9d7a8; border: 1px solid #e9d7a8; border-radius: 20px; padding: 8px 16px; min-height: 44px; font-family: inherit; cursor: pointer; }
+  .pause[aria-pressed="true"] { background: #e9d7a8; color: #1d120c; }
+  .lamp { position: fixed; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: screen;
+    background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 30%), rgba(255,200,110,.22), transparent 70%); }
+  .dust { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .dust i { position: absolute; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: rgba(255,226,160,.7); opacity: 0; animation: rise var(--d) linear var(--dl) infinite; }
+  @keyframes rise { 0% { transform: translate(0,0); opacity: 0; } 10% { opacity: .8; } 90% { opacity: .6; } 100% { transform: translate(var(--x), -105vh); opacity: 0; } }
+  .ladder { position: absolute; top: 6%; right: -6px; width: 30px; height: 88%; pointer-events: none;
+    transform: translateZ(70px) translateX(var(--lx, 0px)) rotate(3deg);
+    border-left: 4px solid #8a5a34; border-right: 4px solid #8a5a34;
+    background: repeating-linear-gradient(#8a5a34 0 5px, transparent 5px 26px);
+    filter: drop-shadow(4px 6px 6px rgba(0,0,0,.6)); }
+  .scene { padding-top: 48px; }
+  .wall { background:
+      radial-gradient(circle, rgba(217,180,90,.10) 0 2px, transparent 3px) 0 0 / 34px 34px,
+      linear-gradient(45deg, rgba(217,180,90,.05) 25%, transparent 25% 75%, rgba(217,180,90,.05) 75%) 0 0 / 34px 34px,
+      linear-gradient(#2a1a12, #1a0f0a); }
+  .wall::before { content: ""; position: absolute; left: -20px; right: -20px; top: -34px; height: 22px; border-radius: 4px; background: linear-gradient(#8a5a34, #4a2f1a); border-bottom: 3px solid #d9b45a; box-shadow: 0 5px 10px rgba(0,0,0,.6); }
+  .wall::after { content: ""; position: absolute; left: -20px; right: -20px; bottom: -26px; height: 22px; border-radius: 4px; background: linear-gradient(#5a3a22, #2b1a0e); box-shadow: 0 8px 14px rgba(0,0,0,.7); }
+  @media (max-width: 700px) { .wall::before, .wall::after { left: -6px; right: -6px; } }
+  .prop { flex: 0 0 auto; align-self: flex-end; margin: 0 6px; }
+  .prop svg { display: block; }
+  .prop.candle { filter: drop-shadow(0 0 10px rgba(255,190,80,.85)); }
+  .flame { transform-origin: 15px 18px; animation: flick 1.1s ease-in-out infinite alternate; }
+  @keyframes flick { from { transform: scale(1,1) rotate(-2deg); } to { transform: scale(.9,1.1) rotate(2deg); } }
+  .still .flame { animation: none; }
+  .b:not(.special) { position: relative; box-shadow: 1px 0 2px rgba(0,0,0,.6), inset 0 3px 0 rgba(255,255,255,.12); }
+  .b.v1::before, .b.v1::after { content: ""; position: absolute; left: 0; right: 0; height: 6px; border-top: 2px solid #d9b45a; border-bottom: 2px solid #d9b45a; }
+  .b.v1::before { top: 10px; } .b.v1::after { bottom: 10px; }
+  .b.v2::before { content: ""; position: absolute; left: 18%; right: 18%; top: 22%; height: 34%; background: #e8d3a2; border: 1px solid #d9b45a; box-shadow: inset 0 0 0 2px #5a3a22; }
+  .b.v2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 12px; height: 3px; background: #d9b45a; }
+  .b.v3::before { content: ""; position: absolute; inset: 5px 3px; border: 1px solid #d9b45a;
+    background: repeating-linear-gradient(45deg, transparent 0 5px, rgba(217,180,90,.35) 5px 6px), repeating-linear-gradient(-45deg, transparent 0 5px, rgba(217,180,90,.35) 5px 6px); }
+  .b.v4::before { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(#d9b45a,#d9b45a) 0 16% / 100% 4px no-repeat, linear-gradient(#d9b45a,#d9b45a) 0 50% / 100% 4px no-repeat, linear-gradient(#d9b45a,#d9b45a) 0 84% / 100% 4px no-repeat; }
+  .b.v4::after { content: "\2726"; position: absolute; left: 0; right: 0; top: 28%; text-align: center; font-size: 12px; line-height: 1; color: #f0d58a; }
+  .b.v5::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 14px; border-bottom: 3px double #d9b45a; background: rgba(0,0,0,.25); }
+  .b.v5::after { content: "\2756"; position: absolute; left: 0; right: 0; top: 42%; text-align: center; font-size: 13px; line-height: 1; color: #f0d58a; }
+  .still .dust, .still .lamp { display: none; }
+  .still .b.special:not(.read) { animation: none; box-shadow: 0 0 14px 5px rgba(255,214,120,.8); }
+  @media (max-width: 700px) { .ladder { display: none; } }
+
+  @media (max-width: 700px) {
+    .scene { perspective: 900px; }
+    .wall { padding: 10px 6px 4px; border-width: 8px; }
+    .row { height: 120px; margin-bottom: 10px; }
+    .b.special { width: 44px; height: 112px; }
+    .spine-label { font-size: .85rem; padding: 14px 0; }
+    .open-book { flex-direction: column; height: 86vh; }
+    .page.left { flex: 0 0 auto; padding: 12px; border-radius: 4px 4px 0 0; }
+    .page.left .orn { display: none; }
+    .page h2 { font-size: 1.4rem; margin: 0; }
+    .page.right { padding: 18px; border-radius: 0 0 4px 4px; }
+    .cover { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .b.special { animation: none; box-shadow: 0 0 14px 5px rgba(255,214,120,.8); }
+    .open-book, .cover, .page p, .page li { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="lamp" id="lamp" aria-hidden="true"></div><div class="dust" id="dust" aria-hidden="true"></div>
+  <header class="title"><h1>Module 8 - Improving Web Design with New Page Layouts</h1></header>
+  <p class="hint" id="hint">Click a glowing book to open it.</p>
+  <p class="status" id="status" aria-live="polite"></p>
+  <button class="pause" id="pauseBtn" aria-pressed="false">Pause animations</button>
+
+  <main class="scene" id="scene">
+    <div class="wall" id="wall" role="group" aria-label="Library wall with four glowing books"></div>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="bookTitle">
+    <div class="book-wrap">
+      <div class="open-book" id="openBook">
+        <button class="close" id="closeBtn" aria-label="Close book">&times;</button>
+        <div class="page left"><div class="orn" aria-hidden="true">&#10086;</div><h2 id="bookTitle"></h2><div class="orn" aria-hidden="true">&#10086;</div></div>
+        <div class="page right"><div class="pg" id="bookBody" tabindex="0" role="region" aria-label="Book page"></div>
+          <div class="pg-nav" id="pgNav"><button id="prevBtn" aria-label="Previous page">&larr; Prev</button><span id="pgInd" aria-live="polite"></span><button id="nextBtn" aria-label="Next page">Next &rarr;</button></div></div>
+        <div class="cover" id="cover"></div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var p = function (t) { return '<p>' + t + '</p>'; };
+  var BOOKS = [
+    { title: 'Module Overview', color: '#6b2d2d', pages: [
+      p(`Web design involves a daily pursuit of perfection in layout, function, and efficiency. Every site you create expresses your personal creativity while balancing your customers' demands with content and design that capture and hold the attention of your dynamic audience. To meet these requirements, you must constantly re-evaluate your content and design and apply new technologies and innovations to keep your audience engaged and your customers elated.`) +
+      p(`As you have learned, HTML 5 provides tools for improving webpage design, including semantic elements for specific types of content. You have already integrated four semantic elements in a website: header, nav, main, and footer. In this chapter, you will discover other HTML 5 semantic elements and learn how to integrate them into webpages. You will also learn how to use other CSS properties to further improve your current design for mobile, tablet, and desktop viewports.`),
+      p(`Here is a suggested path through the module. Begin with the Chapter 7 reading, which introduces the new semantic elements and layout properties. Next, complete Lab 2, where you will put those ideas to work in a real webpage. Save time at the end of the module to review Chapters 4, 5, and 6 before you take Test 2.`) +
+      p(`As you work, keep your code editor and a browser window open side by side. Save often and refresh the browser after every change so you can see exactly what each new element or property does. Try resizing the browser window as well, since watching your layout adapt from desktop width down to phone width is the best way to understand responsive design.`) +
+      p(`If something does not work the way you expect, check your spelling, your opening and closing tags, and your curly braces first. Most layout problems come from small typing mistakes, and learning to find them quickly is part of becoming a confident web designer.`),
+      p(`We will also be taking Test 2 this module which covers the material from the chapters 4, 5 and 6 of the book. The test consists of 25 multiple choice questions and has no time limit. There is only 1 attempt allowed.`) +
+      p(`Because there is only one attempt, treat the test as a checkpoint rather than a race. Review your notes and completed labs from Chapters 4 through 6 beforehand, and make sure you have a quiet space and a stable internet connection when you begin. Once you finish the Chapter 7 material, open the Demonstrate Competency book and use it as a checklist to confirm you can do everything listed there.`)
+    ] },
+    { title: 'Why It Matters', color: '#1f4a55', pages: [
+      p(`Think about the last website you left within seconds. Chances are it was cluttered, hard to read on your phone, or impossible to figure out at a glance. Visitors make that judgment almost instantly, and the skills in this module are what separate pages people stay on from pages they abandon.`) +
+      p(`Semantic elements like article, section, aside, and figure give your pages a clear structure. That structure helps screen readers guide users with visual impairments through your content, and it helps search engines understand what each part of your page is about. CSS grid, box sizing, and the visual properties you will practice (opacity, text shadow, and box shadow) give you precise control over layout and polish, so your pages look professional on a phone, a tablet, or a wide desktop monitor.`),
+      p(`These are also the skills clients and employers expect from a working web designer. A page that is organized, accessible, and responsive is one you can show off in a portfolio, and it is the foundation you will build on in every project from here on.`)
+    ] },
+    { title: 'Module Activities', color: '#3d5a2c', pages: [
+      `<ul><li>Chapter 7 Reading</li><li>Chapter 7 - Lab 2</li><li>Test 2 - This test covers the material from chapters 4-6. Test questions may be in the form of fill in the blank, multiple answer, multiple choice, short answer and/or true/false.</li></ul>`
+    ] },
+    { title: 'Demonstrate Competency', color: '#3b2f6b', pages: [
+      `<ul><li>Describe and use article, aside, and section elements</li><li>Describe and use figure and figcaption elements</li><li>Describe and use the CSS grid layout</li><li>Describe and use the opacity property</li><li>Describe and use the box sizing property</li><li>Describe and use the text shadow property</li><li>Describe and use the box shadow property</li><li>Insert and style figure and figcaption elements</li><li>Insert a section element</li><li>Insert and style an article element</li><li>Insert and style an aside element</li><li>Describe and add a favicon to a webpage</li></ul>`
+    ] }
+  ];
+
+  function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  var $ = function (id) { return document.getElementById(id); };
+  var wall = $('wall'), overlay = $('overlay'), body = $('bookBody'), cover = $('cover'), closeBtn = $('closeBtn');
+  var prevBtn = $('prevBtn'), nextBtn = $('nextBtn'), pgInd = $('pgInd'), pgNav = $('pgNav'), status = $('status'), pauseBtn = $('pauseBtn');
+  var palette = ['#7a3b3b','#3c5a6b','#55703f','#9a7a38','#6b4a7b','#b0553f','#3b6b6b','#8a5a34','#4a4f80','#a88a58','#5e3a2a','#2f4a3a'];
+  var PROPS = [
+    { cls: 'globe', w: 46, svg: `<svg viewBox="0 0 46 62" width="46" height="62"><ellipse cx="23" cy="57" rx="14" ry="4" fill="#3b2412"/><rect x="21" y="44" width="4" height="13" fill="#8a5a34"/><circle cx="23" cy="25" r="19" fill="#2f6b86" stroke="#d9b45a" stroke-width="2"/><path d="M11 18c6-6 12-2 14 4s-6 6-8 12-8 2-9-4 0-8 3-12z" fill="#5a8a4a"/><path d="M28 12c5 0 9 4 8 9s-6 4-8 0z" fill="#5a8a4a"/><ellipse cx="23" cy="25" rx="8" ry="19" fill="none" stroke="#d9b45a" stroke-width="1" opacity=".6"/><path d="M4 25h38" stroke="#d9b45a" stroke-width="1" opacity=".6"/></svg>` },
+    { cls: 'plant', w: 44, svg: `<svg viewBox="0 0 44 78" width="44" height="78"><path d="M22 48C10 40 6 24 12 10c8 8 10 22 10 38z" fill="#3f7a3a"/><path d="M22 48C34 40 38 24 32 8c-8 8-10 24-10 40z" fill="#4f8f45"/><path d="M22 48c-2-14 0-26 0-40 3 12 3 28 0 40z" fill="#2f6030"/><path d="M10 52h24l-3 24H13z" fill="#b0553f" stroke="#d9b45a" stroke-width="1.5"/><rect x="8" y="48" width="28" height="7" rx="2" fill="#c76a50"/></svg>` },
+    { cls: 'hourglass', w: 30, svg: `<svg viewBox="0 0 30 56" width="30" height="56"><rect x="2" y="2" width="26" height="5" rx="2" fill="#8a5a34"/><rect x="2" y="49" width="26" height="5" rx="2" fill="#8a5a34"/><path d="M6 7h18c0 10-6 14-6 21s6 11 6 21H6c0-10 6-14 6-21S6 17 6 7z" fill="rgba(200,230,255,.25)" stroke="#d9b45a" stroke-width="1.5"/><path d="M10 44h10c-1 3-3 5-5 5s-4-2-5-5z" fill="#e8c36a"/><path d="M13 22h4l-2 6z" fill="#e8c36a"/></svg>` },
+    { cls: 'candle', w: 30, svg: `<svg viewBox="0 0 30 70" width="30" height="70"><ellipse cx="15" cy="66" rx="13" ry="4" fill="#d9b45a"/><rect x="12" y="52" width="6" height="14" fill="#d9b45a"/><rect x="9" y="22" width="12" height="32" rx="2" fill="#f0e3c0"/><path class="flame" d="M15 4c5 6 5 10 0 14-5-4-5-8 0-14z" fill="#ffb347"/><path class="flame" d="M15 9c2.5 3 2.5 5 0 7-2.5-2-2.5-4 0-7z" fill="#fff2b0"/></svg>` },
+    { cls: 'frame', w: 54, svg: `<svg viewBox="0 0 54 66" width="54" height="66"><rect x="1" y="1" width="52" height="64" rx="2" fill="#d9b45a"/><rect x="6" y="6" width="42" height="54" fill="#f0e3c0"/><circle cx="36" cy="22" r="6" fill="#e8a64a"/><path d="M6 60V42l12-12 10 10 8-8 12 12v16z" fill="#3c5a6b"/><path d="M6 60V50l14-8 12 8 16-6v16z" fill="#2f4a3a"/></svg>` },
+    { cls: 'stack', w: 76, svg: `<svg viewBox="0 0 76 44" width="76" height="44"><rect x="2" y="30" width="72" height="13" fill="#5e3a2a" stroke="#d9b45a"/><rect x="10" y="30" width="3" height="13" fill="#d9b45a"/><rect x="60" y="30" width="3" height="13" fill="#d9b45a"/><rect x="8" y="17" width="62" height="13" fill="#2f4a3a" stroke="#d9b45a"/><rect x="14" y="17" width="3" height="13" fill="#d9b45a"/><rect x="56" y="17" width="3" height="13" fill="#d9b45a"/><rect x="14" y="5" width="52" height="12" fill="#6b2d2d" stroke="#d9b45a"/><rect x="20" y="5" width="3" height="12" fill="#d9b45a"/><rect x="50" y="5" width="3" height="12" fill="#d9b45a"/></svg>` }
+  ];
+  var PICK = [[0, 4], [1, 3], [5, 2], [2, 1]], PF = [[.08, .55], [.1, .4], [.12, .7], [.08, .5]];
+  var read = {}, cur = null, pg = 0, lastBtn = null, timers = [], turning = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bg = ['header', '#hint', '#status', '#pauseBtn', '#scene'];
+
+  function setStill(v) {
+    still = v;
+    document.body.classList.toggle('still', v);
+    pauseBtn.setAttribute('aria-pressed', v);
+    pauseBtn.textContent = v ? 'Resume animations' : 'Pause animations';
+    if (v) { wall.style.setProperty('--rx', '2deg'); wall.style.setProperty('--ry', '-6deg'); wall.style.setProperty('--lx', '0px'); }
+  }
+
+  function updateStatus() {
+    var n = BOOKS.filter(function (b) { return read[b.title]; }).length;
+    status.textContent = n === BOOKS.length ? 'All four books read. Nice work!' : n + ' of ' + BOOKS.length + ' books read';
+    document.querySelectorAll('.b.special').forEach(function (s) {
+      var t = s.getAttribute('data-title'), r = !!read[t];
+      s.classList.toggle('read', r);
+      s.setAttribute('aria-label', 'Open book: ' + t + (r ? ' (read)' : ''));
+    });
+  }
+
+  function special(bk) {
+    var s = document.createElement('button');
+    s.className = 'b special';
+    s.setAttribute('data-title', bk.title);
+    s.style.setProperty('--c', bk.color);
+    s.innerHTML = '<span class="ribbon" aria-hidden="true"></span><span class="spine-label">' + bk.title + '</span>';
+    s.addEventListener('click', function () { openBook(bk, s); });
+    return s;
+  }
+
+  function build() {
+    wall.innerHTML = '';
+    var frac = [.28, .68, .45, .8], small = window.innerWidth <= 700;
+    BOOKS.forEach(function (bk, r) {
+      var row = document.createElement('div'); row.className = 'row'; wall.appendChild(row);
+      var rng = mulberry(11 + r * 7), rnd = function (a, b) { return Math.floor(a + rng() * (b - a + 1)); };
+      var avail = row.clientWidth - 12, maxH = row.clientHeight - 10, tot = 0, placed = false;
+      var pend = PF[r].slice(0, small ? 1 : 2).map(function (f, k) { return { f: f, p: PROPS[PICK[r][k]], done: false }; });
+      while (true) {
+        if (!placed && tot >= avail * frac[r]) { row.appendChild(special(bk)); tot += (small ? 44 : 58) + 2; placed = true; continue; }
+        var pr = pend.filter(function (q) { return !q.done && tot >= avail * q.f; })[0];
+        if (pr) {
+          pr.done = true;
+          if (tot + pr.p.w + 14 <= avail) { var pe = document.createElement('div'); pe.className = 'prop ' + pr.p.cls; pe.setAttribute('aria-hidden', 'true'); pe.innerHTML = pr.p.svg; row.appendChild(pe); tot += pr.p.w + 14; }
+          continue;
+        }
+        var w = rnd(16, 32);
+        if (tot + w + 2 > avail) break;
+        var d = document.createElement('div');
+        d.className = 'b v' + rnd(1, 5) + (rng() < 0.05 ? ' tilt' : '');
+        d.style.width = w + 'px';
+        d.style.height = rnd(Math.round(maxH * .5), maxH) + 'px';
+        d.style.backgroundColor = palette[rnd(0, palette.length - 1)];
+        row.appendChild(d); tot += w + 2;
+      }
+      if (!placed) row.appendChild(special(bk));
+    });
+    var l = document.createElement('div'); l.className = 'ladder'; l.setAttribute('aria-hidden', 'true'); wall.appendChild(l);
+    updateStatus();
+  }
+
+  function render() {
+    timers.forEach(clearTimeout); timers = [];
+    body.innerHTML = cur.pages[pg]; body.scrollTop = 0;
+    var last = cur.pages.length - 1;
+    pgNav.hidden = last === 0;
+    pgInd.textContent = 'Page ' + (pg + 1) + ' of ' + (last + 1);
+    prevBtn.disabled = pg === 0; nextBtn.disabled = pg === last;
+    body.querySelectorAll('p, li').forEach(function (el, i) {
+      if (still) el.classList.add('vis');
+      else timers.push(setTimeout(function () { el.classList.add('vis'); }, 250 + i * 300));
+    });
+    if (pg === last) read[cur.title] = true;
+  }
+
+  function turn(d) {
+    var np = pg + d;
+    if (turning || np < 0 || np >= cur.pages.length) return;
+    if (still) { pg = np; render(); return; }
+    turning = true;
+    var f = d > 0 ? 'f' : 'b';
+    body.className = 'pg out-' + f;
+    setTimeout(function () {
+      pg = np; render(); body.className = 'pg in-' + f;
+      setTimeout(function () { body.className = 'pg'; turning = false; }, 270);
+    }, 260);
+  }
+
+  function openBook(bk, btn) {
+    cur = bk; pg = 0; lastBtn = btn; turning = false; body.className = 'pg';
+    $('bookTitle').textContent = bk.title;
+    cover.style.setProperty('--c', bk.color);
+    document.querySelectorAll(bg.join(',')).forEach(function (e) { e.inert = true; });
+    overlay.classList.add('show');
+    render();
+    closeBtn.focus();
+  }
+  function closeBook() {
+    timers.forEach(clearTimeout); timers = [];
+    overlay.classList.remove('show');
+    document.querySelectorAll(bg.join(',')).forEach(function (e) { e.inert = false; });
+    updateStatus();
+    if (lastBtn) { var again = document.querySelector('.b.special[data-title="' + lastBtn.getAttribute('data-title') + '"]'); if (again) again.focus(); }
+  }
+
+  prevBtn.addEventListener('click', function () { turn(-1); });
+  nextBtn.addEventListener('click', function () { turn(1); });
+  closeBtn.addEventListener('click', closeBook);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeBook(); });
+  document.addEventListener('keydown', function (e) {
+    if (!overlay.classList.contains('show')) return;
+    if (e.key === 'Escape') closeBook();
+    else if (e.key === 'ArrowRight') turn(1);
+    else if (e.key === 'ArrowLeft') turn(-1);
+  });
+  pauseBtn.addEventListener('click', function () { setStill(!still); });
+
+  /* atmosphere */
+  var dust = $('dust');
+  for (var i = 0; i < 26; i++) {
+    var m = document.createElement('i');
+    m.style.left = Math.random() * 100 + '%';
+    m.style.setProperty('--s', (2 + Math.random() * 3) + 'px');
+    m.style.setProperty('--d', (14 + Math.random() * 14) + 's');
+    m.style.setProperty('--dl', -(Math.random() * 24) + 's');
+    m.style.setProperty('--x', (Math.random() * 120 - 60) + 'px');
+    dust.appendChild(m);
+  }
+  document.addEventListener('mousemove', function (e) {
+    if (still) return;
+    var x = e.clientX / window.innerWidth - 0.5, y = e.clientY / window.innerHeight - 0.5;
+    wall.style.setProperty('--ry', (-6 + x * 10) + 'deg');
+    wall.style.setProperty('--rx', (2 - y * 6) + 'deg');
+    wall.style.setProperty('--lx', (x * 24) + 'px');
+    var lamp = $('lamp');
+    lamp.style.setProperty('--mx', e.clientX + 'px');
+    lamp.style.setProperty('--my', e.clientY + 'px');
+  });
+
+  var lastW = window.innerWidth, rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; build(); } }, 200);
+  });
+
+  setStill(still);
+  build();
+})();
+</script>
+</body>
+</html>
