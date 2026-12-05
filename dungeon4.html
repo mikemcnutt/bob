@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Module 9 - Dungeon Quest</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: dark; --bg:#101018; --panel:#1d1d2b; --panel2:#282739; --text:#f5eed7; --muted:#d8cebe; --gold:#f6cf75; --edge:#7a684c; --green:#a3efba; --focus:#fff4ad; }
+  *,*::before,*::after { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -25%,#373047 0%,#191724 48%,#0e0e17 100%) fixed; font: 1rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  button,input { font:inherit; }
+  button { cursor:pointer; }
+  button:disabled { cursor:not-allowed; }
+  :focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
+  .pixel { font-family:'Press Start 2P',monospace; line-height:1.65; letter-spacing:.01em; }
+  .shell { max-width:1100px; margin:auto; padding:clamp(14px,3vw,32px); }
+  .masthead { padding:24px 20px; background:linear-gradient(135deg,#2a273b,#191723); border:2px solid var(--edge); border-radius:18px; text-align:center; box-shadow:0 14px 38px #0008; }
+  .eyebrow { color:var(--gold); font-size:.66rem; text-transform:uppercase; margin:0 0 14px; }
+  h1 { margin:0; font-size:clamp(1rem,2.2vw,1.65rem); color:#fff1be; }
+  .subtitle { color:var(--muted); margin:12px 0 0; }
+  .hud { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; margin:18px 0; padding:18px; background:#252333; border:1px solid var(--edge); border-radius:14px; }
+  .hud-identity { display:flex; align-items:center; gap:12px; min-width:0; }
+  .avatar { display:grid; place-items:center; width:54px; height:54px; font-size:1.8rem; background:#393344; border:1px solid #967f5a; border-radius:10px; flex:none; }
+  .player-title { font-weight:800; color:#fff1bd; font-size:1.1rem; overflow-wrap:anywhere; }
+  .player-sub { font-size:.9rem; color:var(--muted); }
+  .resources { display:flex; gap:15px; flex-wrap:wrap; justify-content:flex-end; color:#ffe8a4; font-weight:700; }
+  .xp-panel { grid-column:1/-1; }
+  .xp-label { display:flex; justify-content:space-between; gap:15px; font-size:.93rem; margin-bottom:6px; }
+  progress { display:block; width:100%; height:18px; accent-color:#f3c75f; border-radius:8px; overflow:hidden; }
+  progress::-webkit-progress-bar { background:#0e0e17; }
+  progress::-webkit-progress-value { background:linear-gradient(90deg,#ad7826,#f4d26d); }
+  progress::-moz-progress-bar { background:linear-gradient(90deg,#ad7826,#f4d26d); }
+  .setup { display:grid; grid-template-columns:minmax(210px,1fr) minmax(0,2fr); gap:16px; align-items:start; margin:16px 0; }
+  .panel { background:var(--panel); border:1px solid #786748; border-radius:14px; padding:18px; }
+  .panel h2 { color:var(--gold); font-size:1rem; margin:0 0 13px; }
+  label { display:block; font-weight:650; margin-bottom:7px; }
+  input[type=text] { background:#11111e; color:white; border:2px solid #877654; padding:12px; border-radius:8px; width:100%; max-width:100%; }
+  .class-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .class-buttons button,.map-grid button,.action,.enter-btn { border:2px solid #a99262; border-radius:9px; background:#40372e; color:#fff0c3; padding:11px 12px; min-height:46px; font-weight:700; }
+  .class-buttons button[aria-pressed=true] { background:#74582c; border-color:#ffdf8d; box-shadow:inset 0 0 0 1px #ffdf8d; }
+  .class-buttons button:hover:not(:disabled),.map-grid button:hover:not(:disabled),.action:hover:not(:disabled),.enter-btn:hover:not(:disabled) { background:#685139; }
+  .class-description { margin-top:14px; font-size:.94rem; color:var(--text); }
+  .class-description ul { padding-left:22px; }
+  .section-title { margin:24px 0 12px; color:#ffdfa0; font-size:clamp(.9rem,1.6vw,1.15rem); }
+  .map-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+  .map-grid button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:92px; text-align:center; background:#242333; }
+  .map-grid button[aria-current=step] { border-color:#ffd77f; background:#4d3c2b; }
+  .map-grid button.complete { border-color:#8bd3a0; background:#213b32; }
+  .map-grid button:disabled { opacity:.64; border-style:dashed; }
+  .map-title { font-size:.86rem; }
+  .map-status { color:var(--muted); font-size:.78rem; }
+  .room { margin:14px 0; padding:22px; background:#1b1b29; border:2px solid #665c50; border-radius:14px; box-shadow:0 8px 22px #0004; scroll-margin-top:15px; }
+  .room[data-state=locked] { opacity:.78; }
+  .room[data-state=available] { border-color:#cba960; }
+  .room[data-state=complete] { border-color:#6ac08c; }
+  .room[data-theme=library] { background:linear-gradient(125deg,#292233,#1b1b29 70%); }
+  .room[data-theme=wisdom] { background:linear-gradient(125deg,#1d343a,#1b1b29 70%); }
+  .room[data-theme=training] { background:linear-gradient(125deg,#3a2a25,#1b1b29 70%); }
+  .room[data-theme=throne] { background:linear-gradient(125deg,#352844,#1b1b29 70%); }
+  .room-head { display:flex; align-items:center; gap:16px; }
+  .room-icon { display:grid; place-items:center; flex:none; width:64px; height:64px; background:#0005; border:1px solid #b49b63; border-radius:12px; font-size:1.9rem; }
+  .room-name { margin:0; font-size:clamp(.85rem,1.5vw,1.12rem); color:#ffe5a4; }
+  .room-purpose { color:var(--muted); margin:4px 0; }
+  .room-state { font-weight:700; color:var(--gold); font-size:.88rem; }
+  .room-actions { margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .room-content { border-top:1px solid #7a6d58; margin-top:18px; padding-top:18px; font-size:1.05rem; line-height:1.8; }
+  .room-content h2 { color:#ffe4a0; font-size:1.25rem; margin:0 0 12px; }
+  .room-content p { margin:0 0 16px; max-width:85ch; }
+  .room-content li { margin:0 0 9px; }
+  .confirm { border:1px solid #8d805d; background:#332e31; border-radius:10px; padding:14px; margin-top:15px; }
+  .confirm label { display:flex; align-items:start; gap:10px; margin:0; font-size:.95rem; cursor:pointer; }
+  .confirm input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:#66bb84; }
+  .confirm input:disabled + span { color:#c4efd1; }
+  .badges { margin:20px 0; padding:17px; border:1px solid #bca66a; background:#282638; border-radius:12px; }
+  .badges h2 { margin:0 0 10px; font-size:1rem; color:#ffe3a2; }
+  .badge-list { display:flex; flex-wrap:wrap; gap:9px; }
+  .badge-icon { padding:8px 12px; background:#3f3444; border:1px solid #bc9b62; border-radius:20px; }
+  .completion-message { text-align:center; padding:26px 16px; border:2px solid #edcf78; border-radius:14px; background:linear-gradient(135deg,#352e23,#211d2c); margin:24px 0; }
+  .completion-message h2 { overflow-wrap:anywhere; font-size:clamp(1rem,2.5vw,1.55rem); color:#ffe5a1; }
+  .completion-message p { font-size:1rem; }
+  .save-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .action { font-size:.9rem; }
+  .action.danger { background:#4b2b2b; border-color:#cb9292; }
+  .notice { margin:14px 0; padding:12px 16px; background:#332c40; border-left:4px solid #e4c881; border-radius:7px; }
+  .toast { position:fixed; bottom:20px; right:20px; z-index:50; max-width:min(420px,calc(100vw - 32px)); background:#352c43; border:2px solid #f0c86c; color:#fff4c9; padding:15px; border-radius:12px; box-shadow:0 12px 30px #0009; }
+  .toast[hidden],[hidden] { display:none !important; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  @media (max-width:720px) { .setup { grid-template-columns:1fr; } .hud { grid-template-columns:1fr; } .resources { justify-content:flex-start; } .map-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:420px) { .class-buttons { grid-template-columns:1fr; } .room-head { align-items:start; } .room-icon { width:48px;height:48px;font-size:1.4rem; } .room { padding:15px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="masthead">
+    <p class="eyebrow pixel">Dungeon Quest · Chapter 8</p>
+    <h1 class="pixel">Module 9 - Creating Tables and Forms</h1>
+    <p class="subtitle">Explore the four chambers, review the module, and collect your quest rewards.</p>
+  </header>
+
+  <section class="hud" aria-label="Adventurer status">
+    <div class="hud-identity">
+      <div class="avatar" id="playerAvatar" aria-hidden="true">🛡️</div>
+      <div><div class="player-title" id="playerIdentity">Adventurer</div><div class="player-sub" id="playerRole">Choose your class below</div></div>
+    </div>
+    <div class="resources" aria-label="Quest resources">
+      <span>🧠 XP: <span id="xp">0</span></span>
+      <span>🪙 Gold: <span id="gold">0</span></span>
+      <span>📜 Scrolls: <span id="scrolls">0</span></span>
+    </div>
+    <div class="xp-panel"><div class="xp-label"><strong>Quest progress</strong><span id="progressLabel">0 of 4 chambers reviewed</span></div>
+      <progress id="xpProgress" value="0" max="200" aria-label="Experience points earned, out of 200"></progress>
+    </div>
+  </section>
+
+  <div class="setup">
+    <section class="panel" aria-labelledby="nameHeading">
+      <h2 id="nameHeading" class="pixel">Your adventurer</h2>
+      <label for="playerName">Adventurer name (optional)</label>
+      <input type="text" id="playerName" maxlength="80" placeholder="e.g., Aria" autocomplete="nickname" />
+    </section>
+    <section class="panel" aria-labelledby="classHeading">
+      <h2 id="classHeading" class="pixel">Choose your class</h2>
+      <div class="class-buttons" id="classButtons" role="group" aria-label="Character classes">
+        <button type="button" data-class="Wizard" aria-pressed="false">🧙 Wizard</button>
+        <button type="button" data-class="Rogue" aria-pressed="false">🗡️ Rogue</button>
+        <button type="button" data-class="Barbarian" aria-pressed="false">💥 Barbarian</button>
+        <button type="button" data-class="Fighter" aria-pressed="false">🛡️ Fighter</button>
+      </div>
+      <div id="class-description" class="class-description" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <section aria-labelledby="mapHeading">
+    <h2 id="mapHeading" class="section-title pixel">🗺️ Dungeon mini-map</h2>
+    <p>Choose an unlocked chamber to jump directly to it. Complete each chamber to open the next.</p>
+    <div class="map-grid" id="mapGrid" aria-label="Chamber navigation"></div>
+  </section>
+
+  <section aria-labelledby="chambersHeading">
+    <h2 id="chambersHeading" class="section-title pixel">Adventure chambers</h2>
+    <div id="chambers"></div>
+  </section>
+
+  <section id="badges" class="badges" aria-labelledby="badgesHeading" hidden>
+    <h2 id="badgesHeading" class="pixel">🏅 Earned badges</h2>
+    <div id="badge-list" class="badge-list"></div>
+  </section>
+
+  <section id="completion" class="completion-message" aria-labelledby="victoryHeading" hidden>
+    <h2 id="victoryHeading" class="pixel">✨ Quest complete, <span id="player-name-display"></span>! ✨</h2>
+    <p>You have reviewed all four parts of the Module Overview Quest.</p>
+    <p>Your quest rewards are complete! Remember to finish the actual module assignments and assessments in Blackboard.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="saveHeading">
+    <h2 id="saveHeading" class="pixel">Save your quest</h2>
+    <p>Your progress is saved automatically in this browser when storage is available. You can also download a backup to load later.</p>
+    <div class="save-row">
+      <button class="action" type="button" id="exportBtn">💾 Download progress</button>
+      <button class="action" type="button" id="importBtn">📂 Load progress</button>
+      <button class="action danger" type="button" id="resetBtn">↺ Start a new quest</button>
+      <input id="importFile" type="file" accept=".json,application/json" hidden aria-label="Select quest progress file" />
+    </div>
+    <p id="storageNote" class="notice" role="status" hidden></p>
+  </section>
+  <p class="sr-only" id="announcer" aria-live="polite" aria-atomic="true"></p>
+</main>
+<div class="toast" id="rewardToast" role="status" aria-live="polite" hidden></div>
+<script>
+  const chambers = [
+    {
+      name: "Chamber I: The Lore",
+      icon: "🗝️",
+      content: `
+        <h2>Module Overview</h2>
+         <p>Content you can organize into categories is often best presented in a table format. A table presents related information in rows and columns, and is especially useful when comparing types of data or listing topics and details. Tables can use column headings or row headings to identify categories or topics. Tables are also helpful when you need to provide a lot of content in a compact form.</p>
+    <p>Many businesses use forms to collect information about their customers. Common information to collect includes a customer's first and last names, address, email address, and phone number. Websites provide forms so visitors can create an account, register for an event, or make a purchase, for example.</p>
+    <p>In this chapter, you will learn how to use HTML to create a table and a form on a webpage. After creating the table using several HTML elements, you format the table using CSS. To create the form, you will include several controls on a webpage, including check boxes, a drop-down menu, and text boxes. You will also learn how to add a Submit button that customers can use to submit the completed form. Finally, you will learn to style the form elements using CSS.</p>
+ 
+      `,
+      badge: "Scholar"
+    },
+    {
+      name: "Chamber II: Scroll of Knowledge",
+      icon: "📜",
+      content: `
+        <h2>Why It Matters</h2>
+       <p>Tables are indispensable for organizing and presenting categorized content efficiently. Whether comparing data or listing topics and details, tables provide a structured format that enhances readability and comprehension. They're particularly useful when you need to present a lot of information compactly, making them a valuable tool for businesses and websites alike.</p>
+<p>Forms, on the other hand, are essential for collecting information from website visitors. Businesses commonly use forms to gather customer details such as names, addresses, email addresses, and phone numbers. Whether it's for account creation, event registration, or making purchases, forms facilitate crucial interactions between businesses and their customers.</p>
+
+      `,
+      badge: "Guardian"
+    },
+    {
+      name: "Chamber III: Trials of the Mind",
+      icon: "⚔️",
+      content: `
+        <h2>Module Activities</h2>
+     <ul>
+    <li>Chapter 8 Reading</li> 
+    <li>Watch video "More Forms"</li> 
+    <li>Chapter 8 - Lab 2</li> 
+    </ul>
+      `,
+      badge: "Initiate"
+    },
+    {
+      name: "Chamber IV: Master’s Hall",
+      icon: "👑",
+      content: `
+        <h2>Demonstrate Competency</h2>
+         <ul>
+    <li>Define table elements</li> 
+    <li>Describe the steps used to plan, design, and code a table</li> 
+    <li>Create a table with rows and data</li> 
+    <li>Insert a table caption</li> 
+    <li>Style a table for tablet and desktop viewports</li> 
+    <li>Describe form controls and their uses</li> 
+    <li>Use the form and input elements</li> 
+    <li>Create text input controls, labels, and check boxes</li> 
+    <li>Create a selection menu with multiple options</li> 
+    <li>Use the textarea element</li> 
+    <li>Create a Submit button</li>   
+    </ul>
+      `,
+      badge: "Champion"
+    }
+  ];
+
+  const STORAGE_KEY = 'mctc-dungeon-quest-module9-v2';
+  const REWARDS = { xp: 50, gold: 10, scrolls: 1 };
+  const chamberThemes = ['library', 'wisdom', 'training', 'throne'];
+  const chamberLocations = ['Ancient Library', 'Hall of Wisdom', 'Training Grounds', 'Throne Room'];
+  const classIcons = { Wizard:'🧙', Rogue:'🗡️', Barbarian:'💥', Fighter:'🛡️' };
+  const $ = id => document.getElementById(id);
+  const state = { name:'', role:'', completed:[false,false,false,false], open:[false,false,false,false] };
+  let storageAvailable = true;
+  let toastTimer;
+
+  // Character descriptions retain the original content.
+  function getClassDescription(role) {
+    const descriptions = {
+      Wizard: `
+        <strong>🧙‍♂️ Wizard (HTML Specialist)</strong><br>
+        <em>Arcane Architect of Structure</em><br>
+        You wield the foundational magic of the web. With the power of HTML, you breathe structure into chaos.<br><br>
+        <strong>Strengths:</strong>
+        <ul>
+          <li>Deep knowledge of semantic markup</li>
+          <li>Can summon forms, layouts, and tables with ease</li>
+          <li>Often underestimated — until the page collapses without them</li>
+        </ul>
+      `,
+      Rogue: `
+        <strong>🗡️ Rogue (JavaScript Developer)</strong><br>
+        <em>Shadow Coder of Interactivity</em><br>
+        You strike from the shadows of the DOM, manipulating elements in silence.<br><br>
+        <strong>Strengths:</strong>
+        <ul>
+          <li>Quick-thinking and agile in debugging</li>
+          <li>Master of <code>onclick</code>, <code>addEventListener</code>, and anonymous functions</li>
+          <li>Can turn a simple &lt;button&gt; into an entire adventure</li>
+        </ul>
+      `,
+      Barbarian: `
+        <strong>💥 Barbarian (CSS Warrior)</strong><br>
+        <em>Styling Berserker of the Cascade</em><br>
+        You rage through stylesheets with wild abandon, swinging gradients and flexbox properties like axes.<br><br>
+        <strong>Strengths:</strong>
+        <ul>
+          <li>Unstoppable in animations and pseudo-classes</li>
+          <li>Excels in mobile responsiveness and layout control</li>
+          <li>May destroy IE compatibility when enraged</li>
+        </ul>
+      `,
+      Fighter: `
+        <strong>🛡️ Fighter (Full-Stack Combatant)</strong><br>
+        <em>Balanced Warrior of All Fronts</em><br>
+        You have trained in every aspect of the code battlefield — HTML, CSS, JS, even backend.<br><br>
+        <strong>Strengths:</strong>
+        <ul>
+          <li>Can create full applications with minimal fuss</li>
+          <li>Handles structure, style, and scripting equally</li>
+          <li>A true hero of hackathons</li>
+        </ul>
+      `
+    };
+    return descriptions[role] || '';
+  }
+
+  function announce(message) { $('announcer').textContent = ''; requestAnimationFrame(() => { $('announcer').textContent = message; }); }
+  function showToast(message) {
+    clearTimeout(toastTimer);
+    const toast = $('rewardToast');
+    toast.textContent = message;
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 3800);
+  }
+  function completedCount() { return state.completed.filter(Boolean).length; }
+  function unlocked(index) { return index === 0 || Boolean(state.completed[index - 1]); }
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 2, ...state }));
+      storageAvailable = true;
+      $('storageNote').hidden = true;
+    } catch (_) {
+      storageAvailable = false;
+      $('storageNote').textContent = 'Automatic browser saving is unavailable in this environment. Use Download progress to keep a copy of your quest.';
+      $('storageNote').hidden = false;
+    }
+  }
+  function sanitizeData(raw) {
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.completed) || raw.completed.length !== chambers.length) throw Error('This file does not contain compatible Module 9 quest progress.');
+    const completed = raw.completed.map(x => x === true);
+    // Reject impossible/modified progression; data is for local convenience, not academic proof.
+    for (let i = 1; i < completed.length; i++) if (completed[i] && !completed[i - 1]) throw Error('The saved progress has an invalid chamber order.');
+    return {
+      name: typeof raw.name === 'string' ? raw.name.slice(0, 80) : '',
+      role: Object.hasOwn(classIcons, raw.role) ? raw.role : '',
+      completed,
+      open: Array.isArray(raw.open) && raw.open.length === chambers.length ? raw.open.map((x,i) => x === true && (i === 0 || completed[i - 1])) : [false,false,false,false]
+    };
+  }
+  function restoreData(data) {
+    const safe = sanitizeData(data);
+    Object.assign(state, safe);
+    $('playerName').value = state.name;
+    render(); saveState();
+  }
+  function loadAutosave() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) Object.assign(state, sanitizeData(JSON.parse(data)));
+    } catch (_) { /* Browsers and Blackboard may disallow local storage. */ }
+    $('playerName').value = state.name;
+  }
+  function renderHeader() {
+    const n = completedCount();
+    $('xp').textContent = n * REWARDS.xp;
+    $('gold').textContent = n * REWARDS.gold;
+    $('scrolls').textContent = n * REWARDS.scrolls;
+    $('xpProgress').value = n * REWARDS.xp;
+    $('progressLabel').textContent = `${n} of ${chambers.length} chambers reviewed`;
+    $('playerIdentity').textContent = state.name.trim() || 'Adventurer';
+    $('playerRole').textContent = state.role || 'Choose your class below';
+    $('playerAvatar').textContent = classIcons[state.role] || '🛡️';
+    document.querySelectorAll('[data-class]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.class === state.role)));
+    $('class-description').innerHTML = getClassDescription(state.role);
+    $('badges').hidden = n === 0;
+    $('badge-list').replaceChildren();
+    chambers.forEach((ch, i) => {
+      if (!state.completed[i]) return;
+      const badge = document.createElement('span');
+      badge.className = 'badge-icon'; badge.textContent = `🏷️ ${ch.badge}`;
+      $('badge-list').appendChild(badge);
+    });
+    $('completion').hidden = n !== chambers.length;
+    $('player-name-display').textContent = state.name.trim() || 'Adventurer';
+  }
+  function renderMap() {
+    $('mapGrid').replaceChildren();
+    chambers.forEach((ch,i) => {
+      const done = state.completed[i], available = unlocked(i);
+      const button = document.createElement('button');
+      button.type = 'button';
+      if (done) button.classList.add('complete');
+      if (!done && available) button.setAttribute('aria-current','step');
+      button.disabled = !available;
+      button.setAttribute('aria-label', `${ch.name}: ${done ? 'reviewed' : available ? 'available' : 'locked'}. ${available ? 'Go to chamber.' : ''}`);
+      const title = document.createElement('span'); title.className='map-title'; title.textContent=`${ch.icon} ${['I','II','III','IV'][i]} · ${chamberLocations[i]}`;
+      const small = document.createElement('span'); small.className='map-status'; small.textContent=done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked';
+      button.append(title,small);
+      button.addEventListener('click', () => {
+        const room = $(`chamber-${i}`);
+        if (!room) return;
+        room.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        room.querySelector('.enter-btn')?.focus({preventScroll:true});
+      });
+      $('mapGrid').appendChild(button);
+    });
+  }
+  function renderChambers() {
+    $('chambers').replaceChildren();
+    chambers.forEach((ch, i) => {
+      const done=state.completed[i], available=unlocked(i);
+      const room=document.createElement('article');
+      room.className='room';room.id=`chamber-${i}`;room.dataset.theme=chamberThemes[i];
+      room.dataset.state=done?'complete':available?'available':'locked';
+      const headingId=`chamber-heading-${i}`,contentId=`chamber-content-${i}`;
+      room.setAttribute('aria-labelledby',headingId);
+      room.innerHTML=`
+        <div class="room-head">
+          <span class="room-icon" aria-hidden="true">${ch.icon}</span>
+          <div><h3 id="${headingId}" class="room-name pixel">${ch.name}</h3>
+            <p class="room-purpose">${chamberLocations[i]}</p>
+            <span class="room-state">${done?'✓ Reviewed':available?'🔓 Available':'🔒 Locked'}</span>
+          </div>
+        </div>
+        <div class="room-actions"><button class="enter-btn" type="button" aria-controls="${contentId}" aria-expanded="${state.open[i]}">${state.open[i]?'Hide chamber':done?'Review again':available?'Enter chamber':'Locked'}</button></div>
+        <div class="room-content" id="${contentId}" ${state.open[i]?'':'hidden'}>
+          ${ch.content}
+          <div class="confirm"><label><input type="checkbox" ${done?'checked disabled':''} /><span>${done?'Reviewed — reward earned':'I have reviewed this chamber’s material.'}</span></label></div>
+        </div>`;
+      const enter=room.querySelector('.enter-btn');
+      enter.disabled=!available;
+      enter.addEventListener('click', () => {
+        state.open[i]=!state.open[i];
+        const content=room.querySelector('.room-content');
+        content.hidden=!state.open[i];
+        enter.textContent=state.open[i]?'Hide chamber':done?'Review again':'Enter chamber';
+        enter.setAttribute('aria-expanded',String(state.open[i]));
+        if (state.open[i]) { content.querySelector('h2')?.setAttribute('tabindex','-1'); content.querySelector('h2')?.focus(); }
+        saveState();
+      });
+      room.querySelector('input[type=checkbox]').addEventListener('change', e => {
+        if (!e.target.checked || state.completed[i] || !unlocked(i)) return;
+        state.completed[i]=true;
+        const next=i+1<chambers.length?chamberLocations[i+1]:null;
+        render(); saveState();
+        const newRoom=$(`chamber-${i}`);
+        newRoom?.querySelector('.room-state')?.setAttribute('tabindex','-1');
+        newRoom?.querySelector('.room-state')?.focus({preventScroll:true});
+        showToast(`🏆 ${ch.badge} badge earned! +50 XP · +10 Gold · +1 Scroll${next ? ' · Next chamber unlocked!' : ' · Quest complete!'}`);
+        announce(`${ch.name} reviewed. ${next ? 'Next chamber unlocked.' : 'All four chambers reviewed.'}`);
+      });
+      $('chambers').appendChild(room);
+    });
+  }
+  function render() { renderHeader(); renderMap(); renderChambers(); }
+
+  document.querySelectorAll('[data-class]').forEach(btn => btn.addEventListener('click', () => {
+    state.role=btn.dataset.class;
+    renderHeader(); saveState();
+    announce(`${state.role} class selected.`);
+  }));
+  $('playerName').addEventListener('input', e => { state.name=e.target.value; renderHeader();saveState(); });
+  $('exportBtn').addEventListener('click', () => {
+    const payload=JSON.stringify({version:2, module:'Module 9 - Creating Tables and Forms', ...state},null,2);
+    const blob=new Blob([payload],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download='module-9-dungeon-quest-progress.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(url),1000);
+    announce('Progress file prepared for download.');
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', async e => {
+    const file=e.target.files[0]; if (!file) return;
+    try { restoreData(JSON.parse(await file.text())); announce('Quest progress loaded.'); showToast('Quest progress loaded.'); }
+    catch (err) { alert(`Unable to load quest progress: ${err.message}`); }
+    e.target.value='';
+  });
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Start a new quest? Your current progress will be cleared from this browser. Download a backup first if you want to keep it.')) return;
+    Object.assign(state,{name:'',role:'',completed:[false,false,false,false],open:[false,false,false,false]});
+    $('playerName').value='';render();saveState();
+    announce('New quest started.');
+  });
+  loadAutosave(); render(); saveState();
+</script>
+</body>
+</html>
