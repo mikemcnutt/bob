@@ -9,7 +9,7 @@
   :root { color-scheme: dark; --bg:#101018; --panel:#1d1d2b; --panel2:#282739; --text:#f5eed7; --muted:#d8cebe; --gold:#f6cf75; --edge:#7a684c; --green:#a3efba; --focus:#fff4ad; }
   *,*::before,*::after { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; min-height:100vh; color:var(--text); background:radial-gradient(ellipse at 50% -25%,#373047 0%,#191724 48%,#0e0e17 100%) fixed; font: 1rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  body { margin:0; color:var(--text); background:radial-gradient(ellipse at 50% -25%,#373047 0%,#191724 48%,#0e0e17 100%) fixed; font: 1rem/1.7 system-ui,-apple-system,'Segoe UI',sans-serif; }
   button,input { font:inherit; }
   button { cursor:pointer; }
   button:disabled { cursor:not-allowed; }
@@ -17,17 +17,16 @@
   .pixel { font-family:'Press Start 2P',monospace; line-height:1.65; letter-spacing:.01em; }
   .shell { max-width:1100px; margin:auto; padding:clamp(14px,3vw,32px); }
   .masthead { padding:24px 20px; background:linear-gradient(135deg,#2a273b,#191723); border:2px solid var(--edge); border-radius:18px; text-align:center; box-shadow:0 14px 38px #0008; }
-  .eyebrow { color:var(--gold); font-size:.66rem; text-transform:uppercase; margin:0 0 14px; }
+  .eyebrow { color:var(--gold); font-size:1rem; text-transform:uppercase; margin:0 0 14px; }
   h1 { margin:0; font-size:clamp(1rem,2.2vw,1.65rem); color:#fff1be; }
   .subtitle { color:var(--muted); margin:12px 0 0; }
   .hud { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:18px; align-items:center; margin:18px 0; padding:18px; background:#252333; border:1px solid var(--edge); border-radius:14px; }
   .hud-identity { display:flex; align-items:center; gap:12px; min-width:0; }
-  .avatar { display:grid; place-items:center; width:54px; height:54px; font-size:1.8rem; background:#393344; border:1px solid #967f5a; border-radius:10px; flex:none; }
   .player-title { font-weight:800; color:#fff1bd; font-size:1.1rem; overflow-wrap:anywhere; }
-  .player-sub { font-size:.9rem; color:var(--muted); }
+  .player-sub { font-size:1rem; color:var(--muted); }
   .resources { display:flex; gap:15px; flex-wrap:wrap; justify-content:flex-end; color:#ffe8a4; font-weight:700; }
   .xp-panel { grid-column:1/-1; }
-  .xp-label { display:flex; justify-content:space-between; gap:15px; font-size:.93rem; margin-bottom:6px; }
+  .xp-label { display:flex; justify-content:space-between; gap:15px; font-size:1rem; margin-bottom:6px; }
   progress { display:block; width:100%; height:18px; accent-color:#f3c75f; border-radius:8px; overflow:hidden; }
   progress::-webkit-progress-bar { background:#0e0e17; }
   progress::-webkit-progress-value { background:linear-gradient(90deg,#ad7826,#f4d26d); }
@@ -37,20 +36,44 @@
   .panel h2 { color:var(--gold); font-size:1rem; margin:0 0 13px; }
   label { display:block; font-weight:650; margin-bottom:7px; }
   input[type=text] { background:#11111e; color:white; border:2px solid #877654; padding:12px; border-radius:8px; width:100%; max-width:100%; }
-  .class-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+  .class-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+
   .class-buttons button,.map-grid button,.action,.enter-btn { border:2px solid #a99262; border-radius:9px; background:#40372e; color:#fff0c3; padding:11px 12px; min-height:46px; font-weight:700; }
   .class-buttons button[aria-pressed=true] { background:#74582c; border-color:#ffdf8d; box-shadow:inset 0 0 0 1px #ffdf8d; }
   .class-buttons button:hover:not(:disabled),.map-grid button:hover:not(:disabled),.action:hover:not(:disabled),.enter-btn:hover:not(:disabled) { background:#685139; }
-  .class-description { margin-top:14px; font-size:.94rem; color:var(--text); }
+  .class-description { margin-top:14px; font-size:1rem; color:var(--text); }
   .class-description ul { padding-left:22px; }
-  .section-title { margin:24px 0 12px; color:#ffdfa0; font-size:clamp(.9rem,1.6vw,1.15rem); }
-  .map-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
-  .map-grid button { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:92px; text-align:center; background:#242333; }
-  .map-grid button[aria-current=step] { border-color:#ffd77f; background:#4d3c2b; }
-  .map-grid button.complete { border-color:#8bd3a0; background:#213b32; }
-  .map-grid button:disabled { opacity:.64; border-style:dashed; }
-  .map-title { font-size:.86rem; }
-  .map-status { color:var(--muted); font-size:.78rem; }
+  .section-title { margin:24px 0 12px; color:#ffdfa0; font-size:clamp(1rem,1.6vw,1.15rem); }
+  .map-wrap { position:relative; background:linear-gradient(180deg,#221f2d,#171620); border:1px solid #7b684b; border-radius:16px; padding:18px 18px 14px; box-shadow:inset 0 0 0 1px #0004, 0 10px 24px #0006; overflow:hidden; }
+  .map-wrap::before { content:''; position:absolute; inset:8px; border:1px solid #4e4436; border-radius:12px; pointer-events:none; box-shadow:inset 0 0 0 1px #0005; }
+  .torch-sconce { position:absolute; top:18px; width:26px; height:110px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; z-index:2; pointer-events:none; }
+  .torch-sconce.left { left:14px; }
+  .torch-sconce.right { right:14px; }
+  .torch-cap { width:18px; height:16px; background:#6f5d43; border:1px solid #b59a68; border-radius:5px 5px 3px 3px; box-shadow:0 0 0 1px #0005; }
+  .torch-stick { width:8px; height:52px; background:linear-gradient(180deg,#75593d,#4c3727); border-radius:5px; border:1px solid #291d16; margin-top:-2px; }
+  .torch-flame { position:relative; width:22px; height:30px; margin-top:-10px; filter:drop-shadow(0 0 8px rgba(255,195,95,.45)); }
+  .torch-flame::before, .torch-flame::after { content:''; position:absolute; left:50%; transform:translateX(-50%); border-radius:50% 50% 50% 50% / 65% 65% 35% 35%; }
+  .torch-flame::before { width:22px; height:30px; background:radial-gradient(circle at 50% 68%, #fff4bd 0 16%, #f7c45b 28%, #f08927 62%, rgba(240,137,39,.15) 100%); animation:flameFlicker 1.8s ease-in-out infinite; }
+  .torch-flame::after { width:12px; height:18px; top:7px; background:radial-gradient(circle at 50% 70%, #fff7df 0 25%, #ffe29a 60%, rgba(255,226,154,.1) 100%); animation:flameFlickerInner 1.25s ease-in-out infinite; }
+  .ember-field { position:absolute; inset:0; pointer-events:none; z-index:1; }
+  .ember { position:absolute; bottom:10px; width:4px; height:4px; border-radius:50%; background:#f4b44f; box-shadow:0 0 8px rgba(255,200,108,.5); opacity:.72; animation:emberRise var(--dur,8s) linear infinite; animation-delay:var(--delay,0s); left:var(--left,50%); }
+  .map-grid { position:relative; min-height:320px; border:1px solid #5f523c; border-radius:14px; overflow:hidden; background:
+      radial-gradient(circle at 20% 20%, #2c2940 0%, transparent 28%),
+      radial-gradient(circle at 80% 75%, #27233a 0%, transparent 24%),
+      linear-gradient(180deg,#12131d,#0f1018); }
+  .map-grid::before { content:''; position:absolute; inset:0; background-image:radial-gradient(#ffffff10 1px, transparent 1px); background-size:22px 22px; pointer-events:none; }
+  .map-lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .map-lines path, .map-lines line { stroke:#7f6c48; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; opacity:.95; }
+  .map-lines .glow { stroke:#d2b06a; stroke-width:3; opacity:.8; }
+  .room-node { position:absolute; width:min(35%, 180px); min-width:140px; transform:translate(-50%,-50%); }
+  .room-node button { width:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:102px; text-align:center; background:#242333; border:2px solid #a99262; border-radius:12px; color:#fff0c3; box-shadow:0 8px 16px #0007; padding:12px 10px; }
+  .room-node button:hover:not(:disabled) { background:#685139; }
+  .room-node button[aria-current=step] { border-color:#ffd77f; background:#4d3c2b; }
+  .room-node button.complete { border-color:#8bd3a0; background:#213b32; }
+  .room-node button:disabled { opacity:.7; border-style:dashed; }
+  .room-glyph { font-size:1.35rem; line-height:1; }
+  .map-title { font-size:1rem; font-weight:700; }
+  .map-status { color:var(--muted); font-size:1rem; }
   .room { margin:14px 0; padding:22px; background:#1b1b29; border:2px solid #665c50; border-radius:14px; box-shadow:0 8px 22px #0004; scroll-margin-top:15px; }
   .room[data-state=locked] { opacity:.78; }
   .room[data-state=available] { border-color:#cba960; }
@@ -61,16 +84,22 @@
   .room[data-theme=throne] { background:linear-gradient(125deg,#352844,#1b1b29 70%); }
   .room-head { display:flex; align-items:center; gap:16px; }
   .room-icon { display:grid; place-items:center; flex:none; width:64px; height:64px; background:#0005; border:1px solid #b49b63; border-radius:12px; font-size:1.9rem; }
-  .room-name { margin:0; font-size:clamp(.85rem,1.5vw,1.12rem); color:#ffe5a4; }
+  .room-name { margin:0; font-size:clamp(1rem,1.5vw,1.12rem); color:#ffe5a4; }
   .room-purpose { color:var(--muted); margin:4px 0; }
-  .room-state { font-weight:700; color:var(--gold); font-size:.88rem; }
+  .room-state { font-weight:700; color:var(--gold); font-size:1rem; }
   .room-actions { margin-top:12px; display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
   .room-content { border-top:1px solid #7a6d58; margin-top:18px; padding-top:18px; font-size:1.05rem; line-height:1.8; }
-  .room-content h2 { color:#ffe4a0; font-size:1.25rem; margin:0 0 12px; }
+  .parchment-scroll { position:relative; background:linear-gradient(180deg,#f1dfba 0%, #e7cf9d 52%, #dcc089 100%); color:#2b2115; border:2px solid #9e7d4b; border-radius:14px; box-shadow:inset 0 0 28px rgba(116,76,23,.18), 0 8px 18px rgba(0,0,0,.28); overflow:hidden; }
+  .parchment-scroll::before, .parchment-scroll::after { content:''; position:absolute; left:12px; right:12px; height:14px; background:linear-gradient(180deg,rgba(117,76,26,.16),rgba(255,255,255,0)); pointer-events:none; }
+  .parchment-scroll::before { top:0; }
+  .parchment-scroll::after { bottom:0; transform:rotate(180deg); }
+  .parchment-inner { padding:22px 20px; position:relative; }
+  .parchment-inner::before { content:''; position:absolute; inset:10px; border:1px dashed rgba(117,76,26,.34); border-radius:8px; pointer-events:none; }
+  .room-content h2 { color:#5c3416; font-size:1.25rem; margin:0 0 12px; }
   .room-content p { margin:0 0 16px; max-width:85ch; }
   .room-content li { margin:0 0 9px; }
   .confirm { border:1px solid #8d805d; background:#332e31; border-radius:10px; padding:14px; margin-top:15px; }
-  .confirm label { display:flex; align-items:start; gap:10px; margin:0; font-size:.95rem; cursor:pointer; }
+  .confirm label { display:flex; align-items:start; gap:10px; margin:0; font-size:1rem; cursor:pointer; }
   .confirm input { width:20px; height:20px; margin-top:3px; flex:none; accent-color:#66bb84; }
   .confirm input:disabled + span { color:#c4efd1; }
   .badges { margin:20px 0; padding:17px; border:1px solid #bca66a; background:#282638; border-radius:12px; }
@@ -81,15 +110,45 @@
   .completion-message h2 { overflow-wrap:anywhere; font-size:clamp(1rem,2.5vw,1.55rem); color:#ffe5a1; }
   .completion-message p { font-size:1rem; }
   .save-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
-  .action { font-size:.9rem; }
+  .action { font-size:1rem; }
   .action.danger { background:#4b2b2b; border-color:#cb9292; }
   .notice { margin:14px 0; padding:12px 16px; background:#332c40; border-left:4px solid #e4c881; border-radius:7px; }
-  .toast { position:fixed; bottom:20px; right:20px; z-index:50; max-width:min(420px,calc(100vw - 32px)); background:#352c43; border:2px solid #f0c86c; color:#fff4c9; padding:15px; border-radius:12px; box-shadow:0 12px 30px #0009; }
+  .toast { position:fixed; bottom:20px; right:20px; z-index:50; max-width:min(470px,calc(100vw - 32px)); background:#352c43; border:2px solid #f0c86c; color:#fff4c9; padding:15px; border-radius:14px; box-shadow:0 12px 30px #0009; }
+  .treasure-card { display:grid; grid-template-columns:90px 1fr; gap:14px; align-items:center; }
+  .treasure-copy strong { display:block; color:#ffe7a9; margin-bottom:4px; }
+  .treasure-copy small { display:block; color:#f9edc5; font-size:.98rem; }
+  .treasure-copy .subreward { color:#d7ccb8; margin-top:6px; }
+  .treasure-chest { position:relative; width:78px; height:68px; margin:auto; filter:drop-shadow(0 8px 10px rgba(0,0,0,.42)); }
+  .treasure-glow { position:absolute; inset:12px 8px 24px; background:radial-gradient(circle, rgba(255,220,122,.85) 0%, rgba(255,187,61,.35) 45%, rgba(255,187,61,0) 78%); opacity:0; animation:treasureGlow 3.4s ease-out forwards; }
+  .treasure-lid { position:absolute; left:8px; top:10px; width:62px; height:24px; border:2px solid #6d3f12; border-bottom:none; border-radius:20px 20px 6px 6px; background:linear-gradient(180deg,#d18a2c,#9f5c1d); transform-origin:10px 100%; animation:chestOpen 3.4s ease forwards; }
+  .treasure-base { position:absolute; left:6px; bottom:8px; width:66px; height:34px; border:2px solid #6d3f12; border-radius:6px 6px 10px 10px; background:linear-gradient(180deg,#c27b24,#8a4d16); overflow:hidden; }
+  .treasure-base::before, .treasure-lid::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(90deg, transparent 0 10px, rgba(72,37,6,.85) 10px 13px); opacity:.52; }
+  .treasure-lock { position:absolute; left:33px; top:29px; width:12px; height:16px; border:2px solid #6d4d19; background:#f1c85d; border-radius:3px; z-index:2; }
+  .treasure-lock::before { content:''; position:absolute; left:50%; top:-8px; width:10px; height:8px; transform:translateX(-50%); border:2px solid #6d4d19; border-bottom:none; border-radius:8px 8px 0 0; }
+  .sparkle { position:absolute; width:8px; height:8px; border-radius:50%; background:#fff7cf; box-shadow:0 0 12px rgba(255,247,207,.8); opacity:0; animation:sparkleFloat 2.6s ease-out forwards; }
+  .sparkle.s1 { left:10px; top:10px; animation-delay:.2s; }
+  .sparkle.s2 { left:58px; top:5px; animation-delay:.45s; }
+  .sparkle.s3 { left:44px; top:18px; animation-delay:.65s; }
   .toast[hidden],[hidden] { display:none !important; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  @media (max-width:720px) { .setup { grid-template-columns:1fr; } .hud { grid-template-columns:1fr; } .resources { justify-content:flex-start; } .map-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:420px) { .class-buttons { grid-template-columns:1fr; } .room-head { align-items:start; } .room-icon { width:48px;height:48px;font-size:1.4rem; } .room { padding:15px; } }
-  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } }
+  @keyframes flameFlicker { 0%,100% { transform:translateX(-50%) scale(1) rotate(-2deg); opacity:.88; } 35% { transform:translateX(-49%) scale(1.1,.94) rotate(3deg); opacity:1; } 60% { transform:translateX(-51%) scale(.96,1.08) rotate(-4deg); opacity:.82; } }
+  @keyframes flameFlickerInner { 0%,100% { transform:translateX(-50%) scale(1); opacity:.95; } 45% { transform:translateX(-50%) scale(.9,1.08); opacity:1; } 70% { transform:translateX(-50%) scale(1.08,.88); opacity:.78; } }
+  @keyframes emberRise { 0% { transform:translateY(0) scale(.65); opacity:0; } 10% { opacity:.7; } 100% { transform:translateY(-240px) translateX(16px) scale(1.35); opacity:0; } }
+  @keyframes chestOpen { 0% { transform:rotate(0); } 20% { transform:rotate(0); } 55%,100% { transform:rotate(-30deg) translateY(-3px); } }
+  @keyframes treasureGlow { 0%,18% { opacity:0; transform:scale(.65); } 40% { opacity:1; transform:scale(1); } 100% { opacity:0; transform:scale(1.25); } }
+  @keyframes sparkleFloat { 0% { opacity:0; transform:translateY(8px) scale(.3); } 30% { opacity:1; } 100% { opacity:0; transform:translateY(-24px) scale(1.2); } }
+  @media (max-width:720px) { .setup { grid-template-columns:1fr; } .hud { grid-template-columns:1fr; } .resources { justify-content:flex-start; } .room-node { width:min(40%, 170px); min-width:125px; } .map-grid { min-height:340px; } }
+  @media (max-width:560px) {
+    .map-grid { min-height:430px; }
+    .room-node { width:min(64%, 220px); }
+    .room-node[data-node='0'] { left:50% !important; top:16% !important; }
+    .room-node[data-node='1'] { left:50% !important; top:39% !important; }
+    .room-node[data-node='2'] { left:50% !important; top:62% !important; }
+    .room-node[data-node='3'] { left:50% !important; top:85% !important; }
+  }
+  @media (max-width:560px) { .treasure-card { grid-template-columns:1fr; text-align:center; } .torch-sconce { display:none; } }
+  @media (max-width:420px) { .class-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); } .room-head { align-items:start; } .room-icon { width:48px;height:48px;font-size:1.4rem; } .room { padding:15px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms!important;transition-duration:.01ms!important; } .ember { display:none; } }
 </style>
 </head>
 <body>
@@ -102,7 +161,6 @@
 
   <section class="hud" aria-label="Adventurer status">
     <div class="hud-identity">
-      <div class="avatar" id="playerAvatar" aria-hidden="true">🛡️</div>
       <div><div class="player-title" id="playerIdentity">Adventurer</div><div class="player-sub" id="playerRole">Choose your class below</div></div>
     </div>
     <div class="resources" aria-label="Quest resources">
@@ -136,7 +194,7 @@
   <section aria-labelledby="mapHeading">
     <h2 id="mapHeading" class="section-title pixel">🗺️ Dungeon mini-map</h2>
     <p>Choose an unlocked chamber to jump directly to it. Complete each chamber to open the next.</p>
-    <div class="map-grid" id="mapGrid" aria-label="Chamber navigation"></div>
+    <div class="map-wrap"><div class="torch-sconce left" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="torch-sconce right" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="ember-field" id="emberField" aria-hidden="true"></div><div class="map-grid" id="mapGrid" aria-label="Chamber navigation"></div></div>
   </section>
 
   <section aria-labelledby="chambersHeading">
@@ -292,12 +350,19 @@
   }
 
   function announce(message) { $('announcer').textContent = ''; requestAnimationFrame(() => { $('announcer').textContent = message; }); }
-  function showToast(message) {
+  function showToast(message, title = 'Quest update') {
     clearTimeout(toastTimer);
     const toast = $('rewardToast');
-    toast.textContent = message;
+    toast.innerHTML = `<div class="treasure-card"><div class="treasure-chest" aria-hidden="true"><div class="treasure-glow"></div><div class="treasure-lid"></div><div class="treasure-base"></div><div class="treasure-lock"></div><span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span></div><div class="treasure-copy"><strong>${title}</strong><small>${message}</small></div></div>`;
     toast.hidden = false;
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 3800);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4300);
+  }
+  function showRewardToast(chamber, next) {
+    clearTimeout(toastTimer);
+    const toast = $('rewardToast');
+    toast.innerHTML = `<div class="treasure-card"><div class="treasure-chest" aria-hidden="true"><div class="treasure-glow"></div><div class="treasure-lid"></div><div class="treasure-base"></div><div class="treasure-lock"></div><span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span></div><div class="treasure-copy"><strong>Treasure found! ${chamber.badge} badge earned</strong><small>+${REWARDS.xp} XP · +${REWARDS.gold} Gold · +${REWARDS.scrolls} Scroll</small><div class="subreward">${next ? `Next chamber unlocked: ${next}` : 'All four chambers reviewed — quest complete!'}</div></div></div>`;
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 4700);
   }
   function completedCount() { return state.completed.filter(Boolean).length; }
   function unlocked(index) { return index === 0 || Boolean(state.completed[index - 1]); }
@@ -337,6 +402,18 @@
     } catch (_) { /* Browsers and Blackboard may disallow local storage. */ }
     $('playerName').value = state.name;
   }
+  function buildEmbers() {
+    const field = $('emberField');
+    if (!field || field.childElementCount) return;
+    for (let i = 0; i < 14; i++) {
+      const ember = document.createElement('span');
+      ember.className = 'ember';
+      ember.style.setProperty('--left', `${8 + Math.random() * 84}%`);
+      ember.style.setProperty('--dur', `${6 + Math.random() * 5}s`);
+      ember.style.setProperty('--delay', `${Math.random() * 6}s`);
+      field.appendChild(ember);
+    }
+  }
   function renderHeader() {
     const n = completedCount();
     $('xp').textContent = n * REWARDS.xp;
@@ -346,7 +423,6 @@
     $('progressLabel').textContent = `${n} of ${chambers.length} chambers reviewed`;
     $('playerIdentity').textContent = state.name.trim() || 'Adventurer';
     $('playerRole').textContent = state.role || 'Choose your class below';
-    $('playerAvatar').textContent = classIcons[state.role] || '🛡️';
     document.querySelectorAll('[data-class]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.class === state.role)));
     $('class-description').innerHTML = getClassDescription(state.role);
     $('badges').hidden = n === 0;
@@ -362,24 +438,55 @@
   }
   function renderMap() {
     $('mapGrid').replaceChildren();
+    const mobileMap = window.matchMedia('(max-width: 560px)').matches;
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'map-lines');
+    svg.setAttribute('viewBox', '0 0 100 100');
+    svg.setAttribute('preserveAspectRatio', 'none');
+    svg.innerHTML = mobileMap ? `
+      <path class="main-branch" d="M50 16 L50 39 L50 62 L50 85" />
+      <path class="glow" d="M50 16 L50 39 L50 62 L50 85" />` : `
+      <path class="main-branch" d="M22 24 L50 24 L50 50 L78 50 L78 76" />
+      <path class="glow" d="M22 24 L50 24 L50 50 L78 50 L78 76" />
+      <line x1="22" y1="24" x2="22" y2="50" />
+      <line class="glow" x1="22" y1="24" x2="22" y2="50" />
+      <line x1="50" y1="50" x2="50" y2="76" />
+      <line class="glow" x1="50" y1="50" x2="50" y2="76" />`;
+    $('mapGrid').appendChild(svg);
+    const nodePositions = mobileMap ? [
+      { left:'50%', top:'16%' },
+      { left:'50%', top:'39%' },
+      { left:'50%', top:'62%' },
+      { left:'50%', top:'85%' }
+    ] : [
+      { left:'22%', top:'24%' },
+      { left:'78%', top:'24%' },
+      { left:'22%', top:'76%' },
+      { left:'78%', top:'76%' }
+    ];
     chambers.forEach((ch,i) => {
       const done = state.completed[i], available = unlocked(i);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'room-node';
+      wrapper.dataset.node = String(i);
+      wrapper.style.left = nodePositions[i].left;
+      wrapper.style.top = nodePositions[i].top;
       const button = document.createElement('button');
       button.type = 'button';
       if (done) button.classList.add('complete');
       if (!done && available) button.setAttribute('aria-current','step');
       button.disabled = !available;
       button.setAttribute('aria-label', `${ch.name}: ${done ? 'reviewed' : available ? 'available' : 'locked'}. ${available ? 'Go to chamber.' : ''}`);
-      const title = document.createElement('span'); title.className='map-title'; title.textContent=`${ch.icon} ${['I','II','III','IV'][i]} · ${chamberLocations[i]}`;
-      const small = document.createElement('span'); small.className='map-status'; small.textContent=done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked';
-      button.append(title,small);
+      button.innerHTML = `<span class="room-glyph" aria-hidden="true">${ch.icon}</span><span class="map-title">${['I','II','III','IV'][i]} · ${chamberLocations[i]}</span><span class="map-status">${done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked'}</span>`;
       button.addEventListener('click', () => {
         const room = $(`chamber-${i}`);
         if (!room) return;
         room.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
         room.querySelector('.enter-btn')?.focus({preventScroll:true});
       });
-      $('mapGrid').appendChild(button);
+      wrapper.appendChild(button);
+      $('mapGrid').appendChild(wrapper);
     });
   }
   function renderChambers() {
@@ -401,7 +508,9 @@
         </div>
         <div class="room-actions"><button class="enter-btn" type="button" aria-controls="${contentId}" aria-expanded="${state.open[i]}">${state.open[i]?'Hide chamber':done?'Review again':available?'Enter chamber':'Locked'}</button></div>
         <div class="room-content" id="${contentId}" ${state.open[i]?'':'hidden'}>
-          ${ch.content}
+          <div class="parchment-scroll"><div class="parchment-inner">
+            ${ch.content}
+          </div></div>
           <div class="confirm"><label><input type="checkbox" ${done?'checked disabled':''} /><span>${done?'Reviewed — reward earned':'I have reviewed this chamber’s material.'}</span></label></div>
         </div>`;
       const enter=room.querySelector('.enter-btn');
@@ -423,13 +532,13 @@
         const newRoom=$(`chamber-${i}`);
         newRoom?.querySelector('.room-state')?.setAttribute('tabindex','-1');
         newRoom?.querySelector('.room-state')?.focus({preventScroll:true});
-        showToast(`🏆 ${ch.badge} badge earned! +50 XP · +10 Gold · +1 Scroll${next ? ' · Next chamber unlocked!' : ' · Quest complete!'}`);
+        showRewardToast(ch, next);
         announce(`${ch.name} reviewed. ${next ? 'Next chamber unlocked.' : 'All four chambers reviewed.'}`);
       });
       $('chambers').appendChild(room);
     });
   }
-  function render() { renderHeader(); renderMap(); renderChambers(); }
+  function render() { buildEmbers(); renderHeader(); renderMap(); renderChambers(); }
 
   document.querySelectorAll('[data-class]').forEach(btn => btn.addEventListener('click', () => {
     state.role=btn.dataset.class;
@@ -448,7 +557,7 @@
   $('importBtn').addEventListener('click', () => $('importFile').click());
   $('importFile').addEventListener('change', async e => {
     const file=e.target.files[0]; if (!file) return;
-    try { restoreData(JSON.parse(await file.text())); announce('Quest progress loaded.'); showToast('Quest progress loaded.'); }
+    try { restoreData(JSON.parse(await file.text())); announce('Quest progress loaded.'); showToast('Quest progress loaded.', 'Save file loaded') }
     catch (err) { alert(`Unable to load quest progress: ${err.message}`); }
     e.target.value='';
   });
