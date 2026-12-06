@@ -107,16 +107,18 @@
   .effects-toggle { flex:none; display:block; min-height:48px; white-space:normal; text-align:center; max-width:270px; }
   .effects-toggle small { line-height:1.35; }
 
-  /* Rain falls within the photographed window, not across the folders or report. */
-  .rain-window { position:absolute; left:0; top:0; width:31%; height:64%; overflow:hidden;
-    pointer-events:none; z-index:2; opacity:.91;
-    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 84%,transparent 100%);
-    mask-image:linear-gradient(90deg,#000 0%,#000 84%,transparent 100%); }
+  /* Rain is confined to the actual exterior window, above and to the left of the desk lamp.
+     Masking the lower-right corner avoids drops seeming to fall in front of office objects. */
+  .rain-window { position:absolute; left:0; top:0; width:29%; height:38%; overflow:hidden;
+    pointer-events:none; z-index:2; opacity:.77;
+    clip-path:polygon(0 0,100% 0,100% 43%,76% 43%,76% 72%,57% 72%,57% 100%,0 100%);
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%); }
   .raindrop { position:absolute; top:-35%; left:var(--x); width:var(--w,2px); height:var(--h,34px);
     background:linear-gradient(to bottom, transparent,rgba(224,239,255,.78) 52%,rgba(255,255,255,.22));
     border-radius:999px; filter:drop-shadow(0 0 2px rgba(225,242,255,.45));
     opacity:var(--opacity,.55); animation:rainFall var(--speed,2.1s) linear var(--delay,0s) infinite; }
-  @keyframes rainFall { from { transform:translate3d(0,-18%,0); } to { transform:translate3d(-9px,650px,0); } }
+  @keyframes rainFall { from { transform:translate3d(0,-18%,0); } to { transform:translate3d(-7px,360px,0); } }
   /* A gentle shimmer from the lamp makes the on/off control visually meaningful. */
   .lamp-aura { position:absolute; left:3%; top:26%; width:38%; height:47%; pointer-events:none;
     background:radial-gradient(ellipse at 53% 44%,rgba(255,213,125,.29) 0%,rgba(255,187,88,.12) 37%,transparent 72%);
@@ -127,20 +129,11 @@
     opacity:0; transition:opacity .3s ease; }
   .office-scene.lamp-off .lamp-aura { opacity:0; animation:none; }
   .office-scene.lamp-off .lamp-dimmer { opacity:1; }
-  .lamp-switch { position:absolute; left:7.5%; top:30%; width:25%; height:37%; z-index:4;
-    border:2px solid transparent; border-radius:16px; background:transparent; cursor:pointer;
-    display:flex; align-items:flex-end; justify-content:center; padding:6px; color:#fff4dc; }
-  .lamp-switch span { display:inline-block; padding:5px 11px; border:1px solid rgba(230,197,129,.75);
-    border-radius:999px; background:rgba(13,13,15,.82); color:#fff2d7;
-    font:700 clamp(.8rem,1vw,1rem)/1.3 ui-monospace,Consolas,monospace; letter-spacing:.04em; }
-  .lamp-switch:hover { border-color:rgba(248,217,152,.7); background:rgba(255,214,128,.06); }
-  .lamp-switch:focus-visible { outline:4px solid var(--focus); outline-offset:-4px; }
   body.effects-off .raindrop { animation:none!important; display:none; }
-  body.effects-off .lamp-aura { animation:none!important; }
+  body.effects-off .lamp-aura { animation:none!important; opacity:0; }
   @media(max-width:760px) {
     .title-row { flex-direction:column; align-items:stretch; gap:14px; }
     .effects-toggle { align-self:flex-start; max-width:100%; }
-    .office-scene .lamp-switch { display:none; }
   }
   @media(prefers-reduced-motion:reduce) {
     .raindrop { display:none; }
@@ -153,13 +146,12 @@
 <p class="eyebrow">The Web Design Investigation • Case Files</p>
 <h1>Good Website Design</h1>
 </div>
-<button class="effects-toggle" id="effectsToggle" type="button" aria-pressed="false">Atmospheric effects on<small>Turn off lighting and rain motion</small></button></div>
+<button class="effects-toggle" id="effectsToggle" type="button" aria-pressed="false">Atmospheric effects on<small>Turn off desk lamp and window rain</small></button></div>
 <p class="subtitle">Step inside the detective's office. Open the four folders on the desk and the framed certificate on the wall to inspect the module briefing, evidence, activities, competencies, and resources.</p>
 </header>
 <div class="office-scene" id="officeScene" aria-label="Film noir detective office with four folders on the desk and a framed resources certificate on the wall">
 <div class="rain-window" id="rainWindow" aria-hidden="true"></div>
 <div class="lamp-aura" aria-hidden="true"></div><div class="lamp-dimmer" aria-hidden="true"></div>
-<button class="lamp-switch" id="lampSwitch" type="button" aria-pressed="true" aria-label="Turn off the desk lamp"><span aria-hidden="true">DESK LAMP · ON</span></button>
 <nav class="office-buttons" aria-label="Office case files">
 <button class="scene-button folder-hit" type="button" data-case="overview" aria-controls="panel-overview" aria-expanded="true"><span class="folder-label" data-stamp="EXAMINED"><strong>Module Overview</strong><span>CASE 01</span></span></button>
 <button class="scene-button folder-hit" type="button" data-case="why" aria-controls="panel-why" aria-expanded="false"><span class="folder-label" data-stamp="EXAMINED"><strong>Why It Matters</strong><span>CASE 02</span></span></button>
@@ -227,7 +219,6 @@
  const live=document.getElementById('caseAnnouncement');
  const count=document.getElementById('fileCount');
  const effectsToggle=document.getElementById('effectsToggle');
- const lampSwitch=document.getElementById('lampSwitch');
  const officeScene=document.getElementById('officeScene');
  const rainWindow=document.getElementById('rainWindow');
  const prefersReducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -246,14 +237,6 @@
    drop.style.setProperty('--delay', `${-((i*23)%38)/10}s`);
    rainWindow.appendChild(drop);
  }
-
- lampSwitch.addEventListener('click',()=>{
-   const off=officeScene.classList.toggle('lamp-off');
-   lampSwitch.setAttribute('aria-pressed',String(!off));
-   lampSwitch.setAttribute('aria-label',off?'Turn on the desk lamp':'Turn off the desk lamp');
-   lampSwitch.querySelector('span').textContent=off?'DESK LAMP · OFF':'DESK LAMP · ON';
-   live.textContent=off?'Desk lamp turned off.':'Desk lamp turned on.';
- });
 
  function markViewed(key){
   controls.filter(button=>button.dataset.case===key).forEach(button=>button.classList.add('is-viewed'));
@@ -293,17 +276,19 @@
 
  effectsToggle.addEventListener('click',()=>{
    const off=document.body.classList.toggle('effects-off');
+   officeScene.classList.toggle('lamp-off', off);
    effectsToggle.setAttribute('aria-pressed', String(off));
    effectsToggle.innerHTML = off
-      ? 'Atmospheric effects off<small>Turn on lighting and rain motion</small>'
-      : 'Atmospheric effects on<small>Turn off lighting and rain motion</small>';
-   live.textContent = off ? 'Animated rain and lighting effects turned off.' : 'Animated rain and lighting effects turned on.';
+      ? 'Atmospheric effects off<small>Turn on desk lamp and window rain</small>'
+      : 'Atmospheric effects on<small>Turn off desk lamp and window rain</small>';
+   live.textContent = off ? 'Window rain and desk lamp turned off.' : 'Window rain and desk lamp turned on.';
  });
  // Respect the visitor's OS preference on first load.
  if(prefersReducedMotion.matches){
    document.body.classList.add('effects-off');
+   officeScene.classList.add('lamp-off');
    effectsToggle.setAttribute('aria-pressed','true');
-   effectsToggle.innerHTML='Atmospheric effects off<small>Turn on lighting and rain motion</small>';
+   effectsToggle.innerHTML='Atmospheric effects off<small>Turn on desk lamp and window rain</small>';
  }
 
  document.getElementById('panel-overview').classList.add('active');
