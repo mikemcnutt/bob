@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 13 – Getting Started with Bootstrap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root { --neon:#35ffca; --gold:#fff100; --panel:#121212; --dark:#050606; --ring:#ffffff; }
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; padding:clamp(12px,2.3vw,25px); background:#fff; color:var(--neon); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:1rem; line-height:1.6; }
+.arcade { max-width:960px; margin:auto; padding:clamp(15px,2.6vw,26px); background:var(--dark); border:4px solid var(--neon); box-shadow:0 0 14px #079d83; }
+.pixel { font-family:"Press Start 2P",ui-monospace,monospace; font-weight:400; line-height:1.6; }
+.topbar { background:#101010; border-bottom:2px solid var(--neon); padding:12px 8px; text-align:center; font-size:clamp(.63rem,1.4vw,.79rem); overflow-wrap:anywhere; }
+h1,h2 { margin:0; color:var(--neon); text-align:center; }
+h1 { font-size:clamp(1.04rem,2.45vw,1.56rem); padding:22px 0 24px; }
+h2 { font-size:clamp(.9rem,2.1vw,1.24rem); margin-bottom:20px; }
+.section { position:relative; margin-bottom:18px; padding:clamp(18px,2.5vw,26px); border:3px solid var(--neon); border-radius:8px; background:linear-gradient(145deg,#152d53 0%,#0d1d3b 44%,#080f20 100%); box-shadow:0 0 9px #12a788, inset 0 1px 0 rgba(172,209,255,.16); }
+.label { display:inline-block; margin-bottom:18px; background:var(--neon); color:#000; padding:7px 9px; font-size:.68rem; font-family:"Press Start 2P",monospace; line-height:1.65; }
+.reading { max-width:82ch; margin:auto; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:clamp(1rem,1.5vw,1.08rem); line-height:1.72; color:#d3fff2; }
+.reading p { margin:0 0 1.05em; }
+.reading ul { padding-left:1.55em; margin:0 0 1em; }
+.reading li { padding-left:.18em; margin:.22em 0; }
+a { color:var(--gold); text-decoration:underline; text-underline-offset:.2em; overflow-wrap:anywhere; }
+a:hover { color:#fff8a8; text-decoration-thickness:3px; }
+a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-offset:5px; box-shadow:0 0 0 8px #095348; }
+.progress-caption { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:12px 0 9px; font-size:.95rem; }
+.progress-bar { width:100%; height:30px; border:2px solid var(--neon); border-radius:6px; overflow:hidden; background:#242424; }
+.progress-fill { height:100%; width:0; background:linear-gradient(90deg,#0cba94,#35ffca); transition:width .45s ease; }
+.progress-fill.gain-xp { animation:xpPulse .65s ease; }
+@keyframes xpPulse { 0%,100% {filter:brightness(1)} 50% {filter:brightness(1.45)} }
+.progress-help,.checkpoint-help { font-size:.9rem; color:#c7f3e8; }
+.checkpoint { display:flex; justify-content:center; align-items:center; margin:23px 0 3px; flex-wrap:wrap; }
+.save-button { min-height:48px; padding:13px 16px; background:var(--neon); color:#000; border:2px solid var(--neon); border-radius:6px; font:400 .65rem/1.7 "Press Start 2P",monospace; cursor:pointer; }
+.save-button:hover { background:#b1ffe9; }
+.save-button { position:relative; padding-left:47px; }
+.save-button::before { content:""; position:absolute; width:24px; height:24px; left:12px; top:50%; transform:translateY(-50%); background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20shape-rendering%3D%22crispEdges%22%3E%3Cpath%20d%3D%22M8%202h4v7h2V7h4v2h2V8h3v7h-2v5h-2v2H9v-2H7v-3H5v-2H3v-2H1v-4h2V9h5z%22%20fill%3D%22%23111%22%2F%3E%3Cpath%20d%3D%22M9%203h2v9h4V8h2v5h2V9h2v6h-2v5h-2v1h-7v-2H8v-4H6v-2H4v-1H2v-2h2v1h5z%22%20fill%3D%22%23fff%22%2F%3E%3Cpath%20d%3D%22M10%2012h2v5h-2zm4%200h2v5h-2zm4%201h2v4h-2z%22%20fill%3D%22%23777%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; opacity:0; pointer-events:none; }
+.save-button:is(:hover,:focus-visible)::before { opacity:1; }
+@media (forced-colors:active) { .save-button:is(:hover,:focus-visible)::before { background:none; content:"▶"; color:ButtonText; font:700 20px/24px monospace; text-align:center; } }
+
+.checkpoint-done { padding:12px 16px; background:#222; color:#c7ffeb; border:2px solid #8be1c4; border-radius:6px; font:400 .65rem/1.7 "Press Start 2P",monospace; }
+[hidden] { display:none!important; }
+.completion { text-align:center; border-color:var(--gold); background:linear-gradient(160deg,#243e74 0%,#152a57 40%,#0b1331 100%); box-shadow:0 0 12px #90872f, inset 0 0 0 2px rgba(255,241,0,.18), inset 0 12px 26px rgba(120,169,255,.09); }
+.completion h2 { color:var(--gold); }
+.completion p { max-width:65ch; margin:12px auto; }
+.completion .score { color:var(--gold); font:400 clamp(1rem,2.2vw,1.4rem)/1.8 "Press Start 2P",monospace; }
+.victory-banner { color:#c9dcff; font:400 .72rem/1.8 "Press Start 2P",monospace; letter-spacing:.035em; }
+.cheat-hint { color:var(--neon); }
+.cheat-code { font-family:ui-monospace,Consolas,monospace; font-weight:bold; }
+.wizard { text-align:center; border-color:var(--gold); }
+.wizard img { display:block; max-width:240px; width:min(100%,240px); height:auto; margin:15px auto; }
+.wizard ul { list-style:none; padding:0; }
+.wizard li { margin:8px 0; }
+.wizard li::before { content:'🗡️ '; }
+.resources { padding-top:8px; font-size:.95rem; }
+.resources h2 { font-size:.95rem; }
+.resources p { color:#c8f5e6; text-align:center; }
+.resources ul { max-width:40rem; margin:0 auto; }
+.resources li { margin:.4em 0; }
+.sr-only { position:absolute!important; width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0; }
+.mission-badge { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+.stage-name { color:var(--gold); font:.62rem/1.7 "Press Start 2P",monospace; }
+.game-role { text-align:center; color:#bfffee; font:.86rem/1.45 "IBM Plex Mono",ui-monospace,monospace; margin:-6px auto 16px; max-width:66ch; }
+.pixel-icons { display:inline-flex; align-items:center; gap:8px; }
+.sprite { width:16px; height:16px; display:inline-block; box-shadow:0 0 0 2px #00130f; image-rendering:pixelated; }
+.sprite.coin { background:#fff100; box-shadow:0 0 0 2px #4d4700, inset 0 0 0 3px #c2b500; }
+.sprite.scroll { background:#efe8c8; box-shadow:0 0 0 2px #5f5736, inset 0 0 0 3px #cfc59a; }
+.sprite.chest { background:#b1712d; box-shadow:0 0 0 2px #4b2703, inset 0 0 0 3px #7b4309; }
+.sprite.gem { background:#5ad7ff; transform:rotate(45deg); box-shadow:0 0 0 2px #0d4f63, inset 0 0 0 3px #2e9cbc; }
+.secret-room-label { color:var(--gold); text-align:center; font:.66rem/1.8 "Press Start 2P",monospace; margin-bottom:8px; }
+.wizard.secret-room { background:linear-gradient(180deg,#1a1320 0%, #0f0c14 100%); box-shadow:0 0 14px #90872f, inset 0 0 18px rgba(255,241,0,.08); }
+.wizard.secret-room p, .wizard.secret-room ul { max-width:40rem; margin-left:auto; margin-right:auto; }
+.wizard.secret-room ul { list-style:none; padding:0; }
+.wizard.secret-room li { margin:10px 0; }
+.wizard.secret-room li::before { content:"▶ "; color:var(--gold); }
+
+@media (max-width:600px) { body { padding:8px; } .arcade { padding:12px; border-width:3px; } .section { padding:16px 13px; } .label { font-size:.56rem; } .reading { font-size:1rem; } .topbar { line-height:2; } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
+@media (forced-colors:active) { .arcade,.section,.progress-bar,.save-button,.checkpoint-done { border-color:CanvasText; box-shadow:none; forced-color-adjust:auto; } .progress-fill { background:Highlight; } .label { border:1px solid CanvasText; } .completion { outline:2px solid Highlight; } a:focus-visible,button:focus-visible { outline:3px solid Highlight; box-shadow:none; } }
+</style>
+</head>
+<body>
+<main class="arcade" id="arcade">
+  <div class="topbar pixel" aria-label="Game status: 3 lives, unlimited time, level 5">💖 Lives: 3 &nbsp;|&nbsp; 🕐 Time: ∞ &nbsp;|&nbsp; 🎓 Level: 5</div>
+  <h1 class="pixel">🎮 Module 13 – Getting Started with Bootstrap</h1>
+  <section class="section" aria-labelledby="progressTitle">
+    <div class="label" aria-hidden="true">PROGRESS</div>
+    <h2 class="pixel" id="progressTitle">Module XP Progress</h2>
+    <div class="progress-caption"><strong id="xpCount">0 / 1,000 XP</strong><span id="sectionCount">0 of 4 checkpoints explored</span></div>
+    <div id="xpProgress" class="progress-bar" role="progressbar" aria-labelledby="progressTitle" aria-describedby="xpHelp" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0 of 1000 exploration XP earned"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="progress-help" id="xpHelp">Explore each section and collect its XP once. XP is for exploring the module, not a grade or saved Blackboard progress.</p>
+    <p class="sr-only" id="xpAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
+  </section>
+  <p class="sr-only" id="checkpoint-help">Collect XP after reviewing this section; it does not submit coursework or save a grade.</p>
+<section class="section mission" id="section-overview" aria-labelledby="heading-overview">
+        <div class="mission-badge"><div class="label" aria-hidden="true">STAGE 1 // TUTORIAL</div><div class="pixel-icons" aria-hidden="true"><span class="sprite scroll"></span><span class="stage-name">STARTER ZONE</span></div></div>
+        <h2 id="heading-overview">Module Overview</h2>
+        <div class="game-role">Learn the fundamentals of Bootstrap and enter the starter zone.</div>
+        <div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems. You can see examples of themes built for developers <a href="https://themes.getbootstrap.com/official-themes/" target="_blank">here</a>.</p></div>
+        <div class="checkpoint" data-checkpoint="overview">
+          <button class="save-button" type="button" data-collect="overview" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
+          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+        </div>
+      </section>
+<section class="section mission" id="section-why" aria-labelledby="heading-why">
+        <div class="mission-badge"><div class="label" aria-hidden="true">STAGE 2 // THE LORE</div><div class="pixel-icons" aria-hidden="true"><span class="sprite gem"></span><span class="stage-name">POWER-UP STORY</span></div></div>
+        <h2 id="heading-why">Why It Matters</h2>
+        <div class="game-role">Discover why frameworks and content systems matter in the real world.</div>
+        <div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
+<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
+<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div>
+        <div class="checkpoint" data-checkpoint="why">
+          <button class="save-button" type="button" data-collect="why" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
+          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+        </div>
+      </section>
+<section class="section mission" id="section-activities" aria-labelledby="heading-activities">
+        <div class="mission-badge"><div class="label" aria-hidden="true">STAGE 3 // QUEST LOG</div><div class="pixel-icons" aria-hidden="true"><span class="sprite chest"></span><span class="stage-name">ACTIVE QUESTS</span></div></div>
+        <h2 id="heading-activities">Module Activities</h2>
+        <div class="game-role">Review the quests you must complete in this chapter.</div>
+        <div class="reading"><ul>
+<li>Chapter 12 Reading</li>
+<li>Chapter 12 - Lab 2</li>
+</ul></div>
+        <div class="checkpoint" data-checkpoint="activities">
+          <button class="save-button" type="button" data-collect="activities" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
+          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+        </div>
+      </section>
+<section class="section mission" id="section-competency" aria-labelledby="heading-competency">
+        <div class="mission-badge"><div class="label" aria-hidden="true">STAGE 4 // FINAL BOSS</div><div class="pixel-icons" aria-hidden="true"><span class="sprite coin"></span><span class="sprite coin"></span><span class="stage-name">BOSS OBJECTIVES</span></div></div>
+        <h2 id="heading-competency">Demonstrate Competency</h2>
+        <div class="game-role">Study the skills you need to defeat the final Bootstrap challenge.</div>
+        <div class="reading"><ul>
+<li>Describe the Bootstrap framework</li>
+<li>Create a webpage using Bootstrap’s starter template</li>
+<li>Create a Bootstrap navbar</li>
+<li>Integrate a Bootstrap hamburger menu</li>
+<li>Style navigation links using Bootstrap</li>
+<li>Define and create a jumbotron</li>
+<li>Explain how to style text using Bootstrap</li>
+<li>Write a jQuery document ready event</li>
+<li>Describe and use the Bootstrap grid system</li>
+<li>Explain how to style images using Bootstrap</li>
+<li>Style a table using Bootstrap</li>
+<li>Describe a content management system</li>
+</ul></div>
+        <div class="checkpoint" data-checkpoint="competency">
+          <button class="save-button" type="button" data-collect="competency" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
+          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+        </div>
+      </section>
+  <section class="section completion" id="completion" aria-labelledby="completionTitle" hidden>
+    <div class="label">LEVEL CLEAR</div>
+    <h2 class="pixel" id="completionTitle">🏆 LEVEL 13 CLEARED!</h2>
+    <p class="victory-banner">VICTORY // EXPERIENCE GAINED</p>
+    <p class="score">1,000 XP</p>
+    <p>All four module checkpoints explored. Bootstrap knowledge unlocked!</p>
+    <p>Your actual skills will be demonstrated through the chapter lab.</p>
+    <p style="color:var(--gold)">Sorry Mario, but the princess is in another Module Overview.</p>
+    <p class="cheat-hint">Hint: Try the cheat code <span class="cheat-code" aria-label="Up Up Down Down Left Right Left Right B A">↑ ↑ ↓ ↓ ← → ← → B A</span> to unlock more help!</p>
+  </section>
+  <section class="section wizard secret-room" id="wizard" aria-labelledby="wizardTitle" hidden>
+    <div class="secret-room-label">SECRET ROOM UNLOCKED</div>
+    <h2 class="pixel" id="wizardTitle">🧙 The Wizard's Bootstrap Cache</h2>
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-522631584_4" alt="Wizard standing between two blue flames" loading="lazy">
+    <p style="color:var(--gold)">You discovered a hidden room. The wizard guards two bonus artifacts for your Bootstrap journey:</p>
+    <ul><li><a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer">Bootstrap <span class="sr-only">(opens in new tab)</span></a></li><li><a href="https://themes.getbootstrap.com/official-themes/" target="_blank" rel="noopener noreferrer">Bootstrap themes <span class="sr-only">(opens in new tab)</span></a></li></ul>
+  </section>
+
+</main>
+<script>
+(() => {
+  'use strict';
+  const maxXP=1000, xpPerCheckpoint=250;
+  const collected=new Set();
+  const progress=document.getElementById('xpProgress');
+  const fill=document.getElementById('progressFill');
+  const xpCount=document.getElementById('xpCount');
+  const sectionCount=document.getElementById('sectionCount');
+  const announcement=document.getElementById('xpAnnouncement');
+  const completion=document.getElementById('completion');
+  function updateProgress(){
+    const xp=collected.size*xpPerCheckpoint;
+    progress.setAttribute('aria-valuenow',String(xp));
+    progress.setAttribute('aria-valuetext',`${xp} of ${maxXP} exploration XP earned`);
+    xpCount.textContent=`${xp.toLocaleString('en-US')} / 1,000 XP`;
+    sectionCount.textContent=`${collected.size} of 4 checkpoints explored`;
+    fill.style.width=`${xp/maxXP*100}%`;
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      fill.classList.remove('gain-xp');
+      void fill.offsetWidth;
+      fill.classList.add('gain-xp');
+    }
+    if(xp===maxXP){
+      completion.hidden=false;
+      announcement.textContent='Level 13 complete! All four checkpoints explored. One thousand exploration XP earned.';
+    }else{
+      announcement.textContent=`${xp} exploration XP collected. ${collected.size} of 4 checkpoints explored.`;
+    }
+  }
+  document.querySelectorAll('[data-collect]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      const key=button.dataset.collect;
+      if(collected.has(key))return;
+      collected.add(key);
+      button.hidden=true;
+      const done=button.parentElement.querySelector('.checkpoint-done');
+      done.hidden=false;
+      done.setAttribute('tabindex','-1');
+      done.focus({preventScroll:true});
+      updateProgress();
+    });
+  });
+  const cheatSequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let cheatIndex=0;
+  window.addEventListener('keydown',event=>{
+    const target=event.target;
+    if(event.altKey||event.ctrlKey||event.metaKey||event.isComposing||target?.closest?.('input,textarea,select,[contenteditable="true"]')) { cheatIndex=0; return; }
+    const key=event.key.length===1?event.key.toLowerCase():event.key;
+    if(key===cheatSequence[cheatIndex]){
+      cheatIndex++;
+      if(cheatIndex===cheatSequence.length){
+        cheatIndex=0;
+        const wizard=document.getElementById('wizard');
+        if(wizard.hidden){
+          wizard.hidden=false;
+          const heading=document.getElementById('wizardTitle');
+          heading.setAttribute('tabindex','-1');
+          heading.focus({preventScroll:true});
+          wizard.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        }
+      }
+    }else{
+      cheatIndex=key===cheatSequence[0]?1:0;
+    }
+  });
+})();
+</script>
+</body>
+</html>
