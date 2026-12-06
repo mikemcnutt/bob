@@ -87,6 +87,38 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
 .wizard.secret-room li { margin:10px 0; }
 .wizard.secret-room li::before { content:"▶ "; color:var(--gold); }
 
+
+.level-select { background:linear-gradient(145deg,#122b50 0%,#0c1b37 55%,#090f20 100%); }
+.level-select .label { margin-bottom:12px; }
+.level-intro,.level-note,.all-intro { max-width:78ch; margin:0 auto 17px; color:#d3fff2; font:400 1rem/1.65 "IBM Plex Mono",ui-monospace,monospace; }
+.level-note { margin:18px auto 0; }
+.level-note strong { color:var(--gold); }
+.level-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.level-card { display:flex; align-items:center; text-align:left; gap:12px; min-width:0; min-height:110px; padding:13px; border:2px solid var(--neon); border-radius:7px; background:#101d33; color:#f3fff9; cursor:pointer; box-shadow:inset 0 1px 0 #6478a73a; }
+.level-card:not(:disabled):hover { background:#193456; border-color:#a9fff0; }
+.level-card:disabled { cursor:not-allowed; border-color:#8b9caa; background:#111923; color:#d1d8de; opacity:1; }
+.level-token { display:flex; justify-content:center; align-items:center; flex:none; width:42px; height:42px; background:var(--neon); border:2px solid #001d17; border-radius:4px; color:#06251e; font:400 1rem/1 "Press Start 2P",monospace; }
+.level-card:disabled .level-token { background:#4e6070; color:#fff; border-color:#b6c7d5; font:400 1rem/1.4 ui-monospace,monospace; }
+.level-info { display:flex; flex:1; flex-direction:column; min-width:0; gap:5px; }
+.level-name { font:400 .875rem/1.6 "Press Start 2P",monospace; overflow-wrap:anywhere; }
+.level-desc { font:500 1rem/1.5 "IBM Plex Mono",monospace; }
+.level-status { color:#fff100; font:400 .875rem/1.5 "IBM Plex Mono",monospace; white-space:normal; max-width:90px; text-align:right; }
+.level-card:disabled .level-status { color:#e0e5ee; }
+.level-card[aria-current="step"] { box-shadow:0 0 0 2px #fff100,0 0 10px #35ffca88; }
+.all-content { background:linear-gradient(145deg,#102749,#091c37 60%,#070e1f); }
+.all-content summary { display:list-item; cursor:pointer; color:#fff100; font:400 1rem/1.8 "Press Start 2P",monospace; padding:5px 4px; }
+.all-content summary:hover { color:#fff9ac; }
+.all-content summary:focus-visible { outline:4px solid #fff; outline-offset:5px; }
+.all-content[open] summary { margin-bottom:20px; }
+.all-content-part { padding:18px 0; border-top:2px solid #35ffca70; }
+.all-content-part h3 { text-align:left; color:#35ffca; font:400 1rem/1.7 "Press Start 2P",monospace; margin:0 0 13px; }
+.next-level-button { min-height:48px; padding:11px 15px; margin:12px 8px 0; background:#fff100; color:#101006; border:2px solid #fff100; border-radius:6px; font:400 .875rem/1.7 "Press Start 2P",monospace; cursor:pointer; }
+.next-level-button:hover { background:#fff9a9; }
+.section.mission[hidden] { display:none!important; }
+@media (max-width:740px) { .level-grid { grid-template-columns:1fr; } .level-card { min-height:92px; } }
+@media (max-width:430px) { .level-card { flex-wrap:wrap; } .level-status { max-width:none; } .level-name { font-size:.875rem; } .level-info { flex-basis:calc(100% - 60px); } .next-level-button { width:100%; } }
+@media (forced-colors:active) { .level-card,.all-content,.next-level-button { border:2px solid ButtonText; box-shadow:none; forced-color-adjust:auto; } .level-card:disabled { color:GrayText; border-color:GrayText; } .level-card[aria-current="step"] { outline:3px solid Highlight; } }
+
 @media (max-width:600px) { body { padding:8px; } .arcade { padding:12px; border-width:3px; } .section { padding:16px 13px; } .label { font-size:.875rem; } .reading { font-size:1rem; } .topbar { line-height:2; } .mission-badge { align-items:flex-start; } .stage-name { overflow-wrap:anywhere; } .save-button { width:100%; max-width:360px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; } }
 @media (forced-colors:active) { .arcade,.section,.progress-bar,.save-button,.checkpoint-done { border-color:CanvasText; box-shadow:none; forced-color-adjust:auto; } .progress-fill { background:Highlight; } .label { border:1px solid CanvasText; } .completion { outline:2px solid Highlight; } a:focus-visible,button:focus-visible { outline:3px solid Highlight; box-shadow:none; } }
@@ -105,16 +137,67 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
     <p class="progress-help" id="xpHelp">Explore each section and collect its XP once. XP is for exploring the module, not a grade or saved Blackboard progress.</p>
     <p class="sr-only" id="xpAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
+  <section class="section level-select" aria-labelledby="levelSelectTitle" id="levelSelect">
+  <div class="label" aria-hidden="true">WORLD MAP</div>
+  <h2 class="pixel" id="levelSelectTitle">Choose Your Level</h2>
+  <p class="level-intro">Begin with Level 1. Collect 250 XP in each level to unlock the next. Previously cleared levels can be revisited without earning more XP.</p>
+  <div class="level-grid"><button class="level-card" type="button" data-enter="overview" aria-controls="section-overview">
+      <span class="level-token" aria-hidden="true">1</span>
+      <span class="level-info"><span class="level-name">LEVEL 1 — The Tutorial</span><span class="level-desc">Module Overview</span></span>
+      <span class="level-status" data-level-status="overview">READY</span>
+    </button><button class="level-card" type="button" data-enter="why" aria-controls="section-why" disabled aria-disabled="true">
+      <span class="level-token" aria-hidden="true">🔒</span>
+      <span class="level-info"><span class="level-name">LEVEL 2 — The Lore</span><span class="level-desc">Why It Matters</span></span>
+      <span class="level-status" data-level-status="why">LOCKED · 250 XP</span>
+    </button><button class="level-card" type="button" data-enter="activities" aria-controls="section-activities" disabled aria-disabled="true">
+      <span class="level-token" aria-hidden="true">🔒</span>
+      <span class="level-info"><span class="level-name">LEVEL 3 — Quest Log</span><span class="level-desc">Module Activities</span></span>
+      <span class="level-status" data-level-status="activities">LOCKED · 500 XP</span>
+    </button><button class="level-card" type="button" data-enter="competency" aria-controls="section-competency" disabled aria-disabled="true">
+      <span class="level-token" aria-hidden="true">🔒</span>
+      <span class="level-info"><span class="level-name">LEVEL 4 — Final Boss</span><span class="level-desc">Demonstrate Competency</span></span>
+      <span class="level-status" data-level-status="competency">LOCKED · 750 XP</span>
+    </button></div>
+  <p class="level-note">Need the instructions without the game? Expand <strong>View All Course Content</strong> below. This does not unlock levels or award XP.</p>
+</section>
+<details class="section all-content" id="allContent">
+  <summary>View All Course Content (No Game Required)</summary>
+  <p class="all-intro">All four instructional sections are available below in their original order. Using this option does not change XP or level progression.</p>
+  <section class="all-content-part" aria-label="Module Overview"><h3>Module Overview</h3><div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems. You can see examples of themes in the <a href="https://themes.getbootstrap.com/official-themes/" rel="noopener noreferrer" target="_blank">official Bootstrap Themes gallery</a>.</p></div></section>
+<section class="all-content-part" aria-label="Why It Matters"><h3>Why It Matters</h3><div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
+<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
+<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div></section>
+<section class="all-content-part" aria-label="Module Activities"><h3>Module Activities</h3><div class="reading"><ul>
+<li>Chapter 12 Reading</li>
+<li>Chapter 12 - Lab 2</li>
+</ul></div></section>
+<section class="all-content-part" aria-label="Demonstrate Competency"><h3>Demonstrate Competency</h3><div class="reading"><ul>
+<li>Describe the Bootstrap framework</li>
+<li>Create a webpage using Bootstrap’s starter template</li>
+<li>Create a Bootstrap navbar</li>
+<li>Integrate a Bootstrap hamburger menu</li>
+<li>Style navigation links using Bootstrap</li>
+<li>Define and create a jumbotron</li>
+<li>Explain how to style text using Bootstrap</li>
+<li>Write a jQuery document ready event</li>
+<li>Describe and use the Bootstrap grid system</li>
+<li>Explain how to style images using Bootstrap</li>
+<li>Style a table using Bootstrap</li>
+<li>Describe a content management system</li>
+</ul></div></section>
+</details>
   <p class="sr-only" id="checkpoint-help">Collect XP after reviewing this section; it does not submit coursework or save a grade.</p>
 <section class="section mission" id="section-overview" aria-labelledby="heading-overview">
         <div class="mission-badge"><div class="label" aria-hidden="true">STAGE 1 // TUTORIAL</div><div class="pixel-icons" aria-hidden="true"><span class="sprite scroll"></span><span class="stage-name">STARTER ZONE</span></div></div>
         <h2 id="heading-overview">Module Overview</h2>
         <div class="game-role">Learn the fundamentals of Bootstrap and enter the starter zone.</div>
         <div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
-<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems. You can see examples of themes in the <a href="https://themes.getbootstrap.com/official-themes/" target="_blank" rel="noopener noreferrer">official Bootstrap Themes gallery</a>.</p></div>
         <div class="checkpoint" data-checkpoint="overview">
           <button class="save-button" type="button" data-collect="overview" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
           <span class="checkpoint-done" hidden>✓ Bootstrap basics discovered!</span>
+          <button type="button" class="next-level-button" data-next="why" hidden>Enter Level 2 →</button>
         </div>
       </section>
 <section class="section mission" id="section-why" aria-labelledby="heading-why">
@@ -127,6 +210,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
         <div class="checkpoint" data-checkpoint="why">
           <button class="save-button" type="button" data-collect="why" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
           <span class="checkpoint-done" hidden>✓ Framework knowledge acquired!</span>
+          <button type="button" class="next-level-button" data-next="activities" hidden>Enter Level 3 →</button>
         </div>
       </section>
 <section class="section mission" id="section-activities" aria-labelledby="heading-activities">
@@ -140,6 +224,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
         <div class="checkpoint" data-checkpoint="activities">
           <button class="save-button" type="button" data-collect="activities" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
           <span class="checkpoint-done" hidden>✓ Quest objectives recorded!</span>
+          <button type="button" class="next-level-button" data-next="competency" hidden>Enter Level 4 →</button>
         </div>
       </section>
 <section class="section mission" id="section-competency" aria-labelledby="heading-competency">
@@ -195,6 +280,35 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
   const sectionCount=document.getElementById('sectionCount');
   const announcement=document.getElementById('xpAnnouncement');
   const completion=document.getElementById('completion');
+  const missions=[
+    {key:'overview',section:'section-overview'},
+    {key:'why',section:'section-why'},
+    {key:'activities',section:'section-activities'},
+    {key:'competency',section:'section-competency'}
+  ];
+  const levelButtons=[...document.querySelectorAll('[data-enter]')];
+  const allContent=document.getElementById('allContent');
+  let activeKey=null;
+  const reduced=()=>window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function activateLevel(key){
+    const levelIndex=missions.findIndex(m=>m.key===key);
+    if(levelIndex<0 || levelIndex>collected.size) return;
+    activeKey=key;
+    missions.forEach(m=>{
+      document.getElementById(m.section).hidden=(m.key!==key);
+    });
+    levelButtons.forEach(b=>{
+      if(b.dataset.enter===key){b.setAttribute('aria-current','step');}
+      else b.removeAttribute('aria-current');
+    });
+    const section=document.getElementById(missions[levelIndex].section);
+    const heading=section.querySelector('h2');
+    heading.setAttribute('tabindex','-1');
+    heading.focus({preventScroll:true});
+    section.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+  }
+
   function updateProgress(){
     const xp=collected.size*xpPerCheckpoint;
     progress.setAttribute('aria-valuenow',String(xp));
@@ -202,36 +316,64 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
     xpCount.textContent=`${xp.toLocaleString('en-US')} / 1,000 XP`;
     sectionCount.textContent=`${collected.size} of 4 checkpoints explored`;
     fill.style.width=`${xp/maxXP*100}%`;
-    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    if(!reduced()){
       fill.classList.remove('gain-xp');
       void fill.offsetWidth;
       fill.classList.add('gain-xp');
     }
+    levelButtons.forEach((button,index)=>{
+      const unlocked=index<=collected.size;
+      const key=button.dataset.enter;
+      button.disabled=!unlocked;
+      if(unlocked)button.removeAttribute('aria-disabled');
+      else button.setAttribute('aria-disabled','true');
+      const status=button.querySelector('[data-level-status]');
+      if(index<collected.size)status.textContent='CLEARED';
+      else if(unlocked)status.textContent='READY';
+      else status.textContent=`LOCKED · ${index*250} XP`;
+      button.querySelector('.level-token').textContent=unlocked?String(index+1):'🔒';
+    });
     if(xp===maxXP){
       if(completion.hidden){
         completion.hidden=false;
-        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-          completion.classList.add('victory-opening');
-        }
+        if(!reduced())completion.classList.add('victory-opening');
       }
       announcement.textContent='Level 13 complete! All four checkpoints explored. One thousand exploration XP earned.';
     }else{
-      announcement.textContent=`${xp} exploration XP collected. ${collected.size} of 4 checkpoints explored.`;
+      announcement.textContent=`${xp} exploration XP collected. ${collected.size} of 4 checkpoints explored. Level ${collected.size+1} is available.`;
     }
   }
+
+  levelButtons.forEach(button=>button.addEventListener('click',()=>activateLevel(button.dataset.enter)));
+  document.querySelectorAll('[data-next]').forEach(button=>button.addEventListener('click',()=>activateLevel(button.dataset.next)));
   document.querySelectorAll('[data-collect]').forEach(button=>{
     button.addEventListener('click',()=>{
       const key=button.dataset.collect;
-      if(collected.has(key))return;
+      const index=missions.findIndex(m=>m.key===key);
+      if(index<0 || index!==collected.size || collected.has(key))return;
       collected.add(key);
       button.hidden=true;
       const done=button.parentElement.querySelector('.checkpoint-done');
       done.hidden=false;
       done.setAttribute('tabindex','-1');
       done.focus({preventScroll:true});
+      const next=button.parentElement.querySelector('[data-next]');
+      if(next)next.hidden=false;
       updateProgress();
+      if(collected.size===missions.length){
+        const focusVictory=()=>{
+          const heading=document.getElementById('completionTitle');
+          heading.setAttribute('tabindex','-1');
+          heading.focus({preventScroll:true});
+          completion.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});
+        };
+        if(reduced())focusVictory();
+        else completion.addEventListener('animationend',focusVictory,{once:true});
+      }
     });
   });
+  missions.forEach(m=>{document.getElementById(m.section).hidden=true;});
+  updateProgress();
   const cheatSequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
   let cheatIndex=0;
   window.addEventListener('keydown',event=>{
