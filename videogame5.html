@@ -43,6 +43,16 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
 
 .checkpoint-done { padding:12px 16px; background:#222; color:#c7ffeb; border:2px solid #8be1c4; border-radius:6px; font:400 .875rem/1.7 "Press Start 2P",monospace; }
 [hidden] { display:none!important; }
+/* The RPG victory window opens once, without flashing or moving the rest of the page. */
+@keyframes victoryWindowUnfold {
+  from { clip-path:inset(47% 0 47% 0); opacity:.55; }
+  to { clip-path:inset(0 0 0 0); opacity:1; }
+}
+.completion.victory-opening { animation:victoryWindowUnfold .85s ease-out both; }
+.how-to-play { margin:10px 0 12px; padding:12px 14px; border-left:4px solid var(--gold); background:rgba(255,241,0,.06); color:#e8fff7; font-size:1rem; }
+.how-to-play strong { color:var(--gold); }
+.checkpoint-done { max-width:100%; text-align:center; }
+@media(prefers-reduced-motion:reduce) { .completion.victory-opening { animation:none!important; } }
 .completion { text-align:center; border-color:var(--gold); background:linear-gradient(160deg,#243e74 0%,#152a57 40%,#0b1331 100%); box-shadow:0 0 12px #90872f, inset 0 0 0 2px rgba(255,241,0,.18), inset 0 12px 26px rgba(120,169,255,.09); }
 .completion h2 { color:var(--gold); }
 .completion p { max-width:65ch; margin:12px auto; }
@@ -91,6 +101,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
     <h2 class="pixel" id="progressTitle">Module XP Progress</h2>
     <div class="progress-caption"><strong id="xpCount">0 / 1,000 XP</strong><span id="sectionCount">0 of 4 checkpoints explored</span></div>
     <div id="xpProgress" class="progress-bar" role="progressbar" aria-labelledby="progressTitle" aria-describedby="xpHelp" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0" aria-valuetext="0 of 1000 exploration XP earned"><div class="progress-fill" id="progressFill"></div></div>
+    <p class="how-to-play"><strong>HOW TO PLAY:</strong> Read each stage, then choose Collect 250 XP. Clear all four checkpoints to unlock the Level 13 victory screen.</p>
     <p class="progress-help" id="xpHelp">Explore each section and collect its XP once. XP is for exploring the module, not a grade or saved Blackboard progress.</p>
     <p class="sr-only" id="xpAnnouncement" role="status" aria-live="polite" aria-atomic="true"></p>
   </section>
@@ -100,10 +111,10 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
         <h2 id="heading-overview">Module Overview</h2>
         <div class="game-role">Learn the fundamentals of Bootstrap and enter the starter zone.</div>
         <div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
-<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems. You can see examples of themes in the <a href="https://themes.getbootstrap.com/official-themes/" target="_blank" rel="noopener noreferrer">official Bootstrap Themes gallery</a>.</p></div>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div>
         <div class="checkpoint" data-checkpoint="overview">
           <button class="save-button" type="button" data-collect="overview" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
-          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+          <span class="checkpoint-done" hidden>✓ Bootstrap basics discovered!</span>
         </div>
       </section>
 <section class="section mission" id="section-why" aria-labelledby="heading-why">
@@ -115,7 +126,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
 <p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div>
         <div class="checkpoint" data-checkpoint="why">
           <button class="save-button" type="button" data-collect="why" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
-          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+          <span class="checkpoint-done" hidden>✓ Framework knowledge acquired!</span>
         </div>
       </section>
 <section class="section mission" id="section-activities" aria-labelledby="heading-activities">
@@ -128,7 +139,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
 </ul></div>
         <div class="checkpoint" data-checkpoint="activities">
           <button class="save-button" type="button" data-collect="activities" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
-          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+          <span class="checkpoint-done" hidden>✓ Quest objectives recorded!</span>
         </div>
       </section>
 <section class="section mission" id="section-competency" aria-labelledby="heading-competency">
@@ -151,7 +162,7 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
 </ul></div>
         <div class="checkpoint" data-checkpoint="competency">
           <button class="save-button" type="button" data-collect="competency" aria-describedby="checkpoint-help">🎮 Collect 250 XP</button>
-          <span class="checkpoint-done" hidden aria-label="Checkpoint explored">✓ XP Collected</span>
+          <span class="checkpoint-done" hidden>✓ Competency objectives unlocked!</span>
         </div>
       </section>
   <section class="section completion" id="completion" aria-labelledby="completionTitle" hidden>
@@ -197,7 +208,12 @@ a:focus-visible,button:focus-visible { outline:4px solid var(--ring); outline-of
       fill.classList.add('gain-xp');
     }
     if(xp===maxXP){
-      completion.hidden=false;
+      if(completion.hidden){
+        completion.hidden=false;
+        if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          completion.classList.add('victory-opening');
+        }
+      }
       announcement.textContent='Level 13 complete! All four checkpoints explored. One thousand exploration XP earned.';
     }else{
       announcement.textContent=`${xp} exploration XP collected. ${collected.size} of 4 checkpoints explored.`;
