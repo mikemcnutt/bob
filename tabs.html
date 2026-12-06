@@ -3,292 +3,192 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Module Overview</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans:wght@400&display=swap" rel="stylesheet">
+  <title>Module 5 - Designing Webpages with CSS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0077b6;
-      --primary-border: #00b4d8;
-      --text: #111111;
-      --widget-background: #ffffff;
+      --primary: #006ea9;
+      --primary-strong: #005487;
+      --accent: #00a5cf;
+      --text: #243a4a;
+      --muted: #526a79;
+      --surface: #ffffff;
+      --border: #d1e5ef;
+      --focus: #004c7a;
     }
-    html, body {
-      height: 100%;
-      width: 100%;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { width: 100%; max-width: 100%; overflow-x: hidden; }
     body {
-      font-family: 'Open Sans', sans-serif;
-      margin: 0;
-      background-color: var(--widget-background);
-      color: var(--text);
+      width: 100%; max-width: 100%; overflow-x: hidden;
+      margin: 0; color: var(--text); background: #f7fbfd;
+      font: 400 1rem/1.7 'Open Sans', system-ui, sans-serif;
     }
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    h1 {
-      text-align: center;
-      margin: 20px 0;
-      color: var(--text);
-    }
-	h1, h2 {
-  font-family: 'Montserrat', sans-serif;
-}
+    h1, h2 { font-family: 'Montserrat', system-ui, sans-serif; }
+    .module-header { padding: 27px 20px 8px; text-align: center; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); line-height: 1.4; font-weight: 700; color: #17394f; }
+    main { width: 100%; padding: 18px 22px 36px; }
     .tabs-container {
-      padding: 16px;
-      width: 100%;
-      max-width: 580px !important;
-      min-width: 320px;
-	    min-height:500px;
-      display: flex;
-      margin: 0 auto;
-      border-radius: 16px;
-      background: linear-gradient(to bottom right, #ffffff, #e0f7ff);
-      border: 1px solid var(--primary-border);
-      box-shadow: 10px 10px rgba(0, 180, 216, 0.3);
-      justify-content: center;
-    }
-    main {
-      display: flex;
-      justify-content: center;
-      padding: 16px;
+      display: flex; width: 100%; max-width: 940px; min-width: 0;
+      margin: 0 auto; padding: 18px; gap: 18px;
+      border: 1px solid var(--border); border-radius: 16px;
+      background: linear-gradient(125deg, #fff 0%, #fafdff 65%, #f2faff 100%);
+      box-shadow: 0 9px 30px rgba(13, 79, 116, .08), 0 2px 8px rgba(13,79,116,.04);
     }
     .tabs {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      border-right: 1px solid var(--primary-border);
-      list-style-type: none;
-      padding-right: 16px;
-      gap: 8px;
+      display: flex; flex-direction: column; flex: 0 0 215px;
+      list-style: none; padding: 0 18px 0 0; margin: 0;
+      border-right: 1px solid var(--border); gap: 8px;
     }
+    .tabs li { margin: 0; padding: 0; }
     .tabs a {
-      min-width: 160px;
-      max-width: 160px;
-      word-wrap: break-word;
-      position: relative;
-      display: flex;
-      text-decoration: none;
-      width: 100%;
-      font-size: 14px;
-      font-weight: 600;
-      text-align: left;
-      border-radius: 8px;
-      justify-content: start;
-      padding: 12px;
-      align-items: center;
-      gap: 8px;
-      color: var(--text);
-      user-select: none;
-      border: 1px solid transparent;
-      transition: all 0.3s ease-in-out;
+      position: relative; display: flex; align-items: center;
+      min-height: 50px; padding: 11px 13px 11px 18px;
+      color: #27485c; text-decoration: none; font-size: 1rem;
+      font-weight: 600; line-height: 1.4; border: 1px solid transparent;
+      border-radius: 10px; background: transparent;
+      transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
     }
-    .tabs a:hover,
-    .tabs a.active {
-      outline: none;
-      background-color: var(--primary);
-      border: 1px solid var(--primary-border);
-      color: #ffffff;
-    }
+    .tabs a:hover { background: #ecf7fc; color: var(--primary-strong); }
+    .tabs a.active { background: #eaf6fc; border-color: #bfdfef; color: var(--primary-strong); font-weight: 700; }
     .tabs a.active::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 4px;
-      height: 100%;
-      background-color: var(--primary-border);
-      border-radius: 2px;
+      content: ''; position: absolute; top: 10px; bottom: 10px; left: 0;
+      width: 4px; border-radius: 0 3px 3px 0; background: var(--primary);
+      animation: indicatorIn .23s ease-out both;
     }
-    .tabs a:focus-visible {
-      box-shadow: 0 0 0 3px var(--primary-border);
-      outline: none;
+    .tabs a:focus-visible, .tab-content-wrapper:focus-visible {
+      outline: 3px solid var(--focus); outline-offset: 3px;
     }
+    .tabs a.glow { box-shadow: 0 0 0 1px rgba(0,165,207,.18); }
     .tab-content-wrapper {
-      padding: 0px 16px;
-      overflow-y: auto;
-      
-      scroll-behavior: smooth;
-      flex-grow: 1;
-      transition: opacity 0.4s ease-in-out;
+      flex: 1 1 0; min-width: 0; max-width: 100%; height: 450px;
+      overflow-x: hidden; overflow-y: auto; padding: 15px 20px 14px 8px;
+      scrollbar-color: #a7cbdc transparent; scrollbar-width: thin;
     }
-    .tab-content {
-      display: none;
-      font-size: 0.8rem;
-      color: var(--text);
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.3s ease-in-out;
-	  height: 500px;
+    .tab-content { overflow-wrap: anywhere; animation: tabEnter .3s ease-out both; }
+    .tab-content[hidden] { display: none !important; }
+    .tab-content h2 { margin: 0 0 22px; font-size: clamp(1.2rem, 1.8vw, 1.45rem); line-height: 1.4; font-weight: 700; color: var(--primary-strong); }
+    .tab-content h2::after { content: ''; display: block; width: 56px; height: 3px; margin-top: 12px; border-radius: 3px; background: var(--accent); }
+    .tab-content p { margin: 0 0 17px; max-width: 82ch; }
+    .tab-content ul { margin: 0; padding-left: 1.45rem; }
+    .tab-content li { margin: 0 0 12px; padding-left: 3px; }
+    .tab-content li::marker { color: var(--primary); }
+    .visually-hidden {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
     }
-    .tab-content.active {
-      display: block;
-      opacity: 1;
-      transform: translateY(0);
+    @keyframes indicatorIn { from { transform: scaleY(.4); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes tabEnter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 650px) {
+      main { padding: 14px 14px 26px; }
+      .module-header { padding: 21px 16px 4px; }
+      .tabs-container { flex-direction: column; padding: 14px; gap: 12px; border-radius: 13px; }
+      .tabs { flex: none; border: 0; border-bottom: 1px solid var(--border); padding: 0 0 13px; gap: 6px; }
+      .tabs a { padding: 11px 15px 11px 19px; min-height: 48px; }
+      .tab-content-wrapper { height: auto; overflow: visible; padding: 8px 4px 8px; }
     }
-    .tab-content h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--primary);
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
     }
-	 .visually-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      padding: 0;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-      border: 0;
-    }
-  @media (max-width: 500px) {
-  .tabs-container {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .tabs {
-    flex-direction: column;
-    border-right: none;
-    border-bottom: none;
-    padding-right: 0;
-    margin-bottom: 1rem;
-  }
-  .tabs a {
-    flex: 0 0 auto;
-    min-width: auto;
-    max-width: none;
-    white-space: nowrap;
-    justify-content: center;
-    text-align: center;
-    padding: 16px;
-    margin: 4px 0;
-    background-color: #e0f7ff;
-    border-radius: 12px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-    transition: background-color 0.3s, color 0.3s;
-  }
-  .tabs a:hover {
-    background-color: var(--primary);
-    color: #ffffff;
-  }
-  .tabs a.active {
-    background-color: var(--primary);
-    color: #ffffff;
-    border: 1px solid var(--primary-border);
-  }
-  body { font-size: 0.9rem; }
-  .tabs a { font-size: 0.85rem; }
-  .tab-content h2 { font-size: 1rem; }
-}
   </style>
 </head>
 <body>
-  <header role="banner">
-    <h1>Module 5  - Designing Webpages with CSS</h1>
+  <header class="module-header">
+    <h1>Module 5 - Designing Webpages with CSS</h1>
   </header>
-  <main role="main">
+  <main>
     <div class="tabs-container">
-      <ul class="tabs" role="tablist" aria-label="Module Sections">
-        <li><a id="tab1" role="tab" aria-controls="tab1-content" aria-selected="true" href="#tab1-content" tabindex="0">Module Overview</a></li>
+      <ul class="tabs" role="tablist" aria-label="Module Sections" aria-orientation="vertical">
+        <li><a id="tab1" class="active" role="tab" aria-controls="tab1-content" aria-selected="true" href="#tab1-content" tabindex="0">Module Overview</a></li>
         <li><a id="tab2" role="tab" aria-controls="tab2-content" aria-selected="false" href="#tab2-content" tabindex="-1">Why It Matters</a></li>
         <li><a id="tab3" role="tab" aria-controls="tab3-content" aria-selected="false" href="#tab3-content" tabindex="-1">Module Activities</a></li>
         <li><a id="tab4" role="tab" aria-controls="tab4-content" aria-selected="false" href="#tab4-content" tabindex="-1">Demonstrate Competency</a></li>
       </ul>
-
-      <div class="tab-content-wrapper">
-        <div id="aria-status" role="status" aria-live="polite" class="visually-hidden"></div>
-        <section id="tab1-content" class="tab-content active" role="tabpanel">
-          <h2>Module Overview</h2>
-             <p>Creating a well-designed website that captures your audience's attention is vital in attracting and obtaining new customers. To do so, a web developer can use formatting such as font styles, font colors, white space, and background colors or images to increase the visual appeal of the webpages. Websites developed with HTML 5 alone can be functional, but they lack this important element of visual appeal. To improve the appearance of a website by including color, formatting text, and adding margins, borders, and shadows, for example, you need to apply styles created with Cascading Style Sheets (CSS), a language you use to describe the formatting of a document written in a markup language such as HTML 5. While HTML provides the structural foundation of a webpage, you use CSS styles to determine the formatting for a webpage. By defining CSS styles in a style sheet separate from the HTML code, you can format a webpage in an unlimited number of ways, such as changing the background color of the webpage, increasing the size of text or bolding it, applying margins to a section, and adding borders to elements. We will also be taking Test 1 this module which covers the material from the first three chapters of the book. The test consists of 25 multiple choice questions and has no time limit. There is only 1 attempt allowed. </p>
- 
-        </section>
-
-        <section id="tab2-content" class="tab-content" role="tabpanel">
-          <h2>Why It Matters</h2>
+      <div class="tab-content-wrapper" tabindex="0" role="region" aria-label="Module section content">
+        <div id="aria-status" class="visually-hidden" role="status" aria-live="polite"></div>
+        <section id="tab1-content" class="tab-content" role="tabpanel" aria-labelledby="tab1">
+<h2>Module Overview</h2>
+<p>Creating a well-designed website that captures your audience's attention is vital in attracting and obtaining new customers. To do so, a web developer can use formatting such as font styles, font colors, white space, and background colors or images to increase the visual appeal of the webpages. Websites developed with HTML 5 alone can be functional, but they lack this important element of visual appeal. To improve the appearance of a website by including color, formatting text, and adding margins, borders, and shadows, for example, you need to apply styles created with Cascading Style Sheets (CSS), a language you use to describe the formatting of a document written in a markup language such as HTML 5. While HTML provides the structural foundation of a webpage, you use CSS styles to determine the formatting for a webpage. By defining CSS styles in a style sheet separate from the HTML code, you can format a webpage in an unlimited number of ways, such as changing the background color of the webpage, increasing the size of text or bolding it, applying margins to a section, and adding borders to elements. We will also be taking Test 1 this module which covers the material from the first three chapters of the book. The test consists of 25 multiple choice questions and has no time limit. There is only 1 attempt allowed.</p>
+</section>
+        <section id="tab2-content" class="tab-content" role="tabpanel" aria-labelledby="tab2" hidden>
+<h2>Why It Matters</h2>
 <p>Creating a visually appealing website is crucial for capturing and retaining your audience's attention, which directly impacts your ability to attract and convert new customers. While HTML 5 provides the structural foundation of a website, it lacks the stylistic elements necessary for enhancing visual appeal. This is where Cascading Style Sheets (CSS) come into play. CSS allows web developers to apply various styles, such as font colors, font styles, background colors, and images, to improve the overall look and feel of a webpage.</p>
 <p>Using CSS, you can transform a basic HTML webpage into a dynamic and engaging site by adding margins, borders, shadows, and other formatting features. By keeping the CSS styles separate from the HTML code, you gain the flexibility to make extensive visual modifications without altering the underlying structure. This separation allows for a limitless range of design possibilities, ensuring that your website not only functions well but also stands out aesthetically, providing a superior user experience that draws in and keeps visitors engaged.</p>
-        </section>
-
-        <section id="tab3-content" class="tab-content" role="tabpanel">
-          <h2>Module Activities</h2>
-     <ul>
-    <li>Chapter 4 Reading</li> 
-    <li>Chapter 4 - Lab 2</li> 
-  <li>Test 1 - This test covers the material from chapters 1-3. Test questions may be in the form of fill in the blank, multiple answer, multiple choice, short answer and/or true/false.</li> 
-    </ul>
-        </section>
-
-        <section id="tab4-content" class="tab-content" role="tabpanel">
-          <h2>Demonstrate Competency</h2>
-       <ul>
-    <li>Explain the importance of separating design from content</li> 
-    <li>Describe Cascading Style Sheets (CSS)</li> 
-    <li>Define inline, embedded, and external styles and their order of precedence</li> 
-    <li>Describe a CSS rule and its syntax</li> 
-    <li>Explain the difference between a selector, property, and value</li> 
-    <li>Create styles that use text and color properties</li> 
-    <li>Explain the difference between inline and block content</li> 
-    <li>Describe and use the CSS box model to apply margins, padding, and borders</li> 
-    <li>Create an external style sheet and link it to an HTML page</li> 
-    <li>Create responsive images</li> 
-    <li>Use float and clear properties</li>   
-    <li>Create and style id and class attributes</li> 
-    <li>Use a span element</li> 
-    <li>Add comments to an external style sheet and validate a CSS file</li>   
-    </ul>
-        </section>
+</section>
+        <section id="tab3-content" class="tab-content" role="tabpanel" aria-labelledby="tab3" hidden>
+<h2>Module Activities</h2>
+<ul>
+<li>Chapter 4 Reading</li>
+<li>Chapter 4 - Lab 2</li>
+<li>Test 1 - This test covers the material from chapters 1-3. Test questions may be in the form of fill in the blank, multiple answer, multiple choice, short answer and/or true/false.</li>
+</ul>
+</section>
+        <section id="tab4-content" class="tab-content" role="tabpanel" aria-labelledby="tab4" hidden>
+<h2>Demonstrate Competency</h2>
+<ul>
+<li>Explain the importance of separating design from content</li>
+<li>Describe Cascading Style Sheets (CSS)</li>
+<li>Define inline, embedded, and external styles and their order of precedence</li>
+<li>Describe a CSS rule and its syntax</li>
+<li>Explain the difference between a selector, property, and value</li>
+<li>Create styles that use text and color properties</li>
+<li>Explain the difference between inline and block content</li>
+<li>Describe and use the CSS box model to apply margins, padding, and borders</li>
+<li>Create an external style sheet and link it to an HTML page</li>
+<li>Create responsive images</li>
+<li>Use float and clear properties</li>
+<li>Create and style id and class attributes</li>
+<li>Use a span element</li>
+<li>Add comments to an external style sheet and validate a CSS file</li>
+</ul>
+</section>
       </div>
     </div>
   </main>
-
   <script>
-    const allLinks = document.querySelectorAll(".tabs a");
-    const allTabs = document.querySelectorAll(".tab-content");
-    const status = document.getElementById("aria-status");
+    const allLinks = Array.from(document.querySelectorAll('.tabs [role="tab"]'));
+    const allTabs = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+    const status = document.getElementById('aria-status');
+    const contentArea = document.querySelector('.tab-content-wrapper');
+    let glowTimer;
 
     function switchTab(link) {
-      allLinks.forEach(l => {
-        l.classList.remove("active");
-        l.setAttribute("aria-selected", "false");
-        l.setAttribute("tabindex", "-1");
+      if (!link) return;
+      const target = document.getElementById(link.getAttribute('aria-controls'));
+      if (!target) return;
+      allLinks.forEach(tab => {
+        const selected = tab === link;
+        tab.classList.toggle('active', selected);
+        tab.classList.remove('glow');
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
       });
-      link.classList.add("active");
-      link.setAttribute("aria-selected", "true");
-      link.setAttribute("tabindex", "0");
+      allTabs.forEach(panel => { panel.hidden = panel !== target; });
       link.focus();
-
-      const targetId = link.getAttribute("aria-controls");
-      allTabs.forEach(tab => tab.classList.remove("active"));
-      document.getElementById(targetId).classList.add("active");
-      status.textContent = link.textContent.trim();
+      contentArea.scrollTop = 0;
+      target.scrollTop = 0;
+      clearTimeout(glowTimer);
+      link.classList.add('glow');
+      glowTimer = setTimeout(() => link.classList.remove('glow'), 380);
+      status.textContent = link.textContent.trim() + ' selected';
     }
 
     allLinks.forEach((link, index) => {
-      link.addEventListener("click", function (e) {
-        e.preventDefault();
-        switchTab(this);
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        switchTab(link);
       });
-
-      link.addEventListener("keydown", function (e) {
-        let newIndex = index;
-        if (e.key === "ArrowDown") {
-          newIndex = (index + 1) % allLinks.length;
-          e.preventDefault();
-        } else if (e.key === "ArrowUp") {
-          newIndex = (index - 1 + allLinks.length) % allLinks.length;
-          e.preventDefault();
-        } else if (e.ctrlKey && e.key >= '1' && e.key <= String(allLinks.length)) {
-          newIndex = Number(e.key) - 1;
-          switchTab(allLinks[newIndex]);
-          e.preventDefault();
-          return;
-        }
-        if (newIndex !== index) {
-          switchTab(allLinks[newIndex]);
-        }
+      link.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowDown') next = (index + 1) % allLinks.length;
+        else if (event.key === 'ArrowUp') next = (index - 1 + allLinks.length) % allLinks.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = allLinks.length - 1;
+        else if (event.ctrlKey && /^[1-4]$/.test(event.key)) next = Number(event.key) - 1;
+        else return;
+        event.preventDefault();
+        switchTab(allLinks[next]);
       });
     });
   </script>
