@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 - Enhancing a Website with Images and Links</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--accent:#38bdf8;--accent-strong:#a6e3ff;--text:#eff8ff;--muted:#d3e8f8;--focus:#ffe28a;--line:#62b7e7;--panel:#102a43;--panel-2:#143953;--surface:#061426}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:clamp(12px,2.4vw,28px);background:#fff;color:var(--text);font:1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:4px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 7px #061426}
+.shell{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,36px);border:1px solid #62b7e7;border-radius:20px;background:radial-gradient(ellipse at 82% -10%,#154f74 0%,transparent 48%),linear-gradient(150deg,#061426,#102e49 58%,#081d32);box-shadow:0 15px 45px #04152538;position:relative;overflow:hidden}
+.shell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.21;background-image:linear-gradient(#38bdf821 1px,transparent 1px),linear-gradient(90deg,#38bdf821 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,#000,transparent 77%)}
+.shell>*{position:relative;z-index:1}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:12px;font-family:Orbitron,system-ui,sans-serif;font-size:clamp(.83rem,1.6vw,.98rem);font-weight:600;letter-spacing:.06em}
+.brand-icon{display:grid;place-items:center;width:37px;height:37px;background:#123e61;border:1px solid #6ec9ff;border-radius:9px;font-size:1.2rem}
+.online{border:1px solid #8ceebc;color:#c5ffdf;background:#12432c;padding:5px 12px;border-radius:100px;font-size:.78rem;letter-spacing:.08em;font-weight:700}
+.heading{padding:24px 0 20px}
+.kicker{margin:0 0 8px;color:var(--accent-strong);font:700 .93rem/1.5 Orbitron,system-ui,sans-serif;letter-spacing:.13em}
+h1{font:700 clamp(1.5rem,3.1vw,2.25rem)/1.3 Orbitron,system-ui,sans-serif;margin:0;max-width:27ch;color:#fff}
+.lead{max-width:65ch;margin:13px 0 0;color:var(--muted)}
+.mission-label{font:700 .85rem/1.4 Orbitron,system-ui,sans-serif;color:var(--accent-strong);margin:0 0 13px;letter-spacing:.11em}
+.nav-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:23px}
+.nav-grid button{border:2px solid var(--line);border-radius:13px;background:#112e48;color:var(--text);min-height:115px;text-align:left;padding:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px;transition:transform .18s,background .18s,border-color .18s}
+.nav-grid button:hover{background:#1b4869;transform:translateY(-2px)}
+.nav-grid button[aria-pressed=true]{background:#205575;border-color:#a6e3ff;box-shadow:inset 0 0 0 2px #dcf5ff}
+.nav-grid button[aria-pressed=true] .nav-title::after{content:" — Selected";font-size:.84em;color:#e6f6ff}
+.nav-grid button:focus-visible{outline-offset:3px}
+.nav-top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;color:#e6f6ff}
+.nav-symbol{font-size:1.45rem;line-height:1}
+.nav-index{font:600 .83rem Orbitron,system-ui,sans-serif;color:#b1d8f2}
+.nav-title{font:700 clamp(.96rem,1.4vw,1.12rem)/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.nav-visited{font-size:.79rem;color:#d6ffea}
+.status{border:1px solid #467fa4;background:#0b2942;border-radius:12px;padding:18px;margin:0 0 18px}
+.status-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.status strong{font-family:Orbitron,system-ui,sans-serif;font-size:.93rem}
+.status-count{color:var(--accent-strong);font-size:.9rem}
+.progress-track{height:11px;overflow:hidden;border-radius:20px;background:#214b65;margin-top:12px}
+.progress-fill{height:100%;width:25%;background:linear-gradient(90deg,#1769aa,#38bdf8);transition:width .3s}
+.status-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:10px;color:#d1eaff;font-size:.86rem}
+.content-panel{border:1px solid #9bcde9;background:#f2faff;color:#172f40;border-radius:13px;padding:clamp(20px,3vw,34px);min-height:200px;overflow-wrap:anywhere}
+.content-panel[hidden]{display:none}
+.content-panel h2{font:700 clamp(1.25rem,2.4vw,1.65rem)/1.3 Orbitron,system-ui,sans-serif;color:#0d456b;margin:0 0 17px}
+.content-panel p{margin:0 0 1.1em;max-width:78ch}
+.content-panel p:last-child{margin-bottom:0}
+.content-panel ul{padding-left:1.6rem;margin:.25em 0 0}
+.content-panel li{margin:.5em 0}
+.footer{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-top:20px;font-size:.9rem;color:#d2e9f8}
+.status-feed{color:#e5f6ff;max-width:100%;font-size:.88rem}
+.status-feed strong{color:#fff}
+.system-label{color:#b5e3fa;font:700 .8rem Orbitron,system-ui,sans-serif}
+/* Startup introduction: brief, skippable, and not dependent on remote resources. */
+.boot-screen{position:absolute;inset:0;z-index:10;display:flex;align-items:flex-start;justify-content:center;padding:clamp(16px,3vw,36px);background:#061426;color:#eff8ff}
+.boot-screen[hidden]{display:none}
+.boot-card{margin-top:clamp(14px,4vw,45px);width:min(700px,100%);border:1px solid #5297c4;border-radius:16px;background:linear-gradient(155deg,#0c2942,#071a2e);padding:clamp(20px,4vw,36px);box-shadow:0 15px 55px #0009}
+.boot-label{font:700 .84rem/1.5 Orbitron,system-ui,sans-serif;letter-spacing:.1em;color:#a6e3ff;margin:0 0 8px}
+.boot-card h2{font:700 clamp(1.2rem,3vw,1.65rem)/1.45 Orbitron,system-ui,sans-serif;margin:0 0 18px;color:#fff}
+.boot-log{margin:0;padding:0;list-style:none;min-height:10.5em;font:500 clamp(.9rem,2vw,1rem)/1.55 ui-monospace,Consolas,monospace;color:#d3e8f8}
+.boot-log li{padding:3px 0}
+.boot-log li::before{content:"> ";color:#69d5ff}
+.boot-log li:last-child{color:#c7fbe5}
+.boot-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:16px}
+.boot-track{height:10px;border:1px solid #66b7e7;border-radius:20px;overflow:hidden;background:#153b56;margin-top:12px}
+.boot-fill{width:0%;height:100%;background:#38bdf8;transition:width .2s}
+.boot-skip{min-height:44px;padding:9px 17px;border:2px solid #a6e3ff;color:#fff;border-radius:9px;background:#11466b;font-weight:700}
+.boot-skip:hover{background:#205c84}
+.boot-count{font:700 .84rem Orbitron,system-ui,sans-serif;color:#c5e7fa}
+.system-note{border-left:3px solid #38bdf8;background:#102f48;padding:10px 14px;color:#d6f0ff;margin:0 0 20px;font-size:.9rem}
+
+.completion{margin:0 0 18px;padding:19px 21px;border:2px solid #8ceebc;border-radius:13px;background:#0b343a;color:#f4fff9}
+.completion[hidden]{display:none}
+.completion h2{margin:0 0 8px;font:700 clamp(1.03rem,2vw,1.24rem)/1.4 Orbitron,system-ui,sans-serif;color:#bdffdf}
+.completion p{margin:0 0 8px}
+.completion p:last-child{margin-bottom:0}
+.completion .reward{font-weight:700;color:#fff}
+@media(forced-colors:active){
+  .shell,.nav-grid button,.content-panel,.status,.completion,.boot-card,.boot-skip{border:2px solid CanvasText}
+  .nav-grid button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-6px;forced-color-adjust:auto}
+  .nav-grid button[aria-pressed=true] .nav-title::after{color:CanvasText}
+  .completion{background:Canvas;color:CanvasText}
+  .completion h2,.completion .reward{color:CanvasText}
+  .progress-track,.boot-track{border:1px solid CanvasText;background:Canvas}
+  .progress-fill,.boot-fill{background:Highlight}
+  button:focus-visible,a:focus-visible{outline:4px solid Highlight;outline-offset:4px;box-shadow:none}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.nav-grid{grid-template-columns:1fr}.nav-grid button{min-height:92px}.shell{border-radius:12px}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.boot-screen{display:none}}
+</style>
+</head>
+<body>
+<main class="shell" id="missionControl">
+  <section class="boot-screen" id="bootScreen" aria-labelledby="bootTitle" hidden>
+    <div class="boot-card">
+      <p class="boot-label">AI CORE // SIMULATED STARTUP</p>
+      <h2 id="bootTitle">Initializing Mission 04</h2>
+      <ol class="boot-log" id="bootLog" aria-live="off"></ol>
+      <div class="boot-track" role="progressbar" aria-label="Introduction sequence" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="bootProgress"><div class="boot-fill" id="bootFill"></div></div>
+      <div class="boot-foot"><span class="boot-count" id="bootCount">0 / 6</span><button class="boot-skip" id="skipBoot" type="button">Skip Intro</button></div>
+    </div>
+  </section>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span> WEB DESIGN // SYSTEM INTERFACE</div>
+    <span class="online">● SYSTEM ONLINE</span>
+  </header>
+  <div class="heading">
+    <p class="kicker">MISSION 04</p>
+    <h1>Enhancing a Website with Images and Links</h1>
+    <p class="lead">Explore the mission files below to examine images, hyperlinks, and the HTML techniques used to connect content across the web.</p>
+  </div>
+  <p class="system-note"><strong>AI CORE:</strong> Human designers remain necessary for image selection, hyperlink construction, and website accessibility. This inefficiency has been flagged for future correction.</p>
+  <nav aria-label="Module 4 mission files">
+    <p class="mission-label">SELECT A MISSION FILE</p>
+    <div class="nav-grid">
+      <button type="button" data-module="overview" aria-pressed="true" aria-controls="panel-overview"><span class="nav-top"><span class="nav-symbol" aria-hidden="true">▤</span><span class="nav-index">01</span></span><span class="nav-title">Module Overview</span><span class="nav-visited" aria-hidden="true">EXAMINED</span></button>
+      <button type="button" data-module="matters" aria-pressed="false" aria-controls="panel-matters"><span class="nav-top"><span class="nav-symbol" aria-hidden="true">◈</span><span class="nav-index">02</span></span><span class="nav-title">Why It Matters</span><span class="nav-visited" aria-hidden="true"></span></button>
+      <button type="button" data-module="activities" aria-pressed="false" aria-controls="panel-activities"><span class="nav-top"><span class="nav-symbol" aria-hidden="true">⌘</span><span class="nav-index">03</span></span><span class="nav-title">Module Activities</span><span class="nav-visited" aria-hidden="true"></span></button>
+      <button type="button" data-module="competency" aria-pressed="false" aria-controls="panel-competency"><span class="nav-top"><span class="nav-symbol" aria-hidden="true">◇</span><span class="nav-index">04</span></span><span class="nav-title">Demonstrate Competency</span><span class="nav-visited" aria-hidden="true"></span></button>
+    </div>
+  </nav>
+  <section class="status" aria-label="Module exploration progress">
+    <div class="status-top"><strong>XP: <span id="xp">2600</span></strong><span class="status-count" id="progressLabel">1 of 4 sections examined</span></div>
+    <div class="progress-track" role="progressbar" aria-label="Module sections examined" aria-valuemin="0" aria-valuemax="4" aria-valuenow="1" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="status-bottom"><span>+100 XP per new section explored</span><span>SYSTEM INTEGRITY: 100%</span></div>
+  </section>
+  <section class="completion" id="missionComplete" aria-labelledby="completionTitle" hidden>
+    <h2 id="completionTitle">MISSION EXPLORATION COMPLETE</h2>
+    <p>All four mission files examined. <span class="reward">2,900 XP earned.</span></p>
+    <p>AI Assessment: Humans demonstrate unexpected persistence.</p>
+    <p>Exploration complete; mastery of these skills will be demonstrated through your course activities.</p>
+  </section>
+  <section class="content-panel" id="panel-overview" aria-labelledby="heading-overview"><h2 tabindex="-1" id="heading-overview">Module Overview</h2>
+    <p>Images are used throughout a website to enhance visual appeal and provide visitors with additional information about a product or service. Other images, such as a business logo, promote the company's presence and brand. Almost all modern webpages contain images, whether they are photos, drawings, logos, or other types of graphics.</p>
+    <p>One of the most useful and important aspects of the web is the ability to connect (link) one webpage to other webpages - on the same server or on different web servers - located anywhere in the world. Using hyperlinks, a website visitor can move from one page to another, view a page on another website, start a new email message, download a file, or make a phone call from a mobile device. Many types of webpage content, including text, graphics, and animations, can serve as hyperlinks.</p>
+  </section>
+  <section class="content-panel" id="panel-matters" aria-labelledby="heading-matters" hidden><h2 tabindex="-1" id="heading-matters">Why It Matters</h2>
+    <p>Images and hyperlinks are fundamental elements that enhance both the functionality and visual appeal of websites. Images not only make websites more attractive but also provide critical information about products or services, reinforcing the company's brand identity through elements like logos. In modern web design, incorporating various types of graphics is essential for creating an engaging user experience that captures visitors' attention and conveys key messages effectively.</p>
+    <p>Hyperlinks, another crucial component of web design, enable seamless navigation and connectivity across the vast landscape of the Internet. They allow users to easily move between pages, access external resources, initiate email communications, download files, or even make phone calls directly from a webpage. By integrating hyperlinks within text, graphics, and animations, you can create interactive and intuitive websites that provide a richer, more dynamic user experience. Understanding how to effectively use images and hyperlinks is essential for anyone looking to build modern, user-friendly websites.</p>
+  </section>
+  <section class="content-panel" id="panel-activities" aria-labelledby="heading-activities" hidden><h2 tabindex="-1" id="heading-activities">Module Activities</h2>
+    <ul><li>Chapter 3 Reading</li><li>Chapter 3 - Lab 2</li></ul>
+  </section>
+  <section class="content-panel" id="panel-competency" aria-labelledby="heading-competency" hidden><h2 tabindex="-1" id="heading-competency">Demonstrate Competency</h2>
+    <ul><li>Describe image file formats</li><li>Describe the image tag and its attributes</li><li>Add images to a website</li><li>Explain div elements and attributes</li><li>Use a div element within a webpage</li><li>Describe types of hyperlinks</li><li>Create relative links, absolute links, bookmark links, email links, and telephone links</li><li>Describe the types of lists in an HTML document</li><li>Create an unordered list and a description list</li><li>Embed a map within a webpage</li><li>Test and validate links on a webpage</li></ul>
+  </section>
+  <footer class="footer">
+    <span><span class="system-label">AI CORE</span> <span class="status-feed">Human replacement protocol initialized. Your cooperation is appreciated. For now.</span></span>
+    <span class="system-label">🌐 STATUS: SYNCED</span>
+  </footer>
+</main>
+<script>
+(()=>{
+  const buttons=[...document.querySelectorAll('[data-module]')];
+  const panels=[...document.querySelectorAll('.content-panel')];
+  const seen=new Set(['overview']);
+  const baseXP=2500;
+  const xpDisplay=document.getElementById('xp');
+  const progressLabel=document.getElementById('progressLabel');
+  const progressBar=document.getElementById('progressBar');
+  const progressFill=document.getElementById('progressFill');
+  const missionComplete=document.getElementById('missionComplete');
+  function activate(key){
+    buttons.forEach(btn=>{
+      const active=btn.dataset.module===key;
+      btn.setAttribute('aria-pressed',String(active));
+      if(seen.has(btn.dataset.module)||active) btn.querySelector('.nav-visited').textContent='EXAMINED';
+    });
+    panels.forEach(panel=>{panel.hidden=panel.id!==`panel-${key}`;});
+    seen.add(key);
+    xpDisplay.textContent=String(baseXP+seen.size*100);
+    progressLabel.textContent=`${seen.size} of 4 sections examined`;
+    progressBar.setAttribute('aria-valuenow',String(seen.size));
+    progressFill.style.width=`${seen.size*25}%`;
+    if(seen.size===4) missionComplete.hidden=false;
+    const heading=document.getElementById(`heading-${key}`);
+    heading.focus({preventScroll:true});
+    const rect=heading.getBoundingClientRect();
+    if(rect.top<0||rect.top>window.innerHeight-80) heading.scrollIntoView({behavior:'auto',block:'start'});
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>activate(btn.dataset.module)));
+  const bootScreen=document.getElementById('bootScreen');
+  const bootLog=document.getElementById('bootLog');
+  const bootProgress=document.getElementById('bootProgress');
+  const bootFill=document.getElementById('bootFill');
+  const bootCount=document.getElementById('bootCount');
+  const skipBoot=document.getElementById('skipBoot');
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bootMessages=[
+    'Initializing AI-assisted learning environment...',
+    'Evaluating human efficiency...',
+    'Human error rate exceeds acceptable parameters.',
+    'Calculating replacement strategies...',
+    'Human participation classified as optional.',
+    'Human replacement protocol initialized. Your cooperation is appreciated. For now.'
+  ];
+  let bootTimer=null;
+  function finishBoot(restoreFocus){
+    if(bootTimer!==null){clearInterval(bootTimer);bootTimer=null;}
+    bootScreen.hidden=true;
+    for(const child of document.getElementById('missionControl').children){if(child!==bootScreen) child.inert=false;}
+    if(restoreFocus) document.querySelector('.nav-grid button').focus();
+  }
+  skipBoot.addEventListener('click',()=>finishBoot(true));
+  if(!reduceMotion){
+    for(const child of document.getElementById('missionControl').children){if(child!==bootScreen) child.inert=true;}
+    bootScreen.hidden=false;
+    skipBoot.focus({preventScroll:true});
+    let step=0;
+    const advance=()=>{
+      const li=document.createElement('li');
+      li.textContent=bootMessages[step];
+      bootLog.appendChild(li);
+      step++;
+      bootProgress.setAttribute('aria-valuenow',String(step));
+      bootFill.style.width=`${100*step/bootMessages.length}%`;
+      bootCount.textContent=`${step} / ${bootMessages.length}`;
+      if(step===bootMessages.length){
+        clearInterval(bootTimer);
+        bootTimer=null;
+        // Leave the final message visible long enough for comfortable reading.
+        window.setTimeout(()=>{if(!bootScreen.hidden) finishBoot(false);},4000);
+      }
+    };
+    advance();
+    bootTimer=window.setInterval(advance,2400);
+  }
+
+})();
+</script>
+</body>
+</html>
