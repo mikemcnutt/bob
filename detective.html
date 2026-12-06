@@ -22,16 +22,23 @@
   .folder-hit[data-case="why"] { left:26.6%; }
   .folder-hit[data-case="activities"] { left:51.5%; }
   .folder-hit[data-case="competencies"] { left:76%; }
-  .folder-label { display:flex; width:92%; min-height:68%; flex-direction:column; justify-content:center; padding:6px 5px; background:rgba(239,212,163,.74); border:1px solid rgba(105,67,35,.52); border-radius:4px; box-shadow:0 4px 9px #28160942; transition:transform .2s,box-shadow .2s,background .2s; }
-  .folder-label strong { font:700 clamp(.72rem,1.22vw,1.15rem)/1.3 Georgia,serif; }
-  .folder-label span { margin-top:5px; font:700 clamp(.66rem,.95vw,.92rem)/1.2 ui-monospace,Consolas,monospace; }
-  .folder-hit:hover .folder-label,.folder-hit[aria-expanded=true] .folder-label { background:rgba(255,232,188,.94); transform:translateY(-6px); box-shadow:0 5px 0 #5c361c77,0 0 0 3px #ffe5aa88; }
-  .certificate-hit { right:6.8%; top:16.1%; width:15.4%; height:16.5%; color:#2e2115; transform:rotate(-2.6deg) skewY(-.35deg); transform-origin:center center; }
-  .certificate-label { display:flex; width:100%; height:100%; flex-direction:column; justify-content:center; align-items:center; padding:3px; background:transparent; border:0; border-radius:2px; transition:background .2s,box-shadow .2s; }
-  .certificate-label strong { font:700 clamp(1rem,1.3vw,1.3rem)/1.15 Georgia,serif; text-transform:uppercase; overflow-wrap:anywhere; }
-  .certificate-label span { margin-top:6px; font:700 clamp(.86rem,.9vw,.98rem)/1.25 ui-monospace,Consolas,monospace; overflow-wrap:anywhere; }
-  .certificate-hit:hover .certificate-label,.certificate-hit[aria-expanded=true] .certificate-label { background:rgba(252,239,211,.13); box-shadow:inset 0 0 0 2px #875a2766; }
+  .folder-label { position:relative; display:flex; width:68%; min-height:30%; flex-direction:column; justify-content:center; margin:34% auto 0; padding:8px 10px 10px; background:linear-gradient(180deg, rgba(241,228,198,.94), rgba(225,205,165,.96)); border:1px solid rgba(109,75,39,.52); border-radius:3px; box-shadow:0 2px 6px #28160938; transition:transform .2s,box-shadow .2s,filter .2s; }
+  .folder-label::before { content:"CASE FILE"; display:block; margin-bottom:3px; color:#65503c; font:700 clamp(.52rem,.68vw,.72rem)/1.1 ui-monospace,Consolas,monospace; letter-spacing:.12em; text-transform:uppercase; }
+  .folder-label::after { content:attr(data-stamp); position:absolute; right:8px; bottom:8px; padding:2px 7px 1px; border:2px solid rgba(133,42,25,.88); color:rgba(133,42,25,.88); font:700 clamp(.52rem,.68vw,.74rem)/1 ui-monospace,Consolas,monospace; letter-spacing:.08em; transform:rotate(-10deg); opacity:0; }
+  .scene-button.is-viewed .folder-label::after, .mobile-trigger.is-viewed .view-stamp { opacity:1; }
+  .folder-label strong { font:700 clamp(.64rem,1vw,1rem)/1.25 Georgia,serif; text-transform:none; }
+  .folder-label span { margin-top:5px; color:#3d3125; font:700 clamp(.56rem,.78vw,.82rem)/1.15 ui-monospace,Consolas,monospace; letter-spacing:.06em; }
+  .folder-hit:hover .folder-label,.folder-hit[aria-expanded=true] .folder-label { transform:translateY(-4px); box-shadow:0 4px 0 #5c361c60,0 0 0 3px #ffe5aa88; filter:brightness(1.03); }
+  .certificate-hit { right:6.7%; top:16.2%; width:15.3%; height:16.3%; color:#2e2115; }
+  .certificate-label { display:flex; width:100%; height:100%; flex-direction:column; justify-content:center; align-items:center; padding:4px 2px 0; background:transparent; border:0; border-radius:2px; transition:background .2s,box-shadow .2s; transform:rotate(-2.2deg) skewY(-.35deg); transform-origin:center center; }
+  .certificate-label strong { font:700 clamp(1rem,1.26vw,1.28rem)/1.12 Georgia,serif; text-transform:uppercase; overflow-wrap:anywhere; letter-spacing:.01em; }
+  .certificate-label span { margin-top:6px; font:700 clamp(.86rem,.88vw,.96rem)/1.18 ui-monospace,Consolas,monospace; overflow-wrap:anywhere; letter-spacing:.04em; }
+  .certificate-hit:hover .certificate-label,.certificate-hit[aria-expanded=true] .certificate-label { background:rgba(252,239,211,.08); box-shadow:inset 0 0 0 2px #875a274f; }
   .scene-hint { position:absolute; bottom:1%; left:50%; transform:translateX(-50%); width:max-content; max-width:95%; z-index:3; padding:3px 12px; color:#fdf1d5; background:rgba(12,13,15,.74); border:1px solid #d6b37677; border-radius:6px; font:700 .93rem/1.4 ui-monospace,Consolas,monospace; text-align:center; }
+  .toolbar { display:flex; justify-content:flex-end; align-items:center; gap:12px; padding:14px 22px; background:#221f1e; border-left:1px solid #6f5b48; border-right:1px solid #6f5b48; }
+  .effects-toggle { border:1px solid #a98a57; background:linear-gradient(180deg,#3f352d,#271f1b); color:#f5e4c7; padding:8px 12px; border-radius:999px; box-shadow:inset 0 1px #ffffff1a; }
+  .effects-toggle[aria-pressed="true"] { background:linear-gradient(180deg,#59493a,#352a24); }
+  .effects-toggle small { display:block; font-size:.82rem; opacity:.88; }
   .mobile-navigation { display:none; }
   .folder-status { padding:13px 22px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; background:#282523; border:1px solid #6f5b48; color:#f6e9d0; font:700 1rem/1.4 ui-monospace,Consolas,monospace; }
   .dossier-region { padding:clamp(20px,4vw,42px); background:radial-gradient(ellipse at 10% 0%,#44372d,#282321 58%,#201c1c); border:1px solid #6f5b48; border-top:0; border-radius:0 0 14px 14px; }
@@ -39,10 +46,15 @@
   .paper-stack::before,.paper-stack::after { content:""; position:absolute; inset:6px 3px 2px 11px; background:#c6b79b; border:1px solid #84765d; border-radius:2px; box-shadow:0 10px 22px #0005; transform:rotate(1deg); }
   .paper-stack::after { inset:4px 9px 8px 3px; background:#e1d3bb; transform:rotate(-.8deg); }
   .dossier { position:relative; z-index:1; background:repeating-linear-gradient(0deg,transparent 0 30px,#3b4d5a12 31px 32px),linear-gradient(115deg,#faf2dc,#e7d4b0); color:var(--ink); padding:clamp(20px,3vw,40px); border:1px solid #ab997a; box-shadow:inset 0 0 36px #9c744b22,0 17px 32px #0005; border-radius:3px; animation:paperOpen .26s ease both; }
+  .dossier::before { content:""; position:absolute; top:-10px; right:26px; width:66px; height:24px; border:3px solid #8f9aa1; border-bottom:none; border-radius:16px 16px 0 0; transform:rotate(7deg); opacity:.9; }
+  .dossier::after { content:"CONFIDENTIAL"; position:absolute; right:26px; top:72px; padding:4px 10px; border:2px solid rgba(140,47,28,.72); color:rgba(140,47,28,.72); font:700 .82rem/1 ui-monospace,Consolas,monospace; letter-spacing:.08em; transform:rotate(-8deg); }
   .dossier[hidden] { display:none!important; }
   .paper-meta { display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between; color:#5a4a39; font:700 .98rem/1.5 ui-monospace,Consolas,monospace; text-transform:uppercase; letter-spacing:.04em; margin-bottom:14px; }
+  .report-intro { margin:-4px 0 16px; color:#5a4a39; font:700 .92rem/1.4 ui-monospace,Consolas,monospace; letter-spacing:.06em; text-transform:uppercase; }
   .stamp { color:#8d3429; border:2px solid #8d3429; border-radius:3px; padding:4px 12px; transform:rotate(-5deg); }
-  .dossier h2 { font:700 clamp(1.45rem,2.6vw,2.1rem)/1.25 Georgia,serif; color:#34251b; border-bottom:2px solid #ab9672; padding-bottom:12px; margin:0 0 20px; }
+  .dossier h2 { font:700 clamp(1.45rem,2.6vw,2.1rem)/1.25 Georgia,serif; color:#34251b; border-bottom:2px solid #ab9672; padding-bottom:12px; margin:0 0 10px; }
+  .type-line { display:inline-block; overflow:hidden; white-space:nowrap; border-right:2px solid rgba(60,37,18,.7); max-width:100%; }
+  .dossier.active .type-line { animation:typeIn 1.1s steps(26,end) both, caretBlink .9s step-end 2; }
   .dossier p { max-width:80ch; margin:0 0 1.2em; }
   .dossier ul { padding-left:1.55rem; margin:0 0 1.15rem; }
   .dossier li { margin:.45rem 0; }
@@ -53,7 +65,11 @@
   .bottom-note { margin:16px 0 0; text-align:center; color:#e2d5c1; font:700 .95rem/1.5 ui-monospace,Consolas,monospace; }
   .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
   @keyframes paperOpen { from { opacity:.67; transform:translateY(8px) rotate(.2deg); } to { opacity:1; transform:none; } }
-  @media(max-width:1050px) { .folder-label strong { font-size:clamp(.72rem,1.3vw,1rem); } .folder-label span { font-size:clamp(.66rem,1vw,.83rem); } }
+  @keyframes lampFlicker { 0%,100% { opacity:.46; } 8% { opacity:.53; } 12% { opacity:.5; } 36% { opacity:.56; } 44% { opacity:.48; } 70% { opacity:.57; } 84% { opacity:.49; } }
+  @keyframes rainShift { from { background-position:0 0,0 0; } to { background-position:40px 70px,24px 0; } }
+  @keyframes typeIn { from { width:0; } to { width:100%; } }
+  @keyframes caretBlink { 50% { border-color:transparent; } }
+  @media(max-width:1050px) { .folder-label { width:74%; margin-top:36%; } .folder-label strong { font-size:clamp(.72rem,1.3vw,1rem); } .folder-label span { font-size:clamp(.66rem,1vw,.83rem); } }
   @media(max-width:760px) {
     .office-scene { aspect-ratio:16/9; background-position:center top; }
     .office-scene .scene-button,.scene-hint { display:none; }
@@ -76,50 +92,54 @@
     .mobile-trigger:not(.resources) { margin-top:12px; }
     .mobile-trigger.resources::before { display:none; }
     .mobile-trigger span { font-size:1rem; font-weight:650; }
+    .mobile-trigger .view-stamp { position:absolute; right:10px; bottom:10px; padding:2px 6px 1px; border:2px solid rgba(133,42,25,.88); color:rgba(133,42,25,.88); font:700 .68rem/1 ui-monospace,Consolas,monospace; letter-spacing:.08em; transform:rotate(-10deg); opacity:0; }
     .mobile-trigger[aria-expanded=true] { background:linear-gradient(130deg,#f7e3c4,#dbb27c); box-shadow:0 0 0 3px #eec47788,0 6px 12px #0006; }
     .mobile-trigger.resources { grid-column:1/-1; min-height:88px; border:5px ridge #9f793e; background:linear-gradient(#fcf4df,#dfc99c); }
   }
   @media(max-width:440px) { .mobile-grid { grid-template-columns:1fr; } .mobile-trigger.resources { grid-column:auto; } .dossier-region { padding:18px 12px; } .paper-stack { padding-left:4px; } .office-scene { aspect-ratio: 3/2; } }
-  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .dossier { animation:none; } .folder-label,.certificate-label { transition:none; } }
+  body.effects-off .office-scene, body.effects-off .dossier.active .type-line { animation:none; }
+  body.effects-off .type-line { border-right:none; }
+  @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .dossier, .dossier.active .type-line { animation:none; } .type-line { border-right:none; } .folder-label,.certificate-label { transition:none; } .office-scene::before, .office-scene::after { animation:none; } }
 </style></head><body>
 <main class="shell"><header class="masthead">
 <p class="eyebrow">The Web Design Investigation • Case Files</p>
 <h1>Good Website Design</h1>
 <p class="subtitle">Step inside the detective's office. Open the four folders on the desk and the framed certificate on the wall to inspect the module briefing, evidence, activities, competencies, and resources.</p>
 </header>
+<div class="toolbar"><button class="effects-toggle" id="effectsToggle" type="button" aria-pressed="false">Atmospheric effects on<small>Turn off lighting and rain motion</small></button></div>
 <div class="office-scene" aria-label="Film noir detective office with four folders on the desk and a framed resources certificate on the wall">
 <nav class="office-buttons" aria-label="Office case files">
-<button class="scene-button folder-hit" type="button" data-case="overview" aria-controls="panel-overview" aria-expanded="true"><span class="folder-label"><strong>Module Overview</strong><span>CASE 01</span></span></button>
-<button class="scene-button folder-hit" type="button" data-case="why" aria-controls="panel-why" aria-expanded="false"><span class="folder-label"><strong>Why It Matters</strong><span>CASE 02</span></span></button>
-<button class="scene-button folder-hit" type="button" data-case="activities" aria-controls="panel-activities" aria-expanded="false"><span class="folder-label"><strong>Module Activities</strong><span>CASE 03</span></span></button>
-<button class="scene-button folder-hit" type="button" data-case="competencies" aria-controls="panel-competencies" aria-expanded="false"><span class="folder-label"><strong>Demonstrate Competencies</strong><span>CASE 04</span></span></button>
+<button class="scene-button folder-hit" type="button" data-case="overview" aria-controls="panel-overview" aria-expanded="true"><span class="folder-label" data-stamp="EXAMINED"><strong>Module Overview</strong><span>CASE 01</span></span></button>
+<button class="scene-button folder-hit" type="button" data-case="why" aria-controls="panel-why" aria-expanded="false"><span class="folder-label" data-stamp="EXAMINED"><strong>Why It Matters</strong><span>CASE 02</span></span></button>
+<button class="scene-button folder-hit" type="button" data-case="activities" aria-controls="panel-activities" aria-expanded="false"><span class="folder-label" data-stamp="EXAMINED"><strong>Module Activities</strong><span>CASE 03</span></span></button>
+<button class="scene-button folder-hit" type="button" data-case="competencies" aria-controls="panel-competencies" aria-expanded="false"><span class="folder-label" data-stamp="EXAMINED"><strong>Demonstrate Competencies</strong><span>CASE 04</span></span></button>
 <button class="scene-button certificate-hit" type="button" data-case="resources" aria-controls="panel-resources" aria-expanded="false"><span class="certificate-label"><strong>Resources</strong><span>REFERENCE FILE</span></span></button>
 </nav>
 <p class="scene-hint" aria-hidden="true">OPEN A CASE FILE TO READ THE REPORT BELOW</p>
 </div>
-<nav class="mobile-navigation" aria-label="Mobile case file navigation"><h2>Select a case file</h2><div class="mobile-grid">
-<button class="mobile-trigger" type="button" data-case="overview" aria-controls="panel-overview" aria-expanded="true">Module Overview<span>Case 01</span></button>
-<button class="mobile-trigger" type="button" data-case="why" aria-controls="panel-why" aria-expanded="false">Why It Matters<span>Case 02</span></button>
-<button class="mobile-trigger" type="button" data-case="activities" aria-controls="panel-activities" aria-expanded="false">Module Activities<span>Case 03</span></button>
-<button class="mobile-trigger" type="button" data-case="competencies" aria-controls="panel-competencies" aria-expanded="false">Demonstrate Competencies<span>Case 04</span></button>
-<button class="mobile-trigger resources" type="button" data-case="resources" aria-controls="panel-resources" aria-expanded="false">Resources<span>Framed certificate</span></button>
+<nav class="mobile-navigation" aria-label="Mobile case file navigation"><h2>Select a case file</h2><p>Tap a folder or the framed certificate to open the dossier.</p><div class="mobile-grid">
+<button class="mobile-trigger" type="button" data-case="overview" aria-controls="panel-overview" aria-expanded="true">Module Overview<span>Case 01</span><em class="view-stamp" aria-hidden="true">Examined</em></button>
+<button class="mobile-trigger" type="button" data-case="why" aria-controls="panel-why" aria-expanded="false">Why It Matters<span>Case 02</span><em class="view-stamp" aria-hidden="true">Examined</em></button>
+<button class="mobile-trigger" type="button" data-case="activities" aria-controls="panel-activities" aria-expanded="false">Module Activities<span>Case 03</span><em class="view-stamp" aria-hidden="true">Examined</em></button>
+<button class="mobile-trigger" type="button" data-case="competencies" aria-controls="panel-competencies" aria-expanded="false">Demonstrate Competencies<span>Case 04</span><em class="view-stamp" aria-hidden="true">Examined</em></button>
+<button class="mobile-trigger resources" type="button" data-case="resources" aria-controls="panel-resources" aria-expanded="false">Resources<span>Framed certificate</span><em class="view-stamp" aria-hidden="true">Examined</em></button>
 </div></nav>
 <div class="folder-status"><span id="fileCount" aria-live="polite">1 of 5 case files opened</span><span>Investigate the dossier below</span></div>
 <div class="dossier-region"><div class="paper-stack">
 <section class="dossier" id="panel-overview" role="region" aria-labelledby="heading-overview">
           <div class="paper-meta"><span>Folder 01 / Module Overview</span><span class="stamp" aria-hidden="true">Briefing</span></div>
-          <h2 id="heading-overview" tabindex="-1">Module Overview</h2>
+          <h2 id="heading-overview" tabindex="-1"><span class="type-line">Module Overview</span></h2><p class="report-intro">Case summary · site design, color theory, first impressions</p>
           <p>What makes a good design for a website? For a business a website is often the first impression s customer has for that business. There are a lot of factors that are involved in design. For this assignment we will consider color theory and design.</p>
         </section>
 <section class="dossier" id="panel-why" role="region" aria-labelledby="heading-why" hidden>
           <div class="paper-meta"><span>Folder 02 / Why It Matters</span><span class="stamp" aria-hidden="true">Motive</span></div>
-          <h2 id="heading-why" tabindex="-1">Why It Matters</h2>
+          <h2 id="heading-why" tabindex="-1"><span class="type-line">Why It Matters</span></h2><p class="report-intro">Case summary · credibility, usability, visual communication</p>
           <p>In today's digital age, a business's website often serves as the first point of contact for potential customers. Effective website design builds credibility and trust, making a strong first impression and encouraging users to explore further. Good design is more than just aesthetics; it enhances functionality, user experience, and brand consistency. A well-designed site with a thoughtful layout, clear navigation, and strategic use of color and typography ensures visitors can find information easily and feel confident in the business's professionalism.</p>
           <p>Color theory is crucial in web design, as colors evoke emotions, influence perceptions, and drive actions. For instance, blue often conveys trust, while red can create a sense of urgency. Understanding and applying color theory helps create a cohesive and compelling visual experience that aligns with the brand's message. By focusing on these design principles, you'll learn to create websites that not only look appealing but also deliver exceptional user experiences and drive engagement and conversions.</p>
         </section>
 <section class="dossier" id="panel-activities" role="region" aria-labelledby="heading-activities" hidden>
           <div class="paper-meta"><span>Folder 03 / Module Activities</span><span class="stamp" aria-hidden="true">Fieldwork</span></div>
-          <h2 id="heading-activities" tabindex="-1">Module Activities</h2>
+          <h2 id="heading-activities" tabindex="-1"><span class="type-line">Module Activities</span></h2><p class="report-intro">Case summary · required tasks for this investigation</p>
           <ul>
             <li>Syllabus Quiz</li>
             <li>Good Website Design Assignment</li>
@@ -127,7 +147,7 @@
         </section>
 <section class="dossier" id="panel-competencies" role="region" aria-labelledby="heading-competencies" hidden>
           <div class="paper-meta"><span>Folder 04 / Demonstrate Competencies</span><span class="stamp" aria-hidden="true">Findings</span></div>
-          <h2 id="heading-competencies" tabindex="-1">Demonstrate Competencies</h2>
+          <h2 id="heading-competencies" tabindex="-1"><span class="type-line">Demonstrate Competencies</span></h2><p class="report-intro">Case summary · skills to demonstrate by the end of the file</p>
           <ul>
             <li>Demonstrate an understanding of color theory in web design</li>
             <li>Discuss the importance of color usage on the web</li>
@@ -137,7 +157,7 @@
         </section>
 <section class="dossier" id="panel-resources" role="region" aria-labelledby="heading-resources" hidden>
           <div class="paper-meta"><span>Wall Certificate / Resources</span><span class="stamp" aria-hidden="true">Evidence</span></div>
-          <h2 id="heading-resources" tabindex="-1">Resources</h2>
+          <h2 id="heading-resources" tabindex="-1"><span class="type-line">Resources</span></h2><p class="report-intro">Case summary · evidence links and outside references</p>
           <ul>
             <li><a href="https://www.feelingpeaky.com/9-principles-of-good-web-design/" target="_blank" rel="noopener noreferrer">9 Principles of Good Web Design</a></li>
             <li><a href="https://color.adobe.com/create/color-wheel" target="_blank" rel="noopener noreferrer">Adobe color</a></li>
@@ -152,20 +172,57 @@
 (()=>{
  const controls=[...document.querySelectorAll('[data-case]')];
  const panels=[...document.querySelectorAll('.dossier')];
- const seen=new Set(['overview']);
  const live=document.getElementById('caseAnnouncement');
  const count=document.getElementById('fileCount');
+ const effectsToggle=document.getElementById('effectsToggle');
+ const seen=new Set(['overview']);
+
+ function markViewed(key){
+  controls.filter(button=>button.dataset.case===key).forEach(button=>button.classList.add('is-viewed'));
+ }
+
  function activate(choice){
   const key=choice.dataset.case;
   controls.forEach(button=>button.setAttribute('aria-expanded',String(button.dataset.case===key)));
-  panels.forEach(panel=>{panel.hidden=panel.id!==`panel-${key}`;});
-  seen.add(key);count.textContent=`${seen.size} of 5 case files opened`;
+  panels.forEach(panel=>{
+    const isMatch = panel.id===`panel-${key}`;
+    panel.hidden=!isMatch;
+    panel.classList.toggle('active', isMatch);
+  });
+  seen.add(key);
+  markViewed(key);
+  count.textContent=`${seen.size} of 5 case files opened`;
   const panel=document.getElementById(`panel-${key}`);
   const heading=panel.querySelector('h2');
   heading.focus({preventScroll:true});
   panel.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   live.textContent=`${heading.textContent} case file opened`;
  }
- controls.forEach(control=>control.addEventListener('click',()=>activate(control)));
+
+ controls.forEach(control=>{
+   control.addEventListener('click',()=>activate(control));
+   control.addEventListener('keydown',(event)=>{
+     const items = controls.filter(btn=>btn.offsetParent !== null);
+     const currentIndex = items.indexOf(control);
+     let nextIndex = null;
+     if(event.key==='ArrowRight' || event.key==='ArrowDown') nextIndex=(currentIndex+1)%items.length;
+     if(event.key==='ArrowLeft' || event.key==='ArrowUp') nextIndex=(currentIndex-1+items.length)%items.length;
+     if(event.key==='Home') nextIndex=0;
+     if(event.key==='End') nextIndex=items.length-1;
+     if(nextIndex!==null){ event.preventDefault(); items[nextIndex].focus(); }
+   });
+  });
+
+ effectsToggle.addEventListener('click',()=>{
+   const off=document.body.classList.toggle('effects-off');
+   effectsToggle.setAttribute('aria-pressed', String(off));
+   effectsToggle.innerHTML = off
+      ? 'Atmospheric effects off<small>Turn on lighting and rain motion</small>'
+      : 'Atmospheric effects on<small>Turn off lighting and rain motion</small>';
+   live.textContent = off ? 'Atmospheric effects turned off.' : 'Atmospheric effects turned on.';
+ });
+
+ document.getElementById('panel-overview').classList.add('active');
+ markViewed('overview');
 })();
 </script></body></html>
