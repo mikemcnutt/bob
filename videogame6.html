@@ -87,68 +87,31 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff
 .utility{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px 0 5px}
 .utility button{border:1px solid #577c83;border-radius:4px;background:#0d202a;color:#e2faff;padding:8px 12px;min-height:44px}
 .power-indicator{width:9px;height:9px;border-radius:50%;display:inline-block;background:#5bedd2;box-shadow:0 0 10px #4dfce0;margin-right:6px}
-.bypass{max-width:970px;margin:18px auto 0;border:2px solid #176875;border-radius:10px;background:#0d1c28;color:#e7f4f5;padding:16px 22px}
-.bypass summary{cursor:pointer;color:#a5ffec;font:400 clamp(.8rem,2vw,1rem)/1.8 "Press Start 2P",monospace}
-.bypass .reading{font:400 1rem/1.8 "IBM Plex Mono",monospace;color:#e9f6ff}
-.bypass .reading p{margin:0 0 1em}
-.bypass .reading li{margin:.35em 0}
-.bypass h3{font:400 1rem/1.6 "Press Start 2P",monospace;color:#aaf8e9}
-.all-content-part{padding:18px 0;border-top:1px solid #37798a}
+
 .all-intro{color:#d1e4e8}
-.skip-link{position:absolute;left:-9999px;top:auto;background:#fff;color:#000;padding:10px;z-index:20}
-.skip-link:focus{left:12px;top:12px}
+
+
 .screen .sr-only,.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:650px){.cabinet{border-radius:25px}.marquee{margin:12px 12px 0;padding:12px 8px}.screen-bezel{padding:7px;margin:0 8px;border-width:3px;border-radius:18px}.screen{min-height:550px;max-height:640px;border-radius:15px}.screen-pane{padding:14px}.console-deck{margin:0 10px;padding:15px 10px}.dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}.dpad button{min-height:36px;min-width:36px}.control-cluster{gap:10px}.deck-row{justify-content:space-around}.bypass{padding:12px}.menu-level{gap:8px}.menu-level .name{font-size:.9rem}.menu-level .state{font-size:.8rem}}
+@media(max-width:650px){.cabinet{border-radius:25px}.marquee{margin:12px 12px 0;padding:12px 8px}.screen-bezel{padding:7px;margin:0 8px;border-width:3px;border-radius:18px}.screen{min-height:550px;max-height:640px;border-radius:15px}.screen-pane{padding:14px}.console-deck{margin:0 10px;padding:15px 10px}.dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}.dpad button{min-height:36px;min-width:36px}.control-cluster{gap:10px}.deck-row{justify-content:space-around}.menu-level{gap:8px}.menu-level .name{font-size:.9rem}.menu-level .state{font-size:.8rem}}
 @media(max-width:380px){body{padding:5px}.screen{min-height:510px}.screen-pane{padding:11px}.menu-level{padding:9px}.menu-level .num{font-size:.73rem}.deck-row{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.cabinet,.screen,.screen-bezel,.menu-level,.screen-btn,.bypass,.console-deck{border:2px solid CanvasText;box-shadow:none;forced-color-adjust:auto}.screen-pane,.game-window{background:Canvas;color:CanvasText}.menu-level[aria-current="true"]{outline:3px solid Highlight}.arcade-button{border:2px solid ButtonText;box-shadow:none}.power-indicator{box-shadow:none}}
+@media(forced-colors:active){.cabinet,.screen,.screen-bezel,.menu-level,.screen-btn,.console-deck{border:2px solid CanvasText;box-shadow:none;forced-color-adjust:auto}.screen-pane,.game-window{background:Canvas;color:CanvasText}.menu-level[aria-current="true"]{outline:3px solid Highlight}.arcade-button{border:2px solid ButtonText;box-shadow:none}.power-indicator{box-shadow:none}}
 
 /* Immediate, unobtrusive non-game access above the cabinet. */
-.bypass{max-width:970px;margin:0 auto 16px;border:0;border-bottom:1px solid #d5dde3;border-radius:0;background:#fff;color:#263844;padding:10px 8px 13px;box-shadow:none}
-.bypass summary{color:#00467f;font:600 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:underline;text-underline-offset:.18em;list-style-position:inside;overflow-wrap:anywhere}
-.bypass summary:hover{color:#00345f;text-decoration-thickness:2px}
-.bypass .all-intro{color:#3e5260;line-height:1.65;margin:12px 0 16px}
-.bypass .all-content-part{border-top:1px solid #d5dde3}
-.bypass h3{font:700 1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:#00345f}
-.bypass .reading{font:400 1rem/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#263844}
-.bypass a{color:#00467f}
-.bypass[open]{padding-bottom:16px}
-.bypass-description{font-size:.9rem;color:#526273;margin:7px 0 10px}
-@media(forced-colors:active){.bypass summary{color:LinkText;text-decoration:underline}}
+
+
+
+
+
+
+
+
+
+
 </style>
 </head>
 <body>
-<a class="skip-link" href="#allContent">Skip arcade and read all course content</a>
 <main class="arcade-shell">
-<details class="bypass" id="allContent"><summary>View All Module Content (Skip the Game)</summary>
-<p class="bypass-description">Read all four sections without using the arcade controls or earning XP.</p>
-
-<p class="all-intro">All four instructional sections are available below in their original order. Using this option does not change XP or level progression.</p>
-<section aria-label="Module Overview" class="all-content-part"><h3>Module Overview</h3><div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
-<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div></section>
-<section aria-label="Why It Matters" class="all-content-part"><h3>Why It Matters</h3><div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
-<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
-<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div></section>
-<section aria-label="Module Activities" class="all-content-part"><h3>Module Activities</h3><div class="reading"><ul>
-<li>Chapter 12 Reading</li>
-<li>Chapter 12 - Lab 2</li>
-</ul></div></section>
-<section aria-label="Demonstrate Competency" class="all-content-part"><h3>Demonstrate Competency</h3><div class="reading"><ul>
-<li>Describe the Bootstrap framework</li>
-<li>Create a webpage using Bootstrap’s starter template</li>
-<li>Create a Bootstrap navbar</li>
-<li>Integrate a Bootstrap hamburger menu</li>
-<li>Style navigation links using Bootstrap</li>
-<li>Define and create a jumbotron</li>
-<li>Explain how to style text using Bootstrap</li>
-<li>Write a jQuery document ready event</li>
-<li>Describe and use the Bootstrap grid system</li>
-<li>Explain how to style images using Bootstrap</li>
-<li>Style a table using Bootstrap</li>
-<li>Describe a content management system</li>
-</ul></div></section>
-</details>
-
 <div class="cabinet effects" id="cabinet">
  <header class="marquee"><strong>BOOTSTRAP QUEST</strong><span>ARCADE EDITION · MODULE 13</span></header>
  <div class="vent" aria-hidden="true"></div>
