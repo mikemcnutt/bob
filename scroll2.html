@@ -12,6 +12,8 @@
       color-scheme: light;
       --ink: #29190f;
       --gold: #78501d;
+      --gold-soft: #b68b46;
+      --red-ink: #7f1f16;
       --parchment: #f4d49b;
       --focus: #134f9a;
       --scroll-time: 1.35s;
@@ -113,6 +115,7 @@
       margin-top: -18px;
       background: url('https://elearning.kctcs.edu/bbcswebdav/xid-464745872_4') center top / 100% 100% no-repeat;
       transition: grid-template-rows var(--scroll-time) cubic-bezier(.22, .72, .24, 1);
+      filter: drop-shadow(0 6px 8px rgba(41, 25, 15, .18)) drop-shadow(0 12px 18px rgba(41, 25, 15, .12));
     }
     .scroll-sheet-inner { min-height: 0; overflow: hidden; }
     .scroll-text {
@@ -128,38 +131,93 @@
       color: #3f210f;
       font: 700 clamp(1.7rem, 3vw, 2.2rem)/1.25 "Lobster Two", Georgia, serif;
       text-align: center;
+      text-shadow: 0 1px 0 #faefd3;
     }
     .scroll-text p { margin: 0 0 18px; }
     .scroll-text ul { margin: 5px 0 10px; padding-left: 1.45em; }
     .scroll-text li { margin-bottom: 7px; }
-    .scroll-text hr { border: 0; border-top: 2px dashed #996326; margin: 20px 0; }
+    .scroll-text hr { display: none; }
     .scroll-text h2:focus { outline: none; }
+    .illuminated {
+      display: inline-block;
+      min-width: .68em;
+      margin-right: .03em;
+      color: var(--red-ink);
+      font: 700 1.24em/.82 "Playwrite IT Moderna", "Lobster Two", Georgia, serif;
+      text-shadow: 0 0 0 var(--gold-soft), 1px 1px 0 #f2dfb3, 0 0 6px rgba(182, 139, 70, .18);
+      vertical-align: -.02em;
+    }
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px 0 18px;
+      color: #7e5d2d;
+      opacity: .95;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1 1 0;
+      max-width: 120px;
+      border-top: 1px solid rgba(120, 80, 29, .65);
+      box-shadow: 0 1px 0 rgba(255,255,255,.45);
+    }
+    .ornament span {
+      font-size: 1.1rem;
+      letter-spacing: .14em;
+      line-height: 1;
+      color: var(--gold);
+      text-shadow: 0 1px 0 #f4e6bf;
+    }
+    .closing-inscription {
+      margin: 20px auto 0;
+      max-width: 24rem;
+      text-align: center;
+      color: #4d3020;
+      font: 400 clamp(1.1rem, 2.4vw, 1.35rem)/1.5 "Ephesis", Georgia, serif;
+      opacity: .96;
+    }
+    .closing-inscription strong {
+      display: block;
+      margin-bottom: 2px;
+      font: 700 clamp(1.25rem, 2.6vw, 1.55rem)/1.1 "Lobster Two", Georgia, serif;
+      color: #5b3318;
+      letter-spacing: .01em;
+    }
     /* Reveal the manuscript in reading order without hiding content from assistive technology. */
     .js .scroll-text > h2,
     .js .scroll-text > p,
-    .js .scroll-text > hr,
-    .js .scroll-text ul > li {
+    .js .scroll-text > .ornament,
+    .js .scroll-text ul > li,
+    .js .scroll-text > .closing-inscription {
       opacity: 0;
-      transform: translateY(9px);
-      transition: opacity .45s ease, transform .45s ease;
+      transform: translateY(10px);
+      filter: blur(2px) brightness(.92);
+      transition: opacity .48s ease, transform .48s ease, filter .48s ease;
       transition-delay: 0s;
     }
     .js .scroll.is-open .scroll-text > h2,
     .js .scroll.is-open .scroll-text > p,
-    .js .scroll.is-open .scroll-text > hr,
-    .js .scroll.is-open .scroll-text ul > li {
+    .js .scroll.is-open .scroll-text > .ornament,
+    .js .scroll.is-open .scroll-text ul > li,
+    .js .scroll.is-open .scroll-text > .closing-inscription {
       opacity: 1;
       transform: translateY(0);
+      filter: blur(0) brightness(1);
     }
-    .js .scroll.is-open .scroll-text > h2:first-child { transition-delay: .35s; }
-    .js .scroll.is-open .scroll-text > p { transition-delay: .7s; }
-    .js .scroll.is-open .scroll-text > hr { transition-delay: 1.05s; }
-    .js .scroll.is-open .scroll-text > h2:not(:first-child) { transition-delay: 1.25s; }
-    .js .scroll.is-open .scroll-text ul > li { transition-delay: 1.55s; }
+    .js .scroll.is-open .scroll-text > h2:first-child { transition-delay: .32s; }
+    .js .scroll.is-open .scroll-text > p { transition-delay: .68s; }
+    .js .scroll.is-open .scroll-text > .ornament { transition-delay: 1.02s; }
+    .js .scroll.is-open .scroll-text > h2:not(:first-child) { transition-delay: 1.18s; }
+    .js .scroll.is-open .scroll-text ul > li { transition-delay: 1.48s; }
+    .js .scroll.is-open .scroll-text > .closing-inscription { transition-delay: 1.78s; }
     .js .scroll:not(.is-open) .scroll-text > h2,
     .js .scroll:not(.is-open) .scroll-text > p,
-    .js .scroll:not(.is-open) .scroll-text > hr,
-    .js .scroll:not(.is-open) .scroll-text ul > li {
+    .js .scroll:not(.is-open) .scroll-text > .ornament,
+    .js .scroll:not(.is-open) .scroll-text ul > li,
+    .js .scroll:not(.is-open) .scroll-text > .closing-inscription {
       transition-duration: .12s;
       transition-delay: 0s;
     }
@@ -191,14 +249,16 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .scroll-sheet, .scroll-text, .scroll-sheet-inner,
-      .scroll-text > h2, .scroll-text > p, .scroll-text > hr, .scroll-text ul > li {
+      .scroll-text > h2, .scroll-text > p, .scroll-text > .ornament, .scroll-text ul > li, .scroll-text > .closing-inscription {
         transition: none !important;
         transform: none !important;
+        filter: none !important;
       }
       .js .scroll.is-open .scroll-text > h2,
       .js .scroll.is-open .scroll-text > p,
-      .js .scroll.is-open .scroll-text > hr,
-      .js .scroll.is-open .scroll-text ul > li { opacity: 1 !important; }
+      .js .scroll.is-open .scroll-text > .ornament,
+      .js .scroll.is-open .scroll-text ul > li,
+      .js .scroll.is-open .scroll-text > .closing-inscription { opacity: 1 !important; }
     }
     @media (forced-colors: active) {
       .seal-button { border: 2px solid ButtonText; background: ButtonFace; }
@@ -224,13 +284,14 @@
         <div class="scroll-sheet" id="scrollContent" role="region" aria-labelledby="overviewHeading">
           <div class="scroll-sheet-inner">
             <div class="scroll-text">
-              <h2 id="overviewHeading" tabindex="-1">Module Overview</h2>
+              <h2 id="overviewHeading" tabindex="-1"><span class="illuminated" aria-hidden="true">M</span>odule Overview</h2>
               <p>For module 15 you will be completing your final project. Due to the short time left in the semester no extensions will be granted. Be sure to include both the video presentation (or a link to it if it is too large to upload into Blackboard) and a link to view your website in GitHub. The link should take me to where I can view the rendered pages, not to where I can see the code (I will be grading the code you submit here).</p>
-              <hr>
-              <h2>Module Activities</h2>
+              <div class="ornament" aria-hidden="true"><span>✦ ✧ ✦</span></div>
+              <h2><span class="illuminated" aria-hidden="true">M</span>odule Activities</h2>
               <ul>
                 <li>Final Project</li>
               </ul>
+              <p class="closing-inscription"><strong>The Final Chapter</strong>Here ends the journey. One final creation remains—bring together what you have learned and let your work speak for you.</p>
             </div>
           </div>
         </div>
