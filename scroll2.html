@@ -134,6 +134,35 @@
     .scroll-text li { margin-bottom: 7px; }
     .scroll-text hr { border: 0; border-top: 2px dashed #996326; margin: 20px 0; }
     .scroll-text h2:focus { outline: none; }
+    /* Reveal the manuscript in reading order without hiding content from assistive technology. */
+    .js .scroll-text > h2,
+    .js .scroll-text > p,
+    .js .scroll-text > hr,
+    .js .scroll-text ul > li {
+      opacity: 0;
+      transform: translateY(9px);
+      transition: opacity .45s ease, transform .45s ease;
+      transition-delay: 0s;
+    }
+    .js .scroll.is-open .scroll-text > h2,
+    .js .scroll.is-open .scroll-text > p,
+    .js .scroll.is-open .scroll-text > hr,
+    .js .scroll.is-open .scroll-text ul > li {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .js .scroll.is-open .scroll-text > h2:first-child { transition-delay: .35s; }
+    .js .scroll.is-open .scroll-text > p { transition-delay: .7s; }
+    .js .scroll.is-open .scroll-text > hr { transition-delay: 1.05s; }
+    .js .scroll.is-open .scroll-text > h2:not(:first-child) { transition-delay: 1.25s; }
+    .js .scroll.is-open .scroll-text ul > li { transition-delay: 1.55s; }
+    .js .scroll:not(.is-open) .scroll-text > h2,
+    .js .scroll:not(.is-open) .scroll-text > p,
+    .js .scroll:not(.is-open) .scroll-text > hr,
+    .js .scroll:not(.is-open) .scroll-text ul > li {
+      transition-duration: .12s;
+      transition-delay: 0s;
+    }
     .js .scroll:not(.is-open) .scroll-sheet { grid-template-rows: 0fr; }
     .js .scroll:not(.is-open) .scroll-text { opacity: 0; transition: opacity .15s ease; }
     .js .scroll:not(.is-open) .scroll-sheet-inner { visibility: hidden; transition: visibility 0s linear var(--scroll-time); }
@@ -161,7 +190,15 @@
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .scroll-sheet, .scroll-text, .scroll-sheet-inner { transition: none !important; }
+      .scroll-sheet, .scroll-text, .scroll-sheet-inner,
+      .scroll-text > h2, .scroll-text > p, .scroll-text > hr, .scroll-text ul > li {
+        transition: none !important;
+        transform: none !important;
+      }
+      .js .scroll.is-open .scroll-text > h2,
+      .js .scroll.is-open .scroll-text > p,
+      .js .scroll.is-open .scroll-text > hr,
+      .js .scroll.is-open .scroll-text ul > li { opacity: 1 !important; }
     }
     @media (forced-colors: active) {
       .seal-button { border: 2px solid ButtonText; background: ButtonFace; }
