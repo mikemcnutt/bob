@@ -102,11 +102,53 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff
 @media(max-width:380px){body{padding:5px}.screen{min-height:510px}.screen-pane{padding:11px}.menu-level{padding:9px}.menu-level .num{font-size:.73rem}.deck-row{gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media(forced-colors:active){.cabinet,.screen,.screen-bezel,.menu-level,.screen-btn,.bypass,.console-deck{border:2px solid CanvasText;box-shadow:none;forced-color-adjust:auto}.screen-pane,.game-window{background:Canvas;color:CanvasText}.menu-level[aria-current="true"]{outline:3px solid Highlight}.arcade-button{border:2px solid ButtonText;box-shadow:none}.power-indicator{box-shadow:none}}
+
+/* Immediate, unobtrusive non-game access above the cabinet. */
+.bypass{max-width:970px;margin:0 auto 16px;border:0;border-bottom:1px solid #d5dde3;border-radius:0;background:#fff;color:#263844;padding:10px 8px 13px;box-shadow:none}
+.bypass summary{color:#00467f;font:600 1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:underline;text-underline-offset:.18em;list-style-position:inside;overflow-wrap:anywhere}
+.bypass summary:hover{color:#00345f;text-decoration-thickness:2px}
+.bypass .all-intro{color:#3e5260;line-height:1.65;margin:12px 0 16px}
+.bypass .all-content-part{border-top:1px solid #d5dde3}
+.bypass h3{font:700 1rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;color:#00345f}
+.bypass .reading{font:400 1rem/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#263844}
+.bypass a{color:#00467f}
+.bypass[open]{padding-bottom:16px}
+.bypass-description{font-size:.9rem;color:#526273;margin:7px 0 10px}
+@media(forced-colors:active){.bypass summary{color:LinkText;text-decoration:underline}}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#allContent">Skip arcade and read all course content</a>
 <main class="arcade-shell">
+<details class="bypass" id="allContent"><summary>View All Module Content (Skip the Game)</summary>
+<p class="bypass-description">Read all four sections without using the arcade controls or earning XP.</p>
+
+<p class="all-intro">All four instructional sections are available below in their original order. Using this option does not change XP or level progression.</p>
+<section aria-label="Module Overview" class="all-content-part"><h3>Module Overview</h3><div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div></section>
+<section aria-label="Why It Matters" class="all-content-part"><h3>Why It Matters</h3><div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
+<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
+<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div></section>
+<section aria-label="Module Activities" class="all-content-part"><h3>Module Activities</h3><div class="reading"><ul>
+<li>Chapter 12 Reading</li>
+<li>Chapter 12 - Lab 2</li>
+</ul></div></section>
+<section aria-label="Demonstrate Competency" class="all-content-part"><h3>Demonstrate Competency</h3><div class="reading"><ul>
+<li>Describe the Bootstrap framework</li>
+<li>Create a webpage using Bootstrap’s starter template</li>
+<li>Create a Bootstrap navbar</li>
+<li>Integrate a Bootstrap hamburger menu</li>
+<li>Style navigation links using Bootstrap</li>
+<li>Define and create a jumbotron</li>
+<li>Explain how to style text using Bootstrap</li>
+<li>Write a jQuery document ready event</li>
+<li>Describe and use the Bootstrap grid system</li>
+<li>Explain how to style images using Bootstrap</li>
+<li>Style a table using Bootstrap</li>
+<li>Describe a content management system</li>
+</ul></div></section>
+</details>
+
 <div class="cabinet effects" id="cabinet">
  <header class="marquee"><strong>BOOTSTRAP QUEST</strong><span>ARCADE EDITION · MODULE 13</span></header>
  <div class="vent" aria-hidden="true"></div>
@@ -163,33 +205,7 @@ button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ff
   <div class="utility"><button id="effectsToggle" type="button" aria-pressed="true">Screen effects: On</button><span class="deck-label"><span class="power-indicator" aria-hidden="true"></span> SYSTEM ON</span></div>
  </section>
 </div>
-<details class="bypass" id="allContent"><summary>View All Course Content (Bypass The Game)</summary>
 
-<p class="all-intro">All four instructional sections are available below in their original order. Using this option does not change XP or level progression.</p>
-<section aria-label="Module Overview" class="all-content-part"><h3>Module Overview</h3><div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
-<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div></section>
-<section aria-label="Why It Matters" class="all-content-part"><h3>Why It Matters</h3><div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
-<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
-<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div></section>
-<section aria-label="Module Activities" class="all-content-part"><h3>Module Activities</h3><div class="reading"><ul>
-<li>Chapter 12 Reading</li>
-<li>Chapter 12 - Lab 2</li>
-</ul></div></section>
-<section aria-label="Demonstrate Competency" class="all-content-part"><h3>Demonstrate Competency</h3><div class="reading"><ul>
-<li>Describe the Bootstrap framework</li>
-<li>Create a webpage using Bootstrap’s starter template</li>
-<li>Create a Bootstrap navbar</li>
-<li>Integrate a Bootstrap hamburger menu</li>
-<li>Style navigation links using Bootstrap</li>
-<li>Define and create a jumbotron</li>
-<li>Explain how to style text using Bootstrap</li>
-<li>Write a jQuery document ready event</li>
-<li>Describe and use the Bootstrap grid system</li>
-<li>Explain how to style images using Bootstrap</li>
-<li>Style a table using Bootstrap</li>
-<li>Describe a content management system</li>
-</ul></div></section>
-</details>
 <p class="sr-only" id="gameAnnounce" aria-live="polite" aria-atomic="true"></p>
 </main>
 <script>
