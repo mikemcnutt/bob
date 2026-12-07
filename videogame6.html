@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 13 – Bootstrap Quest Arcade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cyan:#5ef7df;--gold:#ffe780;--text:#e4f6ff;--ring:#fff;--ink:#061019}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:#1b2930;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(8px,2vw,24px)}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffe48b;outline-offset:4px;box-shadow:0 0 0 6px #144c5d}
+[hidden]{display:none!important}
+.pixel{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.8}
+.arcade-shell{max-width:1040px;margin:0 auto;padding:0 0 20px}
+.cabinet{position:relative;isolation:isolate;max-width:970px;margin:0 auto;background:linear-gradient(90deg,#12191f 0%,#29353d 3%,#152129 8%,#0e181d 50%,#152129 92%,#29353d 97%,#12191f);border:3px solid #3e6469;border-radius:40px 40px 34px 34px;box-shadow:0 22px 42px #050d1266,inset 0 0 0 5px #080e14,inset 0 0 26px #12cfdd32,0 0 25px #16dacc33;overflow:hidden}
+.cabinet::before,.cabinet::after{content:"";position:absolute;z-index:-1;top:15%;bottom:9%;width:12px;background:linear-gradient(#62e7e6,#087b90,#62e7e6);filter:blur(8px);opacity:.52}
+.cabinet::before{left:0}.cabinet::after{right:0}
+.marquee{margin:18px clamp(12px,4vw,50px) 0;padding:16px 12px 13px;position:relative;text-align:center;border:4px ridge #6ad3de;border-radius:16px 16px 5px 5px;background:radial-gradient(ellipse at 50% 40%,#184968 0%,#091925 72%);box-shadow:inset 0 0 25px #30e6f545,0 0 23px #00ecfa7a}
+.marquee strong{display:block;color:#a8fff6;text-shadow:0 0 13px #12ece4,2px 3px 0 #002f40;font:400 clamp(.98rem,2.4vw,1.75rem)/1.65 "Press Start 2P",monospace;overflow-wrap:anywhere}
+.marquee span{display:block;color:#c6f4ed;font:500 .85rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.18em}
+.vent{height:25px;max-width:220px;margin:9px auto 0;background:repeating-linear-gradient(90deg,transparent 0 8px,#040c10 9px 15px,transparent 16px 23px);opacity:.65}
+.screen-bezel{padding:clamp(9px,2.5vw,24px);margin:0 clamp(9px,3vw,38px);background:linear-gradient(130deg,#344852,#101f27 34%,#253944 68%,#07141b);border:4px solid #3c6771;border-radius:28px;box-shadow:inset 0 6px 16px #000c,inset 0 0 0 4px #070f16,0 0 22px #1cbed949}
+.screen{position:relative;background:radial-gradient(ellipse at 50% 35%,#102e45 0%,#07172a 55%,#020a11 100%);min-height:clamp(490px,57vw,630px);max-height:660px;border:2px solid #81c9d2;border-radius:25px;overflow:hidden;box-shadow:inset 0 0 42px #000a,0 0 19px #5bd8f55d;color:var(--text)}
+.screen::after{content:"";position:absolute;z-index:10;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 34px #000a}
+.cabinet.effects .screen::before{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.11;background:repeating-linear-gradient(0deg,transparent 0px,transparent 3px,#000 4px,#000 5px)}
+.screen-pane{position:absolute;inset:0;padding:clamp(18px,3.4vw,34px);display:flex;flex-direction:column;gap:13px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#4894a1 #0a1724;scrollbar-width:thin}
+.screen-pane h1,.screen-pane h2{margin:0;color:#ffedb0;font:400 clamp(.9rem,1.8vw,1.28rem)/1.8 "Press Start 2P",monospace;overflow-wrap:anywhere}
+.screen-pane p{margin:.45em 0}
+.screen-pane a{color:#ffe780;text-decoration:underline;text-underline-offset:.2em;overflow-wrap:anywhere}
+.screen-pane a:hover{color:#fff3b0}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font:500 .85rem/1.6 "IBM Plex Mono",monospace;color:#a3e6e9}
+.boot-center,.title-center,.win-center{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.boot-mark{font-size:3.4rem;filter:drop-shadow(0 0 15px #32dbcb)}
+.boot-meter{width:min(100%,420px);height:20px;border:2px solid #80e2dd;border-radius:2px;padding:3px;background:#07141d;overflow:hidden}
+.boot-meter>span{display:block;height:100%;width:0;background:linear-gradient(90deg,#006e81,#5df4d0)}
+.cabinet.effects .boot-meter>span{animation:loadbar 1.65s linear both}
+@keyframes loadbar{from{width:0}to{width:100%}}
+.boot-hint{color:#bbdce5;font-size:.93rem}
+.screen-btn{min-height:45px;padding:9px 14px;border:2px solid #87e8da;border-radius:5px;background:#173e50;color:#f2fffd;font-weight:700}
+.screen-btn:hover:not(:disabled),.screen-btn.selected{background:#277786;color:#fff}
+.screen-btn:disabled{opacity:.58;border-color:#6b8790;color:#bac8d1}
+.start-screen-btn{font:400 clamp(.8rem,1.65vw,1.06rem)/1.7 "Press Start 2P",monospace;background:#20565b;border-color:#a1ffeb;box-shadow:0 0 16px #37d8d944;max-width:100%}
+.cabinet.effects .start-screen-btn{animation:breathe 2.3s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 26px #62ffedaa}}
+.game-menu{display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0}
+.menu-level{display:flex;gap:13px;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:12px;background:#122a3e;color:#ecfaff;border:2px solid #507f8f;border-radius:5px;min-height:64px}
+.menu-level .num{color:#ffdd77;font:400 .9rem/1.5 "Press Start 2P",monospace}
+.menu-level .name{flex:1;font:500 1rem/1.5 "IBM Plex Mono",monospace}
+.menu-level .state{font:500 .85rem/1.4 "IBM Plex Mono",monospace;color:#a5e9d2}
+.menu-level[aria-current="true"]{border-color:#ffe780;background:#20435c;box-shadow:0 0 0 1px #ffe780}
+.menu-level:disabled{opacity:.7;border-style:dashed}
+.game-window{background:linear-gradient(150deg,#142e52,#0b1a39 68%,#071124);border:3px solid #7ac1dc;border-radius:8px;padding:clamp(14px,3vw,24px);box-shadow:inset 0 0 0 2px #182f57}
+.game-window .reading{color:#e9f6ff;font:400 clamp(1rem,1.4vw,1.08rem)/1.74 "IBM Plex Mono",monospace}
+.game-window .reading p{margin:0 0 1.05em}
+.game-window .reading ul{margin:0 0 .8em;padding-left:1.5em}
+.game-window .reading li{margin:0 0 .4em}
+.game-role{color:#b5eadf}
+.content-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.status-box{border:1px solid #5597a6;background:#0c2836;border-radius:5px;padding:12px}
+.score-meter{height:13px;background:#12272f;border:1px solid #80bfc4;border-radius:3px;overflow:hidden}
+.score-meter>span{display:block;background:linear-gradient(90deg,#2ac19a,#8cf5e2);height:100%;width:0;transition:width .45s ease}
+.victory-score{font:400 clamp(1.3rem,4vw,2.1rem)/1.8 "Press Start 2P",monospace;color:#ffeb82}
+.screen-tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;color:#9ebac8;font:500 .82rem/1.5 "IBM Plex Mono",monospace}
+.console-deck{position:relative;margin:0 clamp(13px,3.8vw,48px);padding:23px clamp(12px,3vw,26px) 17px;background:linear-gradient(160deg,#436671 0%,#223945 18%,#111f29 57%,#0b151d 100%);border:3px solid #4d7780;border-top:7px solid #6a9da5;border-radius:0 0 22px 22px;box-shadow:inset 0 12px 18px #ffffff0c,0 13px 22px #0007}
+.console-deck::before{content:"";position:absolute;inset:5px 8px auto;border-top:1px solid #8cdde65c;pointer-events:none}
+.deck-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.dpad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);gap:2px}
+.dpad button{background:linear-gradient(155deg,#506574,#172731);border:2px solid #7b98a1;border-radius:7px;color:#f1f7ff;font-weight:900;min-width:42px;min-height:42px}
+.dpad button:hover{background:#527e90}
+.dpad .up{grid-column:2;grid-row:1}.dpad .left{grid-column:1;grid-row:2}.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+.dpad-core{grid-column:2;grid-row:2;border-radius:4px;background:#1b303a;border:2px solid #465e66}
+.deck-label{color:#c3e0df;text-align:center;font:500 .75rem/1.5 "IBM Plex Mono",monospace;letter-spacing:.06em}
+.control-cluster{display:flex;gap:15px;align-items:center}
+.arcade-button{width:clamp(54px,7vw,72px);height:clamp(54px,7vw,72px);border-radius:50%;border:4px solid #222f35;box-shadow:0 5px 0 #050a0e,inset 0 5px 9px #ffffff4b,0 0 12px #0009;color:#fff;font:400 1rem/1.4 "Press Start 2P",monospace}
+.arcade-button:active{transform:translateY(3px);box-shadow:0 2px 0 #050a0e,inset 0 4px 7px #0009}
+.arcade-button.a{background:linear-gradient(#3dd5ca,#007e83)}
+.arcade-button.b{background:linear-gradient(#ee7285,#922e46)}
+.mini-controls{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:17px}
+.mini-controls button{border:2px solid #81c7d4;border-radius:30px;background:#182e38;color:#e9ffff;min-height:44px;padding:8px 17px;font:700 .85rem/1.5 "IBM Plex Mono",monospace}
+.mini-controls button:hover{background:#2e5c68}
+.utility{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:14px 0 5px}
+.utility button{border:1px solid #577c83;border-radius:4px;background:#0d202a;color:#e2faff;padding:8px 12px;min-height:44px}
+.power-indicator{width:9px;height:9px;border-radius:50%;display:inline-block;background:#5bedd2;box-shadow:0 0 10px #4dfce0;margin-right:6px}
+.bypass{max-width:970px;margin:18px auto 0;border:2px solid #176875;border-radius:10px;background:#0d1c28;color:#e7f4f5;padding:16px 22px}
+.bypass summary{cursor:pointer;color:#a5ffec;font:400 clamp(.8rem,2vw,1rem)/1.8 "Press Start 2P",monospace}
+.bypass .reading{font:400 1rem/1.8 "IBM Plex Mono",monospace;color:#e9f6ff}
+.bypass .reading p{margin:0 0 1em}
+.bypass .reading li{margin:.35em 0}
+.bypass h3{font:400 1rem/1.6 "Press Start 2P",monospace;color:#aaf8e9}
+.all-content-part{padding:18px 0;border-top:1px solid #37798a}
+.all-intro{color:#d1e4e8}
+.skip-link{position:absolute;left:-9999px;top:auto;background:#fff;color:#000;padding:10px;z-index:20}
+.skip-link:focus{left:12px;top:12px}
+.screen .sr-only,.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:650px){.cabinet{border-radius:25px}.marquee{margin:12px 12px 0;padding:12px 8px}.screen-bezel{padding:7px;margin:0 8px;border-width:3px;border-radius:18px}.screen{min-height:550px;max-height:640px;border-radius:15px}.screen-pane{padding:14px}.console-deck{margin:0 10px;padding:15px 10px}.dpad{grid-template-columns:repeat(3,36px);grid-template-rows:repeat(3,36px)}.dpad button{min-height:36px;min-width:36px}.control-cluster{gap:10px}.deck-row{justify-content:space-around}.bypass{padding:12px}.menu-level{gap:8px}.menu-level .name{font-size:.9rem}.menu-level .state{font-size:.8rem}}
+@media(max-width:380px){body{padding:5px}.screen{min-height:510px}.screen-pane{padding:11px}.menu-level{padding:9px}.menu-level .num{font-size:.73rem}.deck-row{gap:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.cabinet,.screen,.screen-bezel,.menu-level,.screen-btn,.bypass,.console-deck{border:2px solid CanvasText;box-shadow:none;forced-color-adjust:auto}.screen-pane,.game-window{background:Canvas;color:CanvasText}.menu-level[aria-current="true"]{outline:3px solid Highlight}.arcade-button{border:2px solid ButtonText;box-shadow:none}.power-indicator{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#allContent">Skip arcade and read all course content</a>
+<main class="arcade-shell">
+<div class="cabinet effects" id="cabinet">
+ <header class="marquee"><strong>BOOTSTRAP QUEST</strong><span>ARCADE EDITION · MODULE 13</span></header>
+ <div class="vent" aria-hidden="true"></div>
+ <div class="screen-bezel">
+  <div class="screen" id="gameScreen" aria-label="Bootstrap Quest game screen" role="region">
+   <section class="screen-pane" id="bootPane" aria-label="Starting the arcade game">
+    <div class="topline"><span>SYSTEM 13.0</span><span>BOOT MODE</span></div>
+    <div class="boot-center"><span class="boot-mark" aria-hidden="true">🕹️</span><h1>BOOTSTRAP QUEST</h1><p>Arcade system initializing...</p><div class="boot-meter" role="progressbar" aria-label="Intro animation"><span></span></div><p class="boot-hint">Preparing the game screen</p><button type="button" class="screen-btn" id="skipBoot">Skip intro</button></div>
+   </section>
+   <section class="screen-pane" id="titlePane" hidden aria-labelledby="titleHeading">
+    <div class="topline"><span>1 PLAYER</span><span>HIGH SCORE: 1000 XP</span></div>
+    <div class="title-center"><div class="boot-mark" aria-hidden="true">🎮</div><h1 id="titleHeading">BOOTSTRAP QUEST</h1><p>The Framework Adventure</p><p>Module 13 — Getting Started with Bootstrap</p><button class="screen-btn start-screen-btn" type="button" id="startOnScreen">▶ PRESS START</button><p class="boot-hint">PRESS START TO BEGIN YOUR QUEST</p></div>
+    <div class="screen-tools"><span>PLAYER ONE</span><span>VERSION 13.0</span></div>
+   </section>
+   <section class="screen-pane" id="menuPane" hidden aria-labelledby="menuHeading">
+    <div class="topline"><span>WORLD MAP / LEVEL SELECT</span><span id="menuXP">0000 XP</span></div>
+    <h2 id="menuHeading">CHOOSE YOUR LEVEL</h2>
+    <p>Clear each stage to unlock the next. Previously cleared levels can be revisited.</p>
+    <div id="levelList" class="game-menu" role="group" aria-label="Available levels"></div>
+    <div class="status-box">Explore each stage and collect 250 XP. XP is for reviewing module content, not a Blackboard grade.</div>
+    <div class="screen-tools"><span>↑↓ NAVIGATE · A SELECT</span><span>SELECT STATUS</span></div>
+   </section>
+   <section class="screen-pane" id="levelPane" hidden aria-labelledby="stageHeading">
+    <div class="topline"><span id="stageLabel">LEVEL 01</span><span id="stageXP">0000 XP</span></div>
+    <h2 id="stageHeading">Module Overview</h2><p class="game-role" id="stageRole"></p>
+    <div class="game-window" id="stageReading"></div>
+    <div class="content-controls"><button type="button" class="screen-btn" id="collectBtn">COLLECT 250 XP</button><span class="status-box" id="collectedMessage" hidden>✓ Checkpoint cleared</span><button type="button" class="screen-btn" id="nextBtn" hidden>ENTER NEXT LEVEL →</button><button type="button" class="screen-btn" id="returnBtn">← LEVEL SELECT</button></div>
+    <div class="screen-tools"><span>B: LEVEL SELECT</span><span id="stageProgress">0 of 4 cleared</span></div>
+   </section>
+   <section class="screen-pane" id="statusPane" hidden aria-labelledby="statusHeading">
+    <div class="topline"><span>PLAYER STATUS</span><span>MODULE 13</span></div>
+    <h2 id="statusHeading">QUEST PROGRESS</h2>
+    <div class="status-box"><p id="statusXP">0 / 1000 XP</p><div class="score-meter" role="progressbar" id="xpProgress" aria-label="Exploration XP earned" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><span id="xpFill"></span></div><p id="statusCount">0 of 4 checkpoints cleared</p></div>
+    <p>Collect XP after exploring each level. The XP is a game mechanic, not a grade.</p><button type="button" class="screen-btn" id="statusBackBtn">← BACK</button>
+   </section>
+   <section class="screen-pane" id="victoryPane" hidden aria-labelledby="victoryHeading">
+    <div class="topline"><span>GAME COMPLETE</span><span>MAX XP</span></div>
+    <div class="win-center"><div class="boot-mark" aria-hidden="true">🏆</div><h2 id="victoryHeading">LEVEL 13 CLEARED!</h2><p class="victory-score">1,000 XP</p><p>All four module checkpoints explored. Bootstrap knowledge unlocked!</p><p>Your actual skills will be demonstrated through the chapter lab.</p><p style="color:#ffe780">Sorry Mario, but the princess is in another Module Overview.</p><p>Hint: Try <strong aria-label="Up Up Down Down Left Right Left Right B A">↑ ↑ ↓ ↓ ← → ← → B A</strong> to unlock more help!</p><button type="button" class="screen-btn" id="victoryBack">RETURN TO LEVEL SELECT</button></div>
+   </section>
+   <section class="screen-pane" id="secretPane" hidden aria-labelledby="secretHeading">
+    <div class="topline"><span>SECRET ROOM UNLOCKED</span><span>CHEAT CODE ACCEPTED</span></div>
+    <h2 id="secretHeading">THE WIZARD'S BOOTSTRAP CACHE</h2>
+    <div class="game-window" style="text-align:center"><img src="https://elearning.kctcs.edu/bbcswebdav/xid-522631584_4" alt="Wizard standing between two blue flames" style="display:block;width:min(100%,240px);height:auto;margin:8px auto 16px" loading="lazy"><p>You discovered a hidden room. The wizard guards two bonus artifacts for your Bootstrap journey:</p><p><a href="https://getbootstrap.com" target="_blank" rel="noopener noreferrer">Bootstrap (opens in new tab)</a></p><p><a href="https://themes.getbootstrap.com/official-themes/" target="_blank" rel="noopener noreferrer">Bootstrap themes (opens in new tab)</a></p></div>
+    <button type="button" class="screen-btn" id="secretBack">← RETURN TO GAME</button>
+   </section>
+  </div>
+ </div>
+ <section class="console-deck" aria-label="Arcade controls">
+  <div class="deck-row">
+   <div><div class="dpad" role="group" aria-label="Directional controls"><button type="button" class="up" id="padUp" aria-label="Move selection up">▲</button><button type="button" class="left" id="padLeft" aria-label="Move selection left">◀</button><div class="dpad-core" aria-hidden="true"></div><button type="button" class="right" id="padRight" aria-label="Move selection right">▶</button><button type="button" class="down" id="padDown" aria-label="Move selection down">▼</button></div><div class="deck-label">D-PAD</div></div>
+   <div class="control-cluster"><div><button type="button" class="arcade-button b" id="buttonB" aria-label="Back to level select">B</button><div class="deck-label">BACK</div></div><div><button type="button" class="arcade-button a" id="buttonA" aria-label="Select or confirm">A</button><div class="deck-label">SELECT</div></div></div>
+  </div>
+  <div class="mini-controls"><button type="button" id="selectPhysical">SELECT · STATUS</button><button type="button" id="startPhysical">START · MENU</button></div>
+  <div class="utility"><button id="effectsToggle" type="button" aria-pressed="true">Screen effects: On</button><span class="deck-label"><span class="power-indicator" aria-hidden="true"></span> SYSTEM ON</span></div>
+ </section>
+</div>
+<details class="bypass" id="allContent"><summary>View All Course Content (Bypass The Game)</summary>
+
+<p class="all-intro">All four instructional sections are available below in their original order. Using this option does not change XP or level progression.</p>
+<section aria-label="Module Overview" class="all-content-part"><h3>Module Overview</h3><div class="reading"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p>
+<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.</p></div></section>
+<section aria-label="Why It Matters" class="all-content-part"><h3>Why It Matters</h3><div class="reading"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p>
+<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p>
+<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p></div></section>
+<section aria-label="Module Activities" class="all-content-part"><h3>Module Activities</h3><div class="reading"><ul>
+<li>Chapter 12 Reading</li>
+<li>Chapter 12 - Lab 2</li>
+</ul></div></section>
+<section aria-label="Demonstrate Competency" class="all-content-part"><h3>Demonstrate Competency</h3><div class="reading"><ul>
+<li>Describe the Bootstrap framework</li>
+<li>Create a webpage using Bootstrap’s starter template</li>
+<li>Create a Bootstrap navbar</li>
+<li>Integrate a Bootstrap hamburger menu</li>
+<li>Style navigation links using Bootstrap</li>
+<li>Define and create a jumbotron</li>
+<li>Explain how to style text using Bootstrap</li>
+<li>Write a jQuery document ready event</li>
+<li>Describe and use the Bootstrap grid system</li>
+<li>Explain how to style images using Bootstrap</li>
+<li>Style a table using Bootstrap</li>
+<li>Describe a content management system</li>
+</ul></div></section>
+</details>
+<p class="sr-only" id="gameAnnounce" aria-live="polite" aria-atomic="true"></p>
+</main>
+<script>
+(()=>{'use strict';
+const levels=[{"key": "overview", "title": "Module Overview", "role": "Learn the fundamentals of Bootstrap and enter the starter zone.", "content": "<div class=\"reading\"><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.<\/p>\n<p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap’s starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems.<\/p><\/div>", "done": "✓ Bootstrap basics discovered!", "name": "The Tutorial"}, {"key": "why", "title": "Why It Matters", "role": "Discover why frameworks and content systems matter in the real world.", "content": "<div class=\"reading\"><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.<\/p>\n<p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.<\/p>\n<p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.<\/p><\/div>", "done": "✓ Framework knowledge acquired!", "name": "The Lore"}, {"key": "activities", "title": "Module Activities", "role": "Review the quests you must complete in this chapter.", "content": "<div class=\"reading\"><ul>\n<li>Chapter 12 Reading<\/li>\n<li>Chapter 12 - Lab 2<\/li>\n<\/ul><\/div>", "done": "✓ Quest objectives recorded!", "name": "Quest Log"}, {"key": "competency", "title": "Demonstrate Competency", "role": "Study the skills you need to defeat the final Bootstrap challenge.", "content": "<div class=\"reading\"><ul>\n<li>Describe the Bootstrap framework<\/li>\n<li>Create a webpage using Bootstrap’s starter template<\/li>\n<li>Create a Bootstrap navbar<\/li>\n<li>Integrate a Bootstrap hamburger menu<\/li>\n<li>Style navigation links using Bootstrap<\/li>\n<li>Define and create a jumbotron<\/li>\n<li>Explain how to style text using Bootstrap<\/li>\n<li>Write a jQuery document ready event<\/li>\n<li>Describe and use the Bootstrap grid system<\/li>\n<li>Explain how to style images using Bootstrap<\/li>\n<li>Style a table using Bootstrap<\/li>\n<li>Describe a content management system<\/li>\n<\/ul><\/div>", "done": "✓ Competency objectives unlocked!", "name": "Final Boss"}];
+const $=id=>document.getElementById(id);
+const panes=['bootPane','titlePane','menuPane','levelPane','statusPane','victoryPane','secretPane'];
+const reduceMotion=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const state={view:'bootPane',previous:'menuPane',selected:0,active:0,cleared:new Set(),secretUnlocked:false};
+let bootTimer=null,cheatIndex=0;
+const maxXP=1000;
+const announce=text=>{$('gameAnnounce').textContent='';requestAnimationFrame(()=>$('gameAnnounce').textContent=text)};
+const canEnter=index=>index>=0&&index<levels.length&&index<=state.cleared.size;
+const xp=()=>state.cleared.size*250;
+function show(view,focus=true){state.view=view;panes.forEach(id=>$(id).hidden=id!==view);const area=$(view);area.scrollTop=0;if(view==='menuPane')renderMenu();if(view==='statusPane')renderStatus();if(focus){let target=area.querySelector('h1,h2,button');if(target){if(!target.matches('button'))target.setAttribute('tabindex','-1');target.focus({preventScroll:true})}}}
+function endBoot(){if(state.view!=='bootPane')return;clearTimeout(bootTimer);show('titlePane')}
+function start(){if(state.view==='bootPane'){endBoot();return}if(state.view==='titlePane'||state.view==='victoryPane'){show('menuPane');announce('Game started. Choose a level.')}else show('menuPane')}
+function renderMenu(){const list=$('levelList');list.replaceChildren();$('menuXP').textContent=String(xp()).padStart(4,'0')+' XP';state.selected=Math.min(state.selected,state.cleared.size);levels.forEach((level,i)=>{const available=canEnter(i),done=state.cleared.has(i);const button=document.createElement('button');button.type='button';button.className='menu-level';button.disabled=!available;button.dataset.level=String(i);button.setAttribute('aria-current',String(state.selected===i));button.setAttribute('aria-label',`Level ${i+1}, ${level.name}, ${done?'cleared':available?'ready':'locked'}`);const num=document.createElement('span');num.className='num';num.textContent=String(i+1).padStart(2,'0');const name=document.createElement('span');name.className='name';name.textContent=level.name+' — '+level.title;const status=document.createElement('span');status.className='state';status.textContent=done?'CLEARED':available?'READY':'LOCKED';button.append(num,name,status);button.addEventListener('click',()=>{state.selected=i;openLevel(i)});list.append(button)})}
+function highlightMenu(){document.querySelectorAll('.menu-level').forEach((b,i)=>b.setAttribute('aria-current',String(i===state.selected)))}
+function moveMenu(delta){if(state.view!=='menuPane')return;state.selected=Math.max(0,Math.min(state.cleared.size,state.selected+delta));highlightMenu();$('levelList').children[state.selected]?.focus({preventScroll:true});announce('Level '+(state.selected+1)+' selected')}
+function openLevel(index){if(!canEnter(index))return;state.active=index;state.selected=index;const level=levels[index];$('stageHeading').textContent=level.title;$('stageRole').textContent=level.role;$('stageLabel').textContent=`LEVEL ${String(index+1).padStart(2,'0')} / 04 · ${level.name.toUpperCase()}`;$('stageReading').innerHTML=level.content;$('stageXP').textContent=String(xp()).padStart(4,'0')+' XP';$('stageProgress').textContent=state.cleared.size+' of 4 cleared';const done=state.cleared.has(index);$('collectBtn').hidden=done;$('collectedMessage').hidden=!done;$('collectedMessage').textContent=level.done;$('nextBtn').hidden=!(done&&index<3&&canEnter(index+1));show('levelPane');announce('Level '+(index+1)+': '+level.title)}
+function renderStatus(){const count=state.cleared.size;$('statusXP').textContent=xp().toLocaleString('en-US')+' / 1,000 XP';$('statusCount').textContent=count+' of 4 checkpoints cleared';$('xpProgress').setAttribute('aria-valuenow',String(xp()));$('xpFill').style.width=(xp()/maxXP*100)+'%'}
+function collect(){if(state.view!=='levelPane')return;const i=state.active;if(state.cleared.has(i)||i!==state.cleared.size)return;state.cleared.add(i);renderStatus();if(state.cleared.size===4){show('victoryPane');announce('Victory! All four levels cleared. One thousand XP earned.')}else {openLevel(i);$('collectedMessage').setAttribute('tabindex','-1');$('collectedMessage').focus({preventScroll:true});announce('250 XP collected. Level '+(i+2)+' unlocked.')}}
+function back(){if(state.view==='bootPane'){endBoot();return}if(state.view==='secretPane'){show(state.previous==='secretPane'?'menuPane':state.previous);return}if(state.view==='statusPane'){show(state.previous==='statusPane'?'menuPane':state.previous);return}if(state.view==='levelPane'||state.view==='victoryPane'){show('menuPane');return}if(state.view==='menuPane'){show('titlePane')}}
+function select(){if(state.view==='bootPane'){endBoot()}else if(state.view==='titlePane'){start()}else if(state.view==='menuPane'){openLevel(state.selected)}else if(state.view==='levelPane'){if(!$('collectBtn').hidden)collect();else if(!$('nextBtn').hidden)openLevel(state.active+1)}else if(state.view==='victoryPane')show('menuPane');else if(state.view==='statusPane'||state.view==='secretPane')back()}
+function openStatus(){if(state.view==='bootPane')return;if(state.view==='statusPane'){back();return}state.previous=state.view;show('statusPane')}
+function unlockSecret(){if(state.view==='bootPane')return;state.previous=state.view;state.secretUnlocked=true;show('secretPane');announce('Secret wizard room unlocked')}
+$('skipBoot').addEventListener('click',endBoot);$('startOnScreen').addEventListener('click',start);$('startPhysical').addEventListener('click',start);$('buttonA').addEventListener('click',select);$('buttonB').addEventListener('click',back);$('selectPhysical').addEventListener('click',openStatus);
+$('padUp').addEventListener('click',()=>moveMenu(-1));$('padDown').addEventListener('click',()=>moveMenu(1));$('padLeft').addEventListener('click',()=>moveMenu(-1));$('padRight').addEventListener('click',()=>moveMenu(1));
+$('collectBtn').addEventListener('click',collect);$('nextBtn').addEventListener('click',()=>openLevel(state.active+1));$('returnBtn').addEventListener('click',()=>show('menuPane'));
+$('statusBackBtn').addEventListener('click',back);$('victoryBack').addEventListener('click',()=>show('menuPane'));$('secretBack').addEventListener('click',back);
+const effects=$('effectsToggle');function toggleEffects(on){$('cabinet').classList.toggle('effects',on);effects.setAttribute('aria-pressed',String(on));effects.textContent='Screen effects: '+(on?'On':'Off')}
+effects.addEventListener('click',()=>toggleEffects(effects.getAttribute('aria-pressed')!=='true'));
+const cheatSequence=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.target.closest('input,textarea,select,[contenteditable="true"]'))return;const key=e.key.length===1?e.key.toLowerCase():e.key;if(key===cheatSequence[cheatIndex]){cheatIndex++;if(cheatIndex===cheatSequence.length){cheatIndex=0;unlockSecret();return}}else cheatIndex=key===cheatSequence[0]?1:0;
+if(e.target.closest('button,summary,a'))return;
+if(state.view==='menuPane'){if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();moveMenu(1)}else if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();moveMenu(-1)}else if(e.key==='Enter'){e.preventDefault();select()}}
+if(e.key==='Escape'&&state.view!=='bootPane')back();
+});
+if(reduceMotion()){toggleEffects(false);show('titlePane',false)}else{bootTimer=setTimeout(endBoot,1900);}
+})();
+</script>
+</body>
+</html>
