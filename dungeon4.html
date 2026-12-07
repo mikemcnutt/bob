@@ -234,6 +234,181 @@
     .map-grid .room-node[data-node] { left:var(--node-x) !important; top:var(--node-y) !important; }
     .map-wrap { padding:7px; }
   }
+
+  /* Dungeon-world visual integration: avoid dashboard card framing while preserving controls. */
+  :root {
+    --bg:#100e0c; --panel:#201b17; --panel2:#302820;
+    --text:#f2e7d3; --muted:#d6c6ad; --gold:#e1bd79;
+    --edge:#796143; --focus:#fff1aa; --green:#b7edc7;
+  }
+  body {
+    background:
+      radial-gradient(ellipse 72% 42% at 50% 8%,rgba(116,67,35,.22),transparent 75%),
+      radial-gradient(ellipse 90% 90% at 50% 50%,rgba(30,25,21,.72),transparent 100%),
+      #100e0c;
+    color:var(--text);
+  }
+  .shell { max-width:1200px; padding:clamp(12px,2.4vw,28px); }
+  .masthead {
+    position:relative; isolation:isolate; margin:5px auto 24px; max-width:1080px;
+    padding:24px clamp(16px,3.5vw,48px) 26px;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.45),transparent 20% 80%,rgba(0,0,0,.45)),
+      radial-gradient(ellipse at 50% 30%,#962f24 0%,#6b1818 48%,#3d1114 100%);
+    border:3px ridge #b19b80; border-radius:4px;
+    box-shadow:inset 0 0 0 3px #3b2221,inset 0 0 28px #130808,0 14px 32px #0009;
+  }
+  .masthead::before,.masthead::after {
+    content:'◆'; position:absolute; top:50%; transform:translateY(-50%);
+    font-size:clamp(1.1rem,2vw,1.8rem); color:#b5a183;
+    text-shadow:1px 2px 2px #000;
+  }
+  .masthead::before { left:7px; }
+  .masthead::after { right:7px; }
+  .masthead .eyebrow { font-family:Georgia,serif; font-weight:700; letter-spacing:.2em; font-size:.86rem; color:#e0bf82; }
+  .masthead h1 { font-family:Georgia,'Times New Roman',serif; font-weight:700; letter-spacing:.035em; font-size:clamp(1.55rem,3.45vw,2.55rem); line-height:1.2; text-shadow:0 2px 3px #130808; }
+  .masthead .subtitle { color:#ead8bd; font-size:.99rem; }
+  .hud {
+    max-width:1080px; margin:0 auto 17px; padding:12px 15px 14px;
+    border:0; border-top:1px solid #7f6445; border-bottom:1px solid #7f6445;
+    border-radius:0; background:linear-gradient(90deg,transparent,#29211a 14% 86%,transparent);
+    box-shadow:none; gap:10px 16px;
+  }
+  .player-title { font-family:Georgia,serif; font-size:1.18rem; color:#f3d6a0; }
+  .player-sub { color:#d7c9b0; }
+  .resources { color:#f4d69e; font-size:.94rem; }
+  .xp-label { font-size:.88rem; color:#e5d2b3; }
+  progress { height:10px; border:1px solid #856b43; border-radius:2px; }
+  progress::-webkit-progress-bar { background:#15100d; }
+  progress::-webkit-progress-value { background:linear-gradient(90deg,#805522,#dfb263); }
+  progress::-moz-progress-bar { background:linear-gradient(90deg,#805522,#dfb263); }
+  .setup {
+    max-width:1080px; margin:0 auto 18px;
+    grid-template-columns:minmax(210px,1fr) minmax(0,2.2fr); gap:20px;
+    padding:15px clamp(14px,2vw,23px);
+    background:linear-gradient(135deg,#e1c99e 0%,#cfaf7b 51%,#ddc496 100%);
+    color:#342416; border:1px solid #86653b; border-radius:3px;
+    box-shadow:inset 0 0 26px #71532c38,0 7px 20px #0009;
+  }
+  .setup .panel { background:none; color:#342416; border:0; padding:3px 0; border-radius:0; box-shadow:none; }
+  .setup .panel h2 { font-family:Georgia,serif; font-size:1.2rem; line-height:1.35; color:#5b2b18; margin-bottom:8px; }
+  .setup label { color:#332315; }
+  .setup input[type=text] {
+    border-radius:3px; border:1px solid #8b6e43; background:#f8edda;
+    color:#22180e; box-shadow:inset 0 2px 5px #69512f2a;
+  }
+  .setup input[type=text]::placeholder { color:#665d4a; }
+  .setup .class-buttons { grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+  .setup .class-buttons button {
+    min-height:72px; display:grid; place-items:center;
+    background:linear-gradient(#443326,#281b16); color:#f9e7c5;
+    border:2px ridge #977642; border-radius:4px; padding:8px 4px;
+    box-shadow:inset 0 1px 0 #ffffff22,0 4px 8px #0003;
+    font-size:.88rem; line-height:1.3;
+  }
+  .setup .class-buttons button:hover:not(:disabled) { background:linear-gradient(#674935,#39231b); }
+  .setup .class-buttons button[aria-pressed=true] {
+    color:#fff9db; border:2px solid #63361b;
+    background:linear-gradient(#85472e,#4b281e);
+    box-shadow:0 0 0 3px #e0b861,inset 0 2px 10px #30130c;
+  }
+  .setup .class-description { color:#342416; }
+  .setup .class-description em { color:#62351d; }
+  .section-title { font-family:Georgia,serif; font-weight:700; font-size:clamp(1.3rem,2.4vw,1.85rem); color:#efd7a4; letter-spacing:.025em; margin:32px 0 9px; }
+  .map-wrap {
+    padding:0; border:0; border-radius:0; background:transparent;
+    box-shadow:none; overflow:visible;
+  }
+  .map-grid {
+    border:0; border-radius:0; background:#050404;
+    box-shadow:0 12px 32px #0009;
+  }
+  .map-access-hint { margin:8px 1px 0; color:#cbbda7; }
+  .map-grid .room-node button {
+    width:clamp(79px,9vw,108px); min-height:52px;
+    border-radius:3px; border:1px solid #b89a67;
+    background:rgba(19,12,10,.88); padding:6px 5px;
+    box-shadow:0 4px 10px #000b, inset 0 0 6px #61391d66;
+  }
+  .map-grid .room-node button:disabled { border-style:solid; opacity:.85; }
+  .map-grid .room-glyph { font-size:1.1rem; }
+  .map-grid .map-title { font-size:.76rem; }
+  .map-grid .map-status { font-size:.69rem; }
+  .room {
+    background:transparent !important; padding:18px 0 22px;
+    border:0; border-bottom:1px solid #6e5640;
+    border-radius:0; box-shadow:none; margin:12px 0;
+  }
+  .room[data-state=locked] { opacity:.75; }
+  .room[data-state=available] { border-bottom-color:#c29a59; }
+  .room[data-state=complete] { border-bottom-color:#89b998; }
+  .room-head { gap:13px; }
+  .room-icon { background:linear-gradient(145deg,#3d2b20,#1d1713); border:1px solid #aa8654; border-radius:50%; width:54px; height:54px; font-size:1.65rem; box-shadow:0 4px 12px #0008; }
+  .room-name { font-family:Georgia,serif; font-size:clamp(1.18rem,1.7vw,1.48rem); line-height:1.3; color:#f4d8a2; }
+  .room-state { color:#d9b77a; }
+  .room-content { border-top:0; padding-top:10px; }
+  .parchment-scroll { border-radius:2px; border:1px solid #9b7d51; box-shadow:inset 0 0 24px #734f2344,0 8px 18px #0008; }
+  .parchment-inner::before { border-style:solid; }
+  .enter-btn,.action {
+    background:linear-gradient(#7a2925,#4a1615); border:1px solid #b39561;
+    border-radius:3px; color:#fff2d4; box-shadow:inset 0 1px 0 #ffffff1c,0 3px 8px #0008;
+  }
+  .enter-btn:hover:not(:disabled),.action:hover:not(:disabled) { background:linear-gradient(#984039,#61211b); }
+  .badges,.completion-message {
+    background:linear-gradient(#211a15,#16120f); border-radius:2px;
+    border:1px solid #97784c; box-shadow:0 6px 16px #0008;
+  }
+  .badge-icon { background:#4b2b22; border-color:#b38b51; border-radius:3px; }
+  #saveHeading { font-family:Georgia,serif; font-size:1.35rem; }
+  section#saveHeading { background:transparent; }
+  .shell > section.panel {
+    background:transparent; border:0; border-top:1px solid #775c3c;
+    border-radius:0; padding:20px 0 8px; margin-top:24px;
+  }
+  .shell > section.panel p { color:#d9cbb7; }
+  .toast { background:#302016; border:2px solid #c2a066; border-radius:3px; }
+  @media (max-width:720px) {
+    .setup { grid-template-columns:1fr; gap:8px; }
+    .masthead { padding:22px 20px; }
+    .hud { grid-template-columns:1fr; }
+    .resources { justify-content:flex-start; }
+  }
+  @media (max-width:440px) {
+    .setup .class-buttons { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .setup .class-buttons button { min-height:55px; }
+    .masthead::before,.masthead::after { display:none; }
+  }
+  /* Contain the dungeon atmosphere within the content rather than the viewport. */
+  body {
+    background:#f3f0ea;
+  }
+  .shell {
+    width:calc(100% - 40px);
+    max-width:1200px;
+    margin:24px auto 36px;
+    padding:clamp(18px,2.6vw,32px);
+    background:
+      radial-gradient(ellipse 72% 42% at 50% 8%,rgba(116,67,35,.22),transparent 75%),
+      radial-gradient(ellipse 90% 90% at 50% 50%,rgba(30,25,21,.72),transparent 100%),
+      #100e0c;
+    border:1px solid #67513b;
+    border-radius:22px;
+    box-shadow:0 14px 36px rgba(30,20,12,.23);
+  }
+  @media (max-width:600px) {
+    .shell {
+      width:calc(100% - 16px);
+      margin:8px auto 18px;
+      padding:clamp(10px,2.8vw,18px);
+      border-radius:14px;
+    }
+  }
+  .section-title.pixel,.room-name.pixel,.panel h2.pixel,.masthead h1.pixel { font-family:Georgia,"Times New Roman",serif; letter-spacing:.025em; }
+  @media (forced-colors:active) {
+    .masthead,.hud,.setup,.setup .panel,.room,.map-wrap,.shell > section.panel { border:1px solid CanvasText; }
+    .setup input[type=text], .setup .class-buttons button, .map-grid .room-node button { border:2px solid ButtonText; }
+    .setup .class-buttons button[aria-pressed=true] { outline:3px solid Highlight; }
+  }
 </style>
 </head>
 <body>
@@ -277,7 +452,7 @@
   </div>
 
   <section aria-labelledby="mapHeading">
-    <h2 id="mapHeading" class="section-title pixel">🗺️ Dungeon atlas</h2>
+    <h2 id="mapHeading" class="section-title pixel">Dungeon atlas</h2>
     <p>Choose an unlocked chamber to jump directly to it. Complete each chamber to open the next.</p>
     <div class="map-wrap"><div class="torch-sconce left" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="torch-sconce right" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="ember-field" id="emberField" aria-hidden="true"></div><div class="map-grid" id="mapGrid" role="region" tabindex="0" aria-label="Scrollable illustrated dungeon map with four interactive chamber locations"></div><p class="map-access-hint">Select a chamber marker to jump to its instructions. On narrow screens, scroll the map sideways to explore all four chambers.</p></div>
   </section>
