@@ -167,7 +167,7 @@
   .map-grid::before { display:none; }
   .dungeon-atlas {
     width:100%;
-    min-width:700px;
+    min-width:0;
     aspect-ratio:1339/1174;
     position:relative;
     isolation:isolate;
@@ -409,6 +409,52 @@
     .setup input[type=text], .setup .class-buttons button, .map-grid .room-node button { border:2px solid ButtonText; }
     .setup .class-buttons button[aria-pressed=true] { outline:3px solid Highlight; }
   }
+  /* Responsive atlas: shrink artwork and anchor markers to image coordinates. */
+  .map-grid { overflow:visible; width:100%; min-width:0; }
+  .dungeon-atlas { width:100%; max-width:100%; min-width:0; }
+  .map-grid .room-node { max-width:30%; }
+  @media (max-width:680px) {
+    .map-grid .room-node { width:44px; height:44px; max-width:none; }
+    .map-grid .room-node button {
+      width:44px; height:44px; min-height:44px;
+      padding:0; border-radius:50%;
+      border:2px solid #e1bd79;
+      box-shadow:0 0 0 2px #100a0ad9, 0 3px 12px #000c;
+      background:#331b17;
+      display:grid; place-items:center;
+    }
+    .map-grid .room-node .room-glyph { display:none; }
+    .map-grid .room-node .map-title { display:none; }
+    .map-grid .room-node .map-status { display:none; }
+    .map-grid .room-node .map-pin-number {
+      display:block; color:#fff2c7; font-size:1rem; font-weight:800;
+      line-height:1; text-shadow:0 1px 2px #000;
+    }
+    .map-grid .room-node button.complete { border-color:#a5e9ba; background:#234333; }
+    .map-grid .room-node button:disabled { background:#292523; border-color:#aba194; opacity:1; }
+    .map-chamber-key {
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:8px; margin:12px 0 4px;
+    }
+    .map-chamber-key button {
+      min-height:48px; padding:8px 9px; text-align:left;
+      color:#f9e8c7; border:1px solid #96754e; border-radius:8px;
+      background:#282019; font-weight:650; line-height:1.3;
+    }
+    .map-chamber-key button:disabled { opacity:.7; border-style:dashed; }
+    .map-chamber-key button[aria-current=step] { border-color:#f7d38b; background:#5b3924; }
+    .map-chamber-key button.complete { border-color:#91d4a8; background:#254332; }
+    .map-chamber-key button:focus-visible { outline:3px solid #fff1aa; outline-offset:2px; }
+  }
+  @media (min-width:681px) {
+    .map-pin-number { display:none; }
+    .map-chamber-key { display:none; }
+  }
+  @media (max-width:360px) {
+    .map-grid .room-node, .map-grid .room-node button { width:40px; height:40px; min-height:40px; }
+    .map-chamber-key { grid-template-columns:1fr; }
+  }
+
 </style>
 </head>
 <body>
@@ -454,7 +500,7 @@
   <section aria-labelledby="mapHeading">
     <h2 id="mapHeading" class="section-title pixel">Dungeon atlas</h2>
     <p>Choose an unlocked chamber to jump directly to it. Complete each chamber to open the next.</p>
-    <div class="map-wrap"><div class="torch-sconce left" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="torch-sconce right" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="ember-field" id="emberField" aria-hidden="true"></div><div class="map-grid" id="mapGrid" role="region" tabindex="0" aria-label="Scrollable illustrated dungeon map with four interactive chamber locations"></div><p class="map-access-hint">Select a chamber marker to jump to its instructions. On narrow screens, scroll the map sideways to explore all four chambers.</p></div>
+    <div class="map-wrap"><div class="torch-sconce left" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="torch-sconce right" aria-hidden="true"><span class="torch-flame"></span><span class="torch-cap"></span><span class="torch-stick"></span></div><div class="ember-field" id="emberField" aria-hidden="true"></div><div class="map-grid" id="mapGrid" role="region" tabindex="0" aria-label="Scrollable illustrated dungeon map with four interactive chamber locations"></div><p class="map-access-hint">Select a chamber marker to jump to its instructions. The map scales to your screen. Choose a numbered marker, or use the chamber list below on small screens.</p></div>
   </section>
 
   <section aria-labelledby="chambersHeading">
@@ -731,7 +777,7 @@
       if (!done && available) button.setAttribute('aria-current', 'step');
       button.disabled = !available;
       button.setAttribute('aria-label', `${ch.name}: ${done ? 'reviewed' : available ? 'available' : 'locked'}. ${available ? 'Go to chamber.' : ''}`);
-      button.innerHTML = `<span class="room-glyph" aria-hidden="true">${ch.icon}</span><span class="map-title">${['I','II','III','IV'][i]} · ${marker.label}</span><span class="map-status">${done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked'}</span>`;
+      button.innerHTML = `<span class="map-pin-number" aria-hidden="true">${i+1}</span><span class="room-glyph" aria-hidden="true">${ch.icon}</span><span class="map-title">${['I','II','III','IV'][i]} · ${marker.label}</span><span class="map-status">${done ? '✓ Reviewed' : available ? 'Enter chamber' : '🔒 Locked'}</span>`;
       button.addEventListener('click', () => {
         const room = $(`chamber-${i}`);
         if (!room) return;
@@ -742,6 +788,30 @@
       atlas.appendChild(wrapper);
     });
     grid.appendChild(atlas);
+    // On small screens, also provide full-text chamber buttons without covering the map.
+    const oldKey = document.querySelector('.map-chamber-key');
+    if (oldKey) oldKey.remove();
+    const key = document.createElement('div');
+    key.className = 'map-chamber-key';
+    key.setAttribute('role', 'group');
+    key.setAttribute('aria-label', 'Chamber navigation list');
+    chambers.forEach((ch, i) => {
+      const done = state.completed[i], available = unlocked(i);
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.disabled = !available;
+      if (done) b.classList.add('complete');
+      if (!done && available) b.setAttribute('aria-current','step');
+      b.textContent = `${i+1}. ${markers[i].label} — ${done ? 'Reviewed' : available ? 'Enter' : 'Locked'}`;
+      b.addEventListener('click', () => {
+        const room = $(`chamber-${i}`);
+        if (!room) return;
+        room.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+        room.querySelector('.enter-btn')?.focus({preventScroll:true});
+      });
+      key.appendChild(b);
+    });
+    grid.after(key);
   }
 
   function renderChambers() {
