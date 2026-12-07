@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 15 – The End Is Nigh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ephesis&family=Lobster+Two:wght@400;700&family=Playwrite+IT+Moderna:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29190f;
+      --gold: #78501d;
+      --parchment: #f4d49b;
+      --focus: #134f9a;
+      --scroll-time: 1.35s;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 17px/1.65 Georgia, "Times New Roman", serif;
+    }
+    button { font: inherit; }
+    :focus-visible { outline: 4px solid var(--focus); outline-offset: 5px; }
+    .module-shell { width: min(1250px, 100%); margin: 0 auto; }
+    .banner {
+      min-height: 164px;
+      padding: 24px 16px;
+      background: #392113 url('https://elearning.kctcs.edu/bbcswebdav/xid-523316300_4') center top / cover no-repeat;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .banner h1 {
+      margin: 0;
+      max-width: 100%;
+      padding: 10px clamp(12px, 2vw, 26px);
+      border-radius: 12px;
+      background: rgba(245, 222, 185, .88);
+      color: #17100b;
+      text-align: center;
+      font: 500 clamp(1.6rem, 4.2vw, 2.9rem)/1.4 "Playwrite IT Moderna", Georgia, serif;
+      text-shadow: 0 1px 0 #fff7e7;
+    }
+    .instruction {
+      margin: 0;
+      padding: 12px 18px;
+      text-align: center;
+      color: #23170e;
+      background: #fff;
+      font: 500 clamp(1.05rem, 2.3vw, 1.4rem)/1.6 "Playwrite IT Moderna", Georgia, serif;
+    }
+    .library {
+      background: #3b2414 url('https://elearning.kctcs.edu/bbcswebdav/xid-523316300_4') center center / cover no-repeat;
+      min-height: 780px;
+      padding: 26px 16px 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .scroll {
+      width: min(650px, 100%);
+      filter: drop-shadow(0 9px 16px rgba(32, 14, 2, .5));
+    }
+    .scroll-top, .scroll-bottom {
+      width: 100%;
+      height: clamp(64px, 15vw, 95px);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      position: relative;
+    }
+    .scroll-top {
+      z-index: 3;
+      background-image: url('https://elearning.kctcs.edu/bbcswebdav/xid-464745873_4');
+    }
+    .scroll-bottom {
+      z-index: 3;
+      margin-top: -20px;
+      left: 3px;
+      background-image: url('https://elearning.kctcs.edu/bbcswebdav/xid-464745871_4');
+      pointer-events: none;
+      transition: margin-top var(--scroll-time) cubic-bezier(.22, .72, .24, 1);
+    }
+    .seal-button {
+      display: grid;
+      place-items: center;
+      position: absolute;
+      left: 50%; top: 45%;
+      transform: translate(-50%, -50%);
+      width: 72px;
+      height: 65px;
+      border: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: transparent;
+      cursor: pointer;
+      z-index: 4;
+    }
+    .seal-button img { width: 55px; height: 55px; object-fit: contain; }
+    .seal-button:hover { filter: brightness(1.13) drop-shadow(0 0 6px #fff0a3); }
+    .seal-button:focus-visible {
+      outline: 4px solid var(--focus);
+      outline-offset: 2px;
+      background: rgba(255, 242, 194, .6);
+    }
+    .scroll-sheet {
+      display: grid;
+      grid-template-rows: 1fr;
+      margin-top: -18px;
+      background: url('https://elearning.kctcs.edu/bbcswebdav/xid-464745872_4') center top / 100% 100% no-repeat;
+      transition: grid-template-rows var(--scroll-time) cubic-bezier(.22, .72, .24, 1);
+    }
+    .scroll-sheet-inner { min-height: 0; overflow: hidden; }
+    .scroll-text {
+      width: min(68%, 440px);
+      margin: 0 auto;
+      padding: 32px 0 30px;
+      color: var(--ink);
+      opacity: 1;
+      transition: opacity .3s ease .2s;
+    }
+    .scroll-text h2 {
+      margin: 0 0 12px;
+      color: #3f210f;
+      font: 700 clamp(1.7rem, 3vw, 2.2rem)/1.25 "Lobster Two", Georgia, serif;
+      text-align: center;
+    }
+    .scroll-text p { margin: 0 0 18px; }
+    .scroll-text ul { margin: 5px 0 10px; padding-left: 1.45em; }
+    .scroll-text li { margin-bottom: 7px; }
+    .scroll-text hr { border: 0; border-top: 2px dashed #996326; margin: 20px 0; }
+    .scroll-text h2:focus { outline: none; }
+    .js .scroll:not(.is-open) .scroll-sheet { grid-template-rows: 0fr; }
+    .js .scroll:not(.is-open) .scroll-text { opacity: 0; transition: opacity .15s ease; }
+    .js .scroll:not(.is-open) .scroll-sheet-inner { visibility: hidden; transition: visibility 0s linear var(--scroll-time); }
+    .js .scroll.is-open .scroll-sheet-inner { visibility: visible; }
+    .js .scroll.is-open .scroll-bottom { margin-top: -35px; }
+    @media (max-width: 633px) {
+      .banner { min-height: 140px; }
+      .banner h1 { font-size: clamp(1.25rem, 5vw, 1.8rem); }
+      .instruction { font-size: 1rem; }
+      .library { min-height: 620px; padding: 18px 8px 40px; background-position: center top; }
+      .scroll { width: 100%; max-width: 550px; }
+      .scroll-top, .scroll-bottom { height: clamp(56px, 15vw, 83px); }
+      .seal-button { width: 62px; height: 56px; }
+      .seal-button img { width: 47px; height: 47px; }
+      .scroll-sheet { margin-top: -15px; }
+      .scroll-text { width: 72%; padding: 18px 0 24px; font-size: 1rem; line-height: 1.6; }
+      .scroll-text h2 { font-size: clamp(1.45rem, 5.5vw, 1.8rem); }
+      .scroll-bottom { margin-top: -16px; }
+      .js .scroll.is-open .scroll-bottom { margin-top: -31px; }
+    }
+    @media (max-width: 370px) {
+      .scroll-text { width: 76%; font-size: 1rem; }
+      .scroll-top, .scroll-bottom { height: 58px; }
+      .scroll-text h2 { font-size: 1.45rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-sheet, .scroll-text, .scroll-sheet-inner { transition: none !important; }
+    }
+    @media (forced-colors: active) {
+      .seal-button { border: 2px solid ButtonText; background: ButtonFace; }
+      .seal-button:focus-visible { outline: 3px solid Highlight; }
+      .scroll-text { background: Canvas; color: CanvasText; padding-inline: 9px; }
+      .scroll-text h2 { color: CanvasText; }
+    }
+  </style>
+</head>
+<body>
+  <main class="module-shell">
+    <header class="banner">
+      <h1>Module 15 – The End Is Nigh</h1>
+    </header>
+    <p class="instruction">Click the wax seal to unroll the scroll and read this module's instructions.</p>
+    <div class="library">
+      <div class="scroll" id="moduleScroll">
+        <div class="scroll-top">
+          <button class="seal-button" id="scrollToggle" type="button" aria-controls="scrollContent" aria-expanded="false" aria-label="Open module scroll" title="Open module scroll">
+            <img src="https://elearning.kctcs.edu/bbcswebdav/xid-514865278_4" alt="">
+          </button>
+        </div>
+        <div class="scroll-sheet" id="scrollContent" role="region" aria-labelledby="overviewHeading">
+          <div class="scroll-sheet-inner">
+            <div class="scroll-text">
+              <h2 id="overviewHeading" tabindex="-1">Module Overview</h2>
+              <p>For module 15 you will be completing your final project. Due to the short time left in the semester no extensions will be granted. Be sure to include both the video presentation (or a link to it if it is too large to upload into Blackboard) and a link to view your website in GitHub. The link should take me to where I can view the rendered pages, not to where I can see the code (I will be grading the code you submit here).</p>
+              <hr>
+              <h2>Module Activities</h2>
+              <ul>
+                <li>Final Project</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="scroll-bottom" aria-hidden="true"></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    (() => {
+      'use strict';
+      document.documentElement.classList.add('js');
+      const scroll = document.getElementById('moduleScroll');
+      const button = document.getElementById('scrollToggle');
+      const content = document.getElementById('scrollContent');
+      const heading = document.getElementById('overviewHeading');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let focusJob;
+
+      content.setAttribute('aria-hidden', 'true');
+      content.inert = true;
+
+      function setOpen(open, moveFocus = false) {
+        window.clearTimeout(focusJob);
+        scroll.classList.toggle('is-open', open);
+        button.setAttribute('aria-expanded', String(open));
+        button.setAttribute('aria-label', open ? 'Close module scroll' : 'Open module scroll');
+        button.title = open ? 'Close module scroll' : 'Open module scroll';
+        content.setAttribute('aria-hidden', String(!open));
+        content.inert = !open;
+        if (open && moveFocus) {
+          focusJob = window.setTimeout(() => {
+            if (scroll.classList.contains('is-open')) heading.focus({preventScroll:true});
+          }, reduceMotion.matches ? 0 : 400);
+        }
+      }
+
+      button.addEventListener('click', () => {
+        const opening = !scroll.classList.contains('is-open');
+        setOpen(opening, opening);
+      });
+    })();
+  </script>
+</body>
+</html>
