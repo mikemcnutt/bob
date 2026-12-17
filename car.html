@@ -1,15 +1,15 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Route 155 • Module 10 – Integrating Audio and Video</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#131631;color:#fff;font:1rem/1.5 system-ui}main{max-width:1100px;margin:auto;padding:2%}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:0;font-size:clamp(21px,4vw,36px);letter-spacing:-.04em;font-style:italic}small{color:#ffd188;letter-spacing:.16em;font-weight:800}button{cursor:pointer;color:white;font:inherit;font-weight:700;background:#30375b;border:1px solid #8189aa;border-radius:10px;min-height:46px;padding:8px 14px}button:focus-visible{outline:4px solid #ffcc46;outline-offset:3px}button:hover{filter:brightness(1.22)}#scene{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;margin:18px 0;background:linear-gradient(#ec769c,#ffb274 36%,#ffdfa2 49%,#53c9cf 50%);aspect-ratio:1.76;min-height:350px;display:grid;place-items:center}canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}#sun{position:absolute;left:2%;top:30%;background:linear-gradient(#fff9a0,#ffae55);width:8%;aspect-ratio:1;border-radius:50%;z-index:-2;box-shadow:0 0 60px #ffe474}nav{position:absolute;top:10%;width:89%;flex-wrap:nowrap;align-items:stretch;background:linear-gradient(transparent 40%,#464458 40% 54%,transparent 54%);justify-content:center}nav button{width:min(90%,460px);padding:1.3% 1%;background:#006040;border:4px solid white;box-shadow:0 0 0 4px #075636,0 8px 0 #18343a70;font-size:clamp(15px,2.5vw,29px);line-height:1.2;margin:0 1%}b{display:block;font-size:1.5em}#board,article{background:#fff9e8;color:#172344;border-radius:12px;padding:clamp(16px,3vw,36px);max-width:680px;margin:20px auto}#board{width:92%;border:7px solid #27304b;box-shadow:0 8px #141a34;position:relative}#board:after{content:"";position:absolute;top:100%;left:15%;width:70%;height:500px;border-inline:14px solid #393348;z-index:-1}h2{margin:0;line-height:1.2}#board button,#skip{background:#96354b}#board small{color:#833148}#scene:has(#board:not([hidden])){aspect-ratio:auto;min-height:clamp(380px,52vw,600px)}[hidden]{display:none!important}footer{margin-bottom:14px}#status{flex:1;min-width:160px}
+*{box-sizing:border-box}body{margin:0;background:#131631;color:#fff;font:1rem/1.5 system-ui}main{max-width:1100px;margin:auto;padding:2%}header,footer,#launch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{margin:0;font-size:clamp(1.3125rem,4vw,2.25rem);letter-spacing:-.04em;font-style:italic}small{color:#ffd188;letter-spacing:.16em;font-weight:800}button{cursor:pointer;color:white;font:inherit;font-weight:700;background:#30375b;border:1px solid #8189aa;border-radius:10px;min-height:46px;padding:8px 14px}button:focus-visible{outline:4px solid #ffcc46;outline-offset:3px}button:hover{filter:brightness(1.22)}#scene{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;margin:18px 0;background:linear-gradient(#ec769c,#ffb274 36%,#ffdfa2 49%,#53c9cf 50%);aspect-ratio:1.76;min-height:350px;display:grid;place-items:center}canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}#sun{position:absolute;left:2%;top:30%;background:linear-gradient(#fff9a0,#ffae55);width:8%;aspect-ratio:1;border-radius:50%;z-index:-2;box-shadow:0 0 60px #ffe474}#launch{position:absolute;top:10%;width:89%;flex-wrap:nowrap;align-items:stretch;background:linear-gradient(transparent 40%,#464458 40% 54%,transparent 54%);justify-content:center}#launch button{width:min(90%,460px);padding:1.3% 1%;background:#006040;border:4px solid white;box-shadow:0 0 0 4px #075636,0 8px 0 #18343a70;font-size:clamp(1rem,2.5vw,1.8125rem);line-height:1.2;margin:0 1%}b{display:block;font-size:1.5em}#board,article{background:#fff9e8;color:#172344;border-radius:12px;padding:clamp(16px,3vw,36px);max-width:680px;margin:20px auto}#board{width:92%;border:7px solid #27304b;box-shadow:0 8px #141a34;position:relative}#board:after{content:"";position:absolute;top:100%;left:15%;width:70%;height:500px;border-inline:14px solid #393348;z-index:-1}h2{margin:0;line-height:1.2}#board button,#skip{background:#96354b}#board small{color:#833148}#scene.reading{aspect-ratio:auto;min-height:clamp(380px,52vw,600px)}[hidden]{display:none!important}footer{margin-bottom:14px}#status{flex:1;min-width:160px}
 #finish{padding:22px;background:#26294b;border-radius:16px;border-top:4px solid #ffc27e}#finish h2{margin-top:8px}summary{cursor:pointer;font-weight:bold;padding:14px 0}details{border-top:1px solid #747995}#sun{top:33%}
 #roadSign{position:absolute;transform:translate(-50%,-50%);background:#fff5d8;color:#172344;border:5px solid #252541;box-shadow:0 5px #161936;padding:0 0 10px;line-height:1.15;overflow:hidden}
 #roadSign:is(:hover,:focus-visible){outline:5px solid #ffdc54;outline-offset:2px;filter:none}
 #roadSign small{display:block;background:#9c3044;color:white;padding:6px;font-size:.78rem}
-#roadSign strong{display:block;font-size:clamp(18px,2.55vw,32px);padding:10px 4px;overflow-wrap:anywhere}
+#roadSign strong{display:block;font-size:clamp(1.125rem,2.55vw,2rem);padding:10px 4px;overflow-wrap:anywhere}
 #roadSign.seen small,#next{background:#00634d}
 #board #back{background:#233654}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
-#scene:has(#board:not([hidden])){min-height:clamp(380px,54vw,600px)}
+#scene.reading{min-height:clamp(380px,54vw,600px)}
 #scene{width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}#roadSign{text-align:center;cursor:pointer}
 #roadSign .choices{display:flex;justify-content:center;gap:6px;padding:0 8px}
 #roadSign button{font-size:.9rem;line-height:1.2;padding:6px 10px;border:0;border-radius:22px;min-width:0;overflow-wrap:anywhere}
@@ -20,11 +20,11 @@
 #replay{margin-top:20px;background:#ffcb76;color:#182038}
 .content-list li{margin-bottom:.5em}
 #board,article{overflow-wrap:anywhere;line-height:1.6}
-#scene:has(#board:not([hidden])){height:auto;overflow:visible}
+#scene.reading{height:auto;overflow:visible}
 #board:after{height:22px}
 #scene canvas{border-radius:18px}
 #sun{transform:translate(-50%,-50%)}
-#scene:has(#board:not([hidden])) canvas{max-height:750px;top:0}
+#scene.reading canvas{max-height:750px;top:0}
 #routeOrder{display:flex;flex-wrap:wrap;gap:.4rem 2.3rem;padding-left:1.5rem;margin:.85rem 0}#routeOrder li::marker{color:#ffd188;font-weight:bold}
 html,body{width:100%;min-width:0;margin:0;padding:0;text-size-adjust:100%;-webkit-text-size-adjust:100%}
 main{box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;overflow-wrap:anywhere}
@@ -46,7 +46,7 @@ main header>div,#status{min-width:0}
  #board .actions button,footer #status,footer #skip{flex:1 1 100%}
  footer #pause{flex:1 1 100%}
  #scene{min-height:320px}
- #scene:has(#board:not([hidden])){min-height:0;aspect-ratio:auto}
+ #scene.reading{min-height:0;aspect-ratio:auto}
  #roadSign{max-width:calc(100% - 20px)}
  #roadSign small{letter-spacing:.06em}
  #begin{padding:10px 4px}
@@ -57,10 +57,35 @@ main header>div,#status{min-width:0}
  #scene{min-height:370px}
  #intro,#finish,article,#board{padding:10px}
 }
+
+.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#settings{display:flex;gap:.65rem;align-items:center;min-height:48px;width:fit-content;cursor:pointer;font-weight:600;margin-top:.5rem}
+#still{width:1.35rem;height:1.35rem;flex:none;accent-color:#e7a614}
+#slow{padding:.8rem;border:2px solid #ffd188;border-radius:.6rem}
+#slow button{margin:.4rem}
+#scene{min-height:max(350px,var(--fit,0px))}
+#scene.reading{min-height:0;aspect-ratio:auto;overflow:visible}
+#roadSign{overflow:visible}
+#roadSign small{border-radius:5px 5px 0 0}
+#roadSign .choices{padding-inline:11px;gap:14px}
+#roadSign button{font-size:1rem}
+#board .actions{gap:1rem}
+summary{padding-inline:.4rem}
+#status{line-height:1.6}
+main :is(button,summary,input,h2){scroll-margin-block:14px}
+main :is(button,summary,input):focus-visible,main h2[tabindex]:focus,#roadSign button:focus-visible,#begin:focus-visible{
+ outline:3px solid #071328;outline-offset:3px;box-shadow:0 0 0 3px white,0 0 0 7px white}
+@media(forced-colors:active){
+ main :is(button,summary,input):focus-visible,main h2[tabindex]:focus,#roadSign button:focus-visible,#begin:focus-visible{outline:3px solid Highlight;outline-offset:3px;box-shadow:none}
+ #roadSign,#board,#intro,#finish,#launch button,button{border:2px solid ButtonText}
+ #roadSign,#board,#launch button{background:Canvas;color:CanvasText}
+ #scene canvas{forced-color-adjust:none}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
-<main><header><div><small>CIT 155 &nbsp; / &nbsp; MODULE 10</small><h1>Integrating Audio and Video</h1></div><button id="toggle" hidden>Text only</button></header>
-<section id="drive" hidden><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Text only</strong> at any time.</p></section><div id="scene"><div id="sun"></div><nav aria-label="Start route"><button id="begin">Start driving<br>Module Overview ↓</button></nav><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><div class="choices"><button id="read" aria-controls="board" aria-describedby="stopTitle"><span>Click to read</span></button><button id="next" hidden>Continue Driving</button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1">Module Overview</h2><div id="copy"></div><div class="actions"><button id="back">Return to car</button><button id="go">Continue driving</button></div></div></div>
-<footer><span role="status" id="status"></span><button id="pause" hidden>Pause</button><button id="skip" hidden>Go straight to first sign</button></footer><section id="finish" hidden><small>ROUTE 155 &nbsp; / &nbsp; END OF THE ROAD</small><h2 id="endtitle" tabindex="-1">Sunset Overlook</h2><p>You’ve visited all four stops. Return to Blackboard to begin the module activities, or review any stop below.</p></section></section>
+<main><header><div><small>CIT 155 &nbsp; / &nbsp; MODULE 10</small><h1>Integrating Audio and Video</h1></div><button id="toggle" hidden>Switch to Text-Only Version</button></header><div role="status" aria-atomic="true" class="sr" id="notice"></div>
+<section id="drive" hidden><label id="settings"><input type="checkbox" id="still">Skip driving animations</label><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Switch to Text-Only Version</strong> at any time.</p></section><div id="scene"><div id="sun"></div><div id="launch"><button id="begin">Start Driving<br>Module Overview</button></div><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><span class="sr" id="hint"></span><div class="choices"><button id="read" aria-controls="board" aria-describedby="hint"><span>Read Module Overview</span></button><button id="next" hidden>Continue Driving</button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1">Module Overview</h2><div id="copy"></div><div class="actions"><button id="back">Close Reading and Return to Car</button><button id="go">Continue driving</button></div></div></div>
+<footer><span id="status"></span><button id="pause" hidden>Pause</button><button id="skip" hidden>Go straight to first sign</button></footer><div id="slow" hidden>The drive may be running slowly. You can keep driving or skip animations for the rest of this visit. <button id="simplify">Skip animations</button><button id="dismiss">Keep driving</button></div><section id="finish" hidden><small>ROUTE 155 &nbsp; / &nbsp; END OF THE ROAD</small><h2 id="endtitle" tabindex="-1">Sunset Overlook</h2><p>You’ve visited all four stops. Return to Blackboard to begin the module activities, or review any stop below.</p></section></section>
 <div id="reading">
 <article><h2>Module Overview</h2><div>
 <p>A website provides several creative opportunities to capture the attention of your audience. Many websites use multimedia (digital media such as audio, video, and animation) to enrich the user experience and provide interactivity. For example, websites include videos to share news updates, promote products and services, or demonstrate how to use a product. Videos add visual appeal and can pack a huge amount of information into a few seconds. According to a recent study by Forrester Research, consumers prefer videos to text, find them more memorable, and stay on websites that include videos longer than websites that do not.</p>
@@ -128,7 +153,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 
 </script>
 <script>
-const $=s=>document.querySelector(s), el=id=>$('#'+id), cards=[...document.querySelectorAll('article')], scene=el('scene'), board=el('board'), signs=$('nav'), drive=el('drive'), toggle=el('toggle');
+const $=s=>document.querySelector(s), el=id=>$('#'+id), cards=[...document.querySelectorAll('article')], scene=el('scene'), board=el('board'), signs=el('launch'), drive=el('drive'), toggle=el('toggle');
 // Some LMS hosts expose only part of a wider embedded document.
 // Observe the full-width body so changing the content width does not feed back.
 if(window.self!==window.top && 'IntersectionObserver' in window){
@@ -148,7 +173,7 @@ if(window.self!==window.top && 'IntersectionObserver' in window){
 }
 function start(){
 const T=THREE, world=new T.Scene(), cam=new T.PerspectiveCamera(54,1,.1,250), renderer=new T.WebGLRenderer({alpha:true,antialias:true});
-scene.prepend(renderer.domElement);world.fog=new T.FogExp2(0xffb292,.012);
+renderer.domElement.setAttribute('aria-hidden','true');scene.prepend(renderer.domElement);world.fog=new T.FogExp2(0xffb292,.012);
 world.add(new T.HemisphereLight(0xfffaff,0xffc4ca,2.05));let light=new T.DirectionalLight(0xffefd4,2);light.position.set(-10,9,-7);world.add(light);
 const cube=new T.BoxGeometry(), rock=new T.DodecahedronGeometry(), mats={};
 function mesh(g,c,x,y,z,w,h,d,p=world){let m=new T.Mesh(g,mats[c]??=new T.MeshStandardMaterial({color:c,flatShading:true}));m.position.set(x,y,z);m.scale.set(w,h,d);p.add(m);return m}
@@ -555,7 +580,7 @@ const encounters=[0,.48,.65,.54]; function updateTraffic(s){
  for(let i=1;i<traffic.length;i++){
   const v=traffic[i];
   v.visible=false;
-  if(i!==index||!playing||motion.matches)continue;
+  if(i!==index||!playing||reduced())continue;
   const meet=encounters[i];
   const distance=56+112*(i-1+travel(meet))+116*(meet-t);
   if(distance<s-16)continue;
@@ -580,7 +605,7 @@ const flock=Array.from({length:5},(_,i)=>{
  return {bird,wings};
 });
 function fly(){
- const time=motion.matches?0:[0,4.6,13,21.4,29.8][index]+t*(index===0||index===4?4.6:8.4);
+ const time=reduced()?0:[0,4.6,13,21.4,29.8][index]+t*(index===0||index===4?4.6:8.4);
  flock.forEach(({bird,wings},i)=>{
   const period=14+i*1.5, offset=[.24,.31,.38,.73,.8][i];
   const u=index===4 ? ((29.8/period+offset)%1)*1.24-.62 + 4.6*t*1.24/period + (1.08-i*.03)*t*t : ((time/period+offset)%1)*1.24-.62;
@@ -593,6 +618,34 @@ function fly(){
  });
 }
 let viewed=false;
+const still=el('still'),notice=el('notice');
+let opted=false;
+try{opted=sessionStorage.getItem('cit155-skip-motion')==='yes'}catch{}
+const reduced=()=>motion.matches||opted;
+function say(text){notice.textContent=text}
+function syncMotion(){
+ still.checked=reduced();still.disabled=motion.matches;
+ if(reduced()){
+  el('slow').hidden=true;
+  for(const n of [board,sign])for(const a of n.getAnimations())a.cancel();
+  if(playing)arrive(false);
+ }
+}
+function preference(value){
+ opted=value;
+ try{sessionStorage.setItem('cit155-skip-motion',value?'yes':'no')}catch{}
+ syncMotion();
+}
+still.onchange=()=>preference(still.checked);
+motion.addEventListener('change',syncMotion);syncMotion();
+function reveal(node){
+ node.focus({preventScroll:true});
+ node.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+}
+let slowFrames=0,offered=false;
+el('simplify').onclick=()=>{preference(true);reveal(index===4?el('endtitle'):el('read'))};
+el('dismiss').onclick=()=>{el('slow').hidden=true;reveal(playing?el('pause'):index===4?el('endtitle'):el('read'))};
+
 // Project a distant sun by direction only. Translation along the highway has no parallax.
 // Distant wisps turn with the horizon and respect the paused camera.
 const skyLayer=document.createElement('canvas');skyLayer.width=1600;skyLayer.height=320;
@@ -613,7 +666,7 @@ let w=scene.clientWidth,h=Math.min(750,scene.clientHeight);renderer.setSize(w,h,
 let stops=[0,56,168,280,392,448],s=stops[index]+(stops[index+1]-stops[index])*travel(t),x=path(s)+1.9;
 for(const pool of detailPools)pool.visible=Math.abs(pool.boundingSphere.center.z+s)<104;
 const daylight=s/448;
-water.uniforms.clock.value=motion.matches?0:s*.061;
+water.uniforms.clock.value=reduced()?0:s*.061;
 hull.rotation.z=.028*Math.cos(s*Math.PI/56)*Math.sin(Math.PI*t);
 for(const beam of beams){beam.material.opacity=.34*smooth((daylight-.42)*3)}
 const skyHue=249+49*daylight;
@@ -640,39 +693,46 @@ faces.forEach((parts,i)=>parts.forEach(m=>m.visible=i!==index||t<1));
 fly();renderer.render(world,cam);
 if(!sign.hidden){
 const point=faces[index][1].position.clone().project(cam);
-const width=Math.min(w-28,Math.max(viewed?370:265,h*.61));
+const width=Math.min(w-28,Math.max(viewed?390:305,Math.min(470,h*.61)));
 sign.style.width=width+'px';
 sign.style.left=Math.max(width/2+14,Math.min(w-width/2-14,(1+point.x)*w/2))+'px';
-sign.style.top=Math.max(sign.offsetHeight/2+14,(1-point.y)*h/2)+'px';
+const half=sign.offsetHeight/2+16;
+scene.style.setProperty('--fit',Math.ceil(2*half)+'px');
+sign.style.top=Math.max(half,Math.min(scene.clientHeight-half,(1-point.y)*h/2))+'px';
 }}
 function controls(){
 el("intro").hidden=playing||t!==0;signs.hidden=playing||t!==0;
 sign.hidden=playing||t!==1||index===4||!board.hidden;
+scene.classList.toggle('reading',!board.hidden);
+if(sign.hidden)scene.style.removeProperty('--fit');
 next.hidden=sign.hidden||!viewed;
 el('pause').hidden=!playing;
 const destination=playing?index:t===0?0:index+1;
 el('skip').hidden=destination>4||(!playing&&t===1&&!viewed);
 el('skip').textContent=destination===4?'Go straight to Sunset Overlook':destination===0?'Go straight to first sign':'Go straight to next sign';
 el('pause').textContent=paused?'Resume':'Pause';
-el('status').textContent=playing?(paused?'Paused · ':'Driving to ')+title(index):t===0?'Four stops along the coast':index===4?'Sunset Overlook':'Stop '+(index+1)+' of 4 · '+title(index)+(viewed?'':' · Select the billboard to read.')}
+el('status').textContent=playing?(paused?'Paused · ':'Driving to ')+title(index):t===0?'Four stops along the coast':index===4?'Sunset Overlook':'Stop '+(index+1)+' of 4 · '+title(index)+(viewed?'':' · Open this section to unlock the next stop.')}
 function expand(node,from){
-if(motion.matches||scene.clientWidth<630)return;
+if(reduced()||scene.clientWidth<630)return;
 const r=node.getBoundingClientRect();
 const dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2;
 const base=node===sign?'translate(-50%,-50%) ':'';
 node.animate([{transform:base+'translate('+dx+'px,'+dy+'px) scale('+from.width/r.width+','+from.height/r.height+')'},{transform:base+'scale(1)'}],{duration:300,easing:'ease-out'})}
-function parked(){
+function parked(move=true){
 board.hidden=true;
 sign.classList.toggle('seen',viewed);
 $('#roadSign small').textContent='ROUTE 155 · STOP 0'+(index+1)+(viewed?' · VIEWED':'');
 $('#roadSign strong').textContent=title(index);
-$('#roadSign span').textContent=viewed?'Read Again':'Click to read';
-controls();draw();el('read').focus()}
-function arrive(){
+$('#roadSign span').textContent=viewed?'Read Again':'Read '+title(index);
+el('hint').textContent=viewed?title(index):'Stop '+(index+1)+' of 4. Open this section to continue.';
+controls();draw();if(move)reveal(el('read'));else say(el('status').textContent)}
+function arrive(requested=false){
+const move=requested||(document.hasFocus()&&[el('pause'),el('skip'),document.body].includes(document.activeElement));
+
 cancelAnimationFrame(frame);playing=false;paused=false;t=1;if(index===4){
-controls();draw();el('finish').hidden=false;el('status').textContent='Parked at Sunset Overlook · 4 of 4 stops visited';el('endtitle').focus({preventScroll:true});scene.scrollIntoView({block:'nearest'});return}
+controls();draw();el('finish').hidden=false;el('status').textContent='Parked at Sunset Overlook · 4 of 4 stops visited';if(move)reveal(el('endtitle'));else say(el('status').textContent);return}
 next.textContent=index===3?'Drive to Sunset Overlook':'Continue Driving';
-parked()}
+parked(move)}
 sign.onclick=e=>{if(e.target.closest("#next"))return;
 if(sign.hidden)return;
 const rect=sign.getBoundingClientRect();
@@ -680,26 +740,34 @@ viewed=true;board.hidden=false;
 el('place').textContent='ROUTE 155 / STOP '+(index+1)+' OF 4';
 $('#board h2').textContent=title(index);el('copy').replaceChildren(cards[index].lastElementChild.cloneNode(true));
 el('go').textContent=index===3?'Drive to Sunset Overlook':'Continue driving';
-controls();draw();$('#board h2').focus();expand(board,rect)}
-el('back').onclick=()=>{const rect=board.getBoundingClientRect();parked();expand(sign,rect);next.focus()};
+controls();draw();reveal($('#board h2'));expand(board,rect)}
+el('back').onclick=()=>{const rect=board.getBoundingClientRect();parked();expand(sign,rect)};
 board.addEventListener('keydown',e=>{if(e.key==='Escape')el('back').click()});
-function tick(now){t+=Math.min(100,now-last)/(index===0||index===4?4600:8400);last=now;if(t>=1)return arrive();draw();frame=requestAnimationFrame(tick)}
-function pause(){paused=!paused;cancelAnimationFrame(frame);controls();draw();if(!paused){last=performance.now();frame=requestAnimationFrame(tick)}}
+function tick(now){
+ if(!offered&&now-last>65)slowFrames++;else slowFrames=0;
+ if(!offered&&slowFrames>=14){
+  offered=true;el('slow').hidden=false;
+  say('The drive may be running slowly. Skip animations is available below the driving controls.');
+ }
+ t+=Math.min(100,now-last)/(index===0||index===4?4600:8400);last=now;if(t>=1)return arrive();draw();frame=requestAnimationFrame(tick)}
+function pause(){slowFrames=0;paused=!paused;cancelAnimationFrame(frame);controls();draw();if(!paused){last=performance.now();frame=requestAnimationFrame(tick)}}
 function depart(i){
 index=i;if(i>0&&i<4)encounters[i]=.41+Math.random()*.25;viewed=false;t=0;board.hidden=true;
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return arrive();
-playing=true;paused=true;pause();el('pause').focus({preventScroll:true});scene.scrollIntoView({block:'nearest'})}
+if(reduced())return arrive(true);
+playing=true;paused=true;pause();scene.scrollIntoView({block:'nearest'});reveal(el('pause'));say('Driving to '+title(index))}
 el('begin').onclick=()=>depart(0);el('pause').onclick=pause;el('skip').onclick=()=>{
  if(el('skip').hidden)return;
  if(!playing){
   if(t===1){if(!viewed||index>=4)return;index++}
   viewed=false;board.hidden=true;
  }
- arrive();
+ arrive(true);
 };
 next.onclick=el('go').onclick=()=>{if(viewed&&!playing&&index<4)depart(index+1)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing&&!paused)pause()});
-toggle.onclick=()=>{if(playing&&!paused)pause();drive.hidden=!drive.hidden;el('reading').hidden=!drive.hidden;toggle.textContent=drive.hidden?'Show drive':'Text only';if(!drive.hidden)draw()};
+toggle.onclick=()=>{if(playing&&!paused)pause();drive.hidden=!drive.hidden;el('reading').hidden=!drive.hidden;toggle.textContent=drive.hidden?'Switch to Interactive Drive':'Switch to Text-Only Version';
+if(!drive.hidden)draw();
+say(drive.hidden?'Text-only version displayed. All four sections are below.':'Interactive drive displayed. '+el('status').textContent)};
 for(const card of cards){
 const item=document.createElement('li');item.textContent=card.firstElementChild.textContent;el('routeOrder').append(item);
 const d=document.createElement('details'),summary=document.createElement('summary');
@@ -711,6 +779,6 @@ replay.onclick=()=>{
  document.querySelectorAll('#finish details').forEach(d=>d.open=false);
  scene.scrollIntoView({block:'nearest'});depart(0);
 };
-drive.hidden=false;labels.forEach((label,i)=>label(title(i)));controls();draw();toggle.hidden=false;el('reading').hidden=true;new ResizeObserver(()=>{if(!drive.hidden)draw()}).observe(scene)}
+drive.hidden=false;labels.forEach((label,i)=>label(title(i)));controls();draw();toggle.hidden=false;el('reading').hidden=true;const layout=new ResizeObserver(()=>{if(!drive.hidden)draw()});layout.observe(scene);layout.observe(sign);layout.observe(signs)}
 try{start()}catch(error){console.error(error);drive.hidden=true;el('reading').hidden=false}
 </script></html>
