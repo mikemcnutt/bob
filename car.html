@@ -25,9 +25,41 @@
 #scene canvas{border-radius:18px}
 #sun{transform:translate(-50%,-50%)}
 #scene:has(#board:not([hidden])) canvas{max-height:750px;top:0}
-#routeOrder{display:flex;flex-wrap:wrap;gap:.4rem 2.3rem;padding-left:1.5rem;margin:.85rem 0}#routeOrder li::marker{color:#ffd188;font-weight:bold}</style>
+#routeOrder{display:flex;flex-wrap:wrap;gap:.4rem 2.3rem;padding-left:1.5rem;margin:.85rem 0}#routeOrder li::marker{color:#ffd188;font-weight:bold}
+html,body{width:100%;min-width:0;margin:0;padding:0;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+main{box-sizing:border-box;width:100%;min-width:0;container-type:inline-size;overflow-wrap:anywhere}
+main *{min-inline-size:0}
+main button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main header>div,#status{min-width:0}
+#routeOrder{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#routeOrder li{white-space:normal}
+#scene{contain:inline-size}
+#scene canvas{max-width:100%}
+#copy ul,article ul,details ul{padding-inline-start:1.25em}
+@container (max-width: 630px){
+ #routeOrder{display:block;padding-left:1.55rem}
+ #routeOrder li+li{margin-top:.42rem}
+ #intro,#finish,article{padding:14px}
+ #intro h2,#finish h2,article h2,#board h2{font-size:1.3rem}
+ header{align-items:flex-start}
+ #board{width:97%;padding:14px;border-width:4px}
+ #board .actions button,footer #status,footer #skip{flex:1 1 100%}
+ footer #pause{flex:1 1 100%}
+ #scene{min-height:320px}
+ #scene:has(#board:not([hidden])){min-height:0;aspect-ratio:auto}
+ #roadSign{max-width:calc(100% - 20px)}
+ #roadSign small{letter-spacing:.06em}
+ #begin{padding:10px 4px}
+}
+@container (max-width: 280px){
+ #roadSign .choices{flex-direction:column}
+ #roadSign strong{font-size:1rem}
+ #scene{min-height:370px}
+ #intro,#finish,article,#board{padding:10px}
+}
+</style>
 <main><header><div><small>CIT 155 &nbsp; / &nbsp; MODULE 10</small><h1>Integrating Audio and Video</h1></div><button id="toggle" hidden>Text only</button></header>
-<section id="drive" hidden><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Text only</strong> at any time.</p></section><div id="scene"><div id="sun"></div><nav aria-label="Start route"><button id="begin">Start driving<br>Module Overview ↓</button></nav><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><div class="choices"><button id="read" aria-controls="board" aria-describedby="stopTitle"><span></span></button><button id="next" hidden></button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1"></h2><div id="copy"></div><div class="actions"><button id="back">Return to car</button><button id="go">Continue driving</button></div></div></div>
+<section id="drive" hidden><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Text only</strong> at any time.</p></section><div id="scene"><div id="sun"></div><nav aria-label="Start route"><button id="begin">Start driving<br>Module Overview ↓</button></nav><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><div class="choices"><button id="read" aria-controls="board" aria-describedby="stopTitle"><span>Click to read</span></button><button id="next" hidden>Continue Driving</button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1">Module Overview</h2><div id="copy"></div><div class="actions"><button id="back">Return to car</button><button id="go">Continue driving</button></div></div></div>
 <footer><span role="status" id="status"></span><button id="pause" hidden>Pause</button><button id="skip" hidden>Go straight to first sign</button></footer><section id="finish" hidden><small>ROUTE 155 &nbsp; / &nbsp; END OF THE ROAD</small><h2 id="endtitle" tabindex="-1">Sunset Overlook</h2><p>You’ve visited all four stops. Return to Blackboard to begin the module activities, or review any stop below.</p></section></section>
 <div id="reading">
 <article><h2>Module Overview</h2><div>
@@ -97,6 +129,23 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 </script>
 <script>
 const $=s=>document.querySelector(s), el=id=>$('#'+id), cards=[...document.querySelectorAll('article')], scene=el('scene'), board=el('board'), signs=$('nav'), drive=el('drive'), toggle=el('toggle');
+// Some LMS hosts expose only part of a wider embedded document.
+// Observe the full-width body so changing the content width does not feed back.
+if(window.self!==window.top && 'IntersectionObserver' in window){
+ const root=document.querySelector('main');
+ const fit=entry=>{
+  const r=entry.intersectionRect,b=entry.boundingClientRect;
+  if(!entry.isIntersecting||r.width<140||r.height<1)return;
+  const cropped=r.width+2<b.width;
+  root.style.width=cropped?Math.floor(r.width)+'px':'';
+  root.style.marginInlineStart=cropped?Math.max(0,r.left-b.left)+'px':'';
+ };
+ const view=new IntersectionObserver(entries=>fit(entries[entries.length-1]),{threshold:Array.from({length:101},(_,i)=>i/100)});
+ view.observe(document.body);
+ const refresh=()=>{view.unobserve(document.body);view.observe(document.body)};
+ window.addEventListener('resize',refresh);
+ window.addEventListener('pageshow',refresh);
+}
 function start(){
 const T=THREE, world=new T.Scene(), cam=new T.PerspectiveCamera(54,1,.1,250), renderer=new T.WebGLRenderer({alpha:true,antialias:true});
 scene.prepend(renderer.domElement);world.fog=new T.FogExp2(0xffb292,.012);
@@ -116,10 +165,17 @@ void main(){
  vec3 d=normalize(pos-cameraPosition);
  vec2 st=pos.xz*vec2(.72,3.6);st.x+=sin(st.y*.83+clock)*.55;
  float n=hash(floor(st));float r=sin(n*14.+clock*.9);
+ float swells=sin(pos.z*2.7+sin(pos.x*.9+clock*.33)*1.4+clock*.62);
+ float detail=sin(pos.z*7.2+pos.x*.64+swells*2.-clock*.48);
+ float crest=smoothstep(1.48,1.98,swells+detail);
+ float nearWater=1.-smoothstep(22.,85.,length(cameraPosition-pos));
  float f=smoothstep(0.,.225,-d.y);
  vec3 col=mix(vec3(.27,.46,.68),vec3(.025,.79,.77),f);
- col+=.092*r+.055*n;
- float band=exp(-abs(d.x-d.z*.36)*14.);
+ col+=.06*r+.04*n+.04*swells;
+ col+=nearWater*crest*vec3(.21,.23,.21);
+ float rim=abs(length((pos.xz-vec2(-29.,-256.))*vec2(.9,1.))-8.+.48*swells+.28*detail);
+ col=mix(col,vec3(.88,.96,1.),(1.-smoothstep(.1,.88,rim))*.77);
+ float band=exp(-abs(d.x-d.z*.36+.014*swells+.018*detail)*14.);
  col=mix(col,vec3(1.,.75,.48),band*.78);
  float glitter=sin(dot(floor(pos.xz*vec2(2.,14.)),vec2(58.4,7.22))+clock);
  col+=vec3(1.,.78,.39)*(smoothstep(.64,.96,r)*1.2+smoothstep(.74,1.,glitter)*1.45)*band;
@@ -216,7 +272,15 @@ let dx=path(s+6)-path(s);box(0xbcc4d2,x+dx/2,.68,-s-3,.2,.24,Math.hypot(dx,6)+.0
 if(s%36===0&&s>0){
  palm(x-.55,s,6+rand()*2);
 }
-scatter(cube,0xffb740,x,.705,-s,.17,.13,.26);
+scatter(cube,0xffb740,x+.105,.705,-s,.065,.13,.26);
+scatter(cube,0xebe2ce,x+dx/2,.81,-s-3,.21,.035,Math.hypot(dx,6),0,-Math.atan2(dx,6));
+scatter(cube,0x6e6268,x+dx/2,.605,-s-3,.215,.04,Math.hypot(dx,6),0,-Math.atan2(dx,6));
+scatter(cube,0xffcc43,path(s+4.5),.043,-s-4.5,.135,.045,.16);
+for(let j=0;j<4;j++){
+ const q=s+j*1.5,px=path(q)-5.76;
+ scatter(spike,0x88953a,px,.08,-q,.13,.42,.19,0,0,.22);
+ scatter(bead,j%2?0xffcc35:0xfff7df,px,.28,-q,.096,.087,.11);
+}
 scatter(cube,0x575064,x+dx/2,.43,-s-3,.115,.08,Math.hypot(dx,6),0,-Math.atan2(dx,6));
 }}
 // A reusable stretch of painted pavement with palm and guardrail shade.
@@ -265,6 +329,10 @@ let ctx=surface.getContext('2d'),map=new T.CanvasTexture(surface);map.colorSpace
 let panel=new T.Mesh(new T.PlaneGeometry(14.4,6),new T.MeshBasicMaterial({map}));panel.position.set(x,5.6,z+.38);world.add(panel);
 labels.push(name=>{ctx.fillStyle='#fff3cd';ctx.fillRect(0,0,1024,420);for(let row=0;row<8;row++){
  ctx.fillStyle=row%2?'#efc07833':'#f3ab4733';ctx.fillRect(0,row*53,1024,52)}
+for(let j=0;j<65;j++){ctx.fillStyle='#84432112';ctx.fillRect((j*263)%1024,(j*91)%420,46+(j*23)%192,2)}
+for(const px of [25,999])for(const py of [70,394]){
+ ctx.fillStyle='#875431';ctx.beginPath();ctx.arc(px,py,7,0,Math.PI*2);ctx.fill()
+}
 ctx.fillStyle='#983344';ctx.textAlign='center';ctx.font='bold 42px sans-serif';ctx.fillText('R O U T E   1 5 5',512,170);ctx.fillStyle='#191934';ctx.font='bold 96px sans-serif';ctx.fillText(name,512,285,935);map.needsUpdate=true});
 faces.push([base,panel,box(0xb67a45,x,8,z+.4,14.4,.65,.12)]);
 }
@@ -282,7 +350,11 @@ for(const s of [14,88,145,202,255,313,367,425]){
  box(0x626277,x,1.28,-s,.12,2.55,.12);
  artwork(world,x,2.65,-s,1.85,2,(c,h)=>{
  c.beginPath();c.moveTo(20,22);c.lineTo(492,22);c.lineTo(492,305);c.quadraticCurveTo(486,465,256,534);c.quadraticCurveTo(26,465,20,305);c.closePath();
- c.fillStyle='#132743';c.fill();c.lineWidth=14;c.strokeStyle='white';c.stroke();
+ const signPaint=c.createLinearGradient(0,0,0,h);
+ signPaint.addColorStop(0,'#243b59');signPaint.addColorStop(1,'#0b192e');c.fillStyle=signPaint;c.fill();
+ c.lineWidth=22;c.strokeStyle='#614637';c.stroke();c.lineWidth=12;c.strokeStyle='#ffe3ab';c.stroke();
+ c.fillStyle='#ffe4ad';c.fillRect(48,194,416,7);
+ for(const x of [57,455]){c.beginPath();c.arc(x,62,8,0,Math.PI*2);c.fill()}
  c.fillStyle='#ffc466';c.font='bold 100px sans-serif';c.fillText('ROUTE',256,124);
  c.fillStyle='white';c.font='bold 222px sans-serif';c.fillText('155',256,320);
  }).rotation.y=-.28;
@@ -370,6 +442,55 @@ const lightCanvas=document.createElement('canvas');lightCanvas.width=lightCanvas
 const lc=lightCanvas.getContext('2d'),lg=lc.createRadialGradient(64,64,0,64,64,64);
 lg.addColorStop(0,'#ffde94');lg.addColorStop(1,'#ffde9400');lc.fillStyle=lg;lc.fillRect(0,0,128,128);
 const glow=new T.CanvasTexture(lightCanvas);
+// A single headland on the drive toward Module Activities.
+const point=new T.Group();point.position.set(-29,0,-256);point.scale.y=.76;world.add(point);
+function taper(rt,rb,h,y,color){
+ return mesh(new T.CylinderGeometry(rt,rb,h,12),color,0,y,0,1,1,1,point)
+}
+stone(0x6d5363,0,-1.5,0,10.4,5.1,9.5,point);
+stone(0x848b40,0,2.31,0,6.4,1.55,5.6,point);
+for(let i=0;i<19;i++){
+ const a=i*2.4;
+ stone([0x685264,0x99736f,0x735965][i%3],7.1*Math.cos(a),-.68,6.5*Math.sin(a),1.92,1.7+.9*Math.cos(i*2),1.87,point);
+}
+taper(2.1,2.45,1,3.65,0x443340);
+for(let j=0;j<3;j++)taper(1.82-j*.24,2.06-j*.24,3.3,5.8+j*3.3,j===1?0xc43226:0xfff3d6);
+taper(1.94,1.48,.6,14.25,0x372c42);
+const lantern=taper(1.1,1.1,1.85,15.42,0xffda77);lantern.material=new T.MeshBasicMaterial({color:0xffefb2});
+taper(.08,1.68,1.3,16.98,0x9d3024);
+taper(.045,.085,1.1,18,0x242133);
+for(let j=0;j<10;j++){
+ const a=j*Math.PI/5;
+ box(0x30293a,Math.cos(a)*1.12,15.44,Math.sin(a)*1.12,.105,2,.105,point);
+ box(0x402d31,Math.cos(a)*1.84,14.91,Math.sin(a)*1.84,.075,.84,.075,point);
+}
+mesh(new T.TorusGeometry(1.84,.059,4,16),0x3b3044,0,15.32,0,1,1,1,point).rotation.x=Math.PI/2;
+for(let j=0;j<3;j++)box(0x342b3b,0,5.2+j*3.3,1.98-j*.24,.53,1,.15,point);
+const beacon=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xffce76,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
+beacon.position.set(1.05,15.5,1.05);beacon.scale.set(5.7,5.7,1);point.add(beacon);
+// Lens reflections and running lights.
+const tailGlow=[];
+for(const k of [-1,1]){
+ const halo=new T.Sprite(new T.SpriteMaterial({map:glow,color:0xff2311,depthWrite:false,blending:T.AdditiveBlending}));
+ halo.position.set(.798*k,.97,2.165);halo.scale.set(1.04,.46,1);tailGlow.push(halo);car.add(halo);
+ for(let j=0;j<3;j++){
+ const line=part(0xf93031,k*(.61+.18*j),1.01,2.14,.14,.018,.009);
+ line.material=new T.MeshBasicMaterial({color:0xff8061});line.rotation.z=k*.096;
+ }
+ part(0x463633,k*1.36,1.31,-.665,.33,.17,.051);
+ const mirror=part(0x8b9dd1,k*1.36,1.32,-.628,.255,.115,.019);
+ mirror.material=new T.MeshPhongMaterial({envMap:enamel,reflectivity:.78,color:0xffccc1});
+ part(0x181323,k*.145,.39,2.143,.14,.14,.012);
+ for(const axle of [-1.46,1.44]){
+  mesh(new T.CylinderGeometry(.29,.29,.018,16),0x584f5c,k*1.32,.42,axle,1,1,1,car).rotation.z=Math.PI/2;
+  mesh(new T.TorusGeometry(.265,.022,5,16),0xbbacaa,k*1.334,.42,axle,1,1,1,car).rotation.y=Math.PI/2;
+ }
+}
+part(0x302334,0,1.202,1.895,1.58,.024,.065);
+part(0x771825,0,1.238,1.89,1.99,.039,.11);
+const stripe=part(0xff412d,0,1.224,1.952,.62,.03,.014);
+stripe.material=new T.MeshBasicMaterial();brakes.push(stripe);
+
 const beams=[];
 
 for(let k of [-1,1]){
@@ -499,6 +620,8 @@ const skyHue=249+49*daylight;
 scene.style.background='linear-gradient(hsl('+skyHue+' 48% '+(71-13*daylight)+'%),#f597a9 19%,#ffbb78 35%,#ffe3a7 42%,#e7988f 47%)';
 light.intensity=2.2-.95*daylight;
 light.color.setRGB(1,.93-.3*daylight,.78-.32*daylight);
+point.visible=s<270;beacon.material.opacity=smooth((s-128)/51)*.73;
+for(const halo of tailGlow)halo.material.opacity=(t>.67||paused) ? .82 : .14;
 for(const lamp of brakes)lamp.material.color.setHex(t>.67||paused?0xff4433:0x8b1227);
 updateTraffic(s);car.position.set(x,0,-s);car.rotation.y=-Math.atan((path(s+1)-path(s-1))/2);
 let pan=((index===4?0:smooth((t-.76)/.24))+(index?1-smooth(t/.22):0))*1.15;
@@ -533,7 +656,7 @@ el('skip').textContent=destination===4?'Go straight to Sunset Overlook':destinat
 el('pause').textContent=paused?'Resume':'Pause';
 el('status').textContent=playing?(paused?'Paused · ':'Driving to ')+title(index):t===0?'Four stops along the coast':index===4?'Sunset Overlook':'Stop '+(index+1)+' of 4 · '+title(index)+(viewed?'':' · Select the billboard to read.')}
 function expand(node,from){
-if(motion.matches)return;
+if(motion.matches||scene.clientWidth<630)return;
 const r=node.getBoundingClientRect();
 const dx=from.left+from.width/2-r.left-r.width/2,dy=from.top+from.height/2-r.top-r.height/2;
 const base=node===sign?'translate(-50%,-50%) ':'';
