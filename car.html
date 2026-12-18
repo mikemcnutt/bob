@@ -4,7 +4,7 @@
 #finish{padding:22px;background:#26294b;border-radius:16px;border-top:4px solid #ffc27e}#finish h2{margin-top:8px}summary{cursor:pointer;font-weight:bold;padding:14px 0}details{border-top:1px solid #747995}#sun{top:33%}
 #roadSign{position:absolute;transform:translate(-50%,-50%);background:#fff5d8;color:#172344;border:5px solid #252541;box-shadow:0 5px #161936;padding:0 0 10px;line-height:1.15;overflow:hidden}
 #roadSign:is(:hover,:focus-visible){outline:5px solid #ffdc54;outline-offset:2px;filter:none}
-#roadSign small{display:block;background:#9c3044;color:white;padding:6px;font-size:.78rem}
+#roadSign small{display:block;background:#9c3044;color:white;padding:6px;font-size:.875rem}
 #roadSign strong{display:block;font-size:clamp(1.125rem,2.55vw,2rem);padding:10px 4px;overflow-wrap:anywhere}
 #roadSign.seen small,#next{background:#00634d}
 #board #back{background:#233654}
@@ -67,7 +67,7 @@ main header>div,#status{min-width:0}
 #scene.reading{min-height:0;aspect-ratio:auto;overflow:visible}
 #roadSign{overflow:visible}
 #roadSign small{border-radius:5px 5px 0 0}
-#roadSign .choices{padding-inline:11px;gap:14px}
+#roadSign .choices{padding-inline:11px;gap:14px;flex-wrap:wrap}#roadSign .choices button{flex:1 1 9rem}
 #roadSign button{font-size:1rem}
 #board .actions{gap:1rem}
 summary{padding-inline:.4rem}
@@ -84,7 +84,7 @@ main :is(button,summary,input):focus-visible,main h2[tabindex]:focus,#roadSign b
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 </style>
 <main><header><div><small>CIT 155 &nbsp; / &nbsp; MODULE 10</small><h1>Integrating Audio and Video</h1></div><button id="toggle" hidden>Switch to Text-Only Version</button></header><div role="status" aria-atomic="true" class="sr" id="notice"></div>
-<section id="drive" hidden><label id="settings"><input type="checkbox" id="still">Skip driving animations</label><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Switch to Text-Only Version</strong> at any time.</p></section><div id="scene"><div id="sun"></div><div id="launch"><button id="begin">Start Driving<br>Module Overview</button></div><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><span class="sr" id="hint"></span><div class="choices"><button id="read" aria-controls="board" aria-describedby="hint"><span>Read Module Overview</span></button><button id="next" hidden>Continue Driving</button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1">Module Overview</h2><div id="copy"></div><div class="actions"><button id="back">Close Reading and Return to Car</button><button id="go">Continue driving</button></div></div></div>
+<section id="drive" hidden><label id="settings"><input type="checkbox" id="still">Skip driving animations</label><p id="motionNote" hidden>Your device’s reduced-motion setting is on, so driving animations are skipped automatically.</p><section id="intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Switch to Text-Only Version</strong> at any time.</p></section><div id="scene"><div id="sun"></div><div id="launch"><button id="begin">Start Driving<br>Module Overview</button></div><div id="roadSign" hidden><small></small><strong id="stopTitle"></strong><span class="sr" id="hint"></span><div class="choices"><button id="read" aria-expanded="false" aria-controls="board" aria-describedby="hint"><span id="readLabel">Read Module Overview</span></button><button id="next" hidden>Continue Driving</button></div></div><div id="board" hidden><small id="place"></small><h2 tabindex="-1">Module Overview</h2><div id="copy"></div><div class="actions"><button id="back">Close Reading and Return to Car</button><button id="go">Continue driving</button></div></div></div>
 <footer><span id="status"></span><button id="pause" hidden>Pause</button><button id="skip" hidden>Go straight to first sign</button></footer><div id="slow" hidden>The drive may be running slowly. You can keep driving or skip animations for the rest of this visit. <button id="simplify">Skip animations</button><button id="dismiss">Keep driving</button></div><section id="finish" hidden><small>ROUTE 155 &nbsp; / &nbsp; END OF THE ROAD</small><h2 id="endtitle" tabindex="-1">Sunset Overlook</h2><p>You’ve visited all four stops. Return to Blackboard to begin the module activities, or review any stop below.</p></section></section>
 <div id="reading">
 <article><h2>Module Overview</h2><div>
@@ -625,6 +625,9 @@ const reduced=()=>motion.matches||opted;
 function say(text){notice.textContent=text}
 function syncMotion(){
  still.checked=reduced();still.disabled=motion.matches;
+ el('motionNote').hidden=!motion.matches;
+ if(motion.matches)still.setAttribute('aria-describedby','motionNote');
+ else still.removeAttribute('aria-describedby');
  if(reduced()){
   el('slow').hidden=true;
   for(const n of [board,sign])for(const a of n.getAnimations())a.cancel();
@@ -704,6 +707,7 @@ function controls(){
 el("intro").hidden=playing||t!==0;signs.hidden=playing||t!==0;
 sign.hidden=playing||t!==1||index===4||!board.hidden;
 scene.classList.toggle('reading',!board.hidden);
+el('read').setAttribute('aria-expanded',String(!board.hidden));
 if(sign.hidden)scene.style.removeProperty('--fit');
 next.hidden=sign.hidden||!viewed;
 el('pause').hidden=!playing;
@@ -723,8 +727,8 @@ board.hidden=true;
 sign.classList.toggle('seen',viewed);
 $('#roadSign small').textContent='ROUTE 155 · STOP 0'+(index+1)+(viewed?' · VIEWED':'');
 $('#roadSign strong').textContent=title(index);
-$('#roadSign span').textContent=viewed?'Read Again':'Read '+title(index);
-el('hint').textContent=viewed?title(index):'Stop '+(index+1)+' of 4. Open this section to continue.';
+el('readLabel').textContent='Read '+title(index)+(viewed?' again':'');
+el('hint').textContent='Stop '+(index+1)+' of 4. '+(viewed?'Already opened. You can continue driving.':'Open this section to continue.');
 controls();draw();if(move)reveal(el('read'));else say(el('status').textContent)}
 function arrive(requested=false){
 const move=requested||(document.hasFocus()&&[el('pause'),el('skip'),document.body].includes(document.activeElement));
