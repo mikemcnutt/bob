@@ -103,7 +103,7 @@ h2{scroll-margin-top:4rem}.led{font-size:.94rem}.base{font-size:.875rem}
 .petal{pointer-events:none;background:linear-gradient(120deg,#fff6fa,#ffa9c2);width:8px;height:5px}
 .petal.front{z-index:2;width:14px;height:8px;opacity:.84}
 .unit .keys,.unit .row,.unit .base,.logo,.tag{position:relative;z-index:3}
-.unit{z-index:auto}
+.unit{z-index:1;isolation:isolate}
 .train{height:21px;display:flex;gap:2px;background:none;animation-name:rail;top:calc(58% - 20px);width:380px}
 @keyframes rail{0%,63%{transform:none}100%{transform:translateX(calc(-100vw - 390px))}}
 .train i{position:relative;flex:1;background:linear-gradient(#76777b,#f8f3e6 18%,#d1d9d9 54%,#af2325 55% 69%,#f8e6d0 70%,#888 86%,#253039 87%);border-radius:3px;box-shadow:0 2px 1px #2525308a}
