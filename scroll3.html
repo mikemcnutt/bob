@@ -34,7 +34,10 @@ h2::first-letter,h1::first-letter{color:#862013}
 .open #seal{visibility:hidden}.open .ribbon{display:none}
 .fold{display:grid;grid-template-rows:1fr;margin:0 6.5%}
 .closed .fold{grid-template-rows:0fr}
-.inner{min-height:0;overflow:clip}
+.inner{min-height:0;overflow:visible}
+.closed .inner{overflow:clip}
+@media screen and (prefers-reduced-motion:no-preference){.motion.opening .inner{animation:revealClip 1.65s linear}}
+@keyframes revealClip{from,to{overflow:clip}}
 article{padding:clamp(22px,5vw,68px) 8%;background-color:#fff4d5;box-shadow:inset 0 0 23px #9c530f99,inset 0 0 4px 2px #8a4314}
 p{margin:.75em 0}
 .deadline{border-block:1px solid #91552a;padding:.75em 0;color:#62190e}
@@ -43,6 +46,7 @@ li{margin:.6em 0}
 hr{border:0;height:4px;border-block:1px solid #9a6327;width:60%;margin:1.65em auto}
 label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;cursor:pointer;min-height:46px;border-bottom:1px dotted #976a37}
 input{width:22px;height:22px;flex:none;accent-color:#643019}
+#status,.signature{display:block;margin:.75em 0}
 #status{text-align:center;font-weight:bold}
 .done:before{content:"✓";display:block;width:60px;margin:auto;border:5px double #794209;border-radius:50%;background:radial-gradient(#ffeebb,#cd8c2a);line-height:60px;font-size:2rem}
 .signature{font:bold clamp(1.55rem,3vw,2rem)/1.45 Script,Georgia,serif;text-align:center}
@@ -316,12 +320,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <label><input type="checkbox" autocomplete="off">I’ve verified that my GitHub Pages link opens the published website.</label>
 <label><input type="checkbox" autocomplete="off">I’ve submitted all three items in Blackboard.</label>
 </div>
-<p id="status" role="status"></p>
+<output id="status" aria-live="polite" aria-atomic="true"></output>
 <hr>
 <h2>The Final Chapter</h2>
 <p>Think back to the first page you built in this course. Now look at the site you’re about to share. Somewhere along the way, you learned to spot a broken link, track down a stubborn layout problem, and see a page through a visitor’s eyes.</p>
 <p>The tools will change. Keep asking why something works, testing your ideas, and trying again. I hope you take a moment to appreciate what you’ve built.</p>
-<p class="signature">Thank you for being part of CIT 155.</p>
+<footer class="signature">Thank you for being part of CIT 155.</footer>
 <button hidden id="close" aria-controls="content">Roll Up Scroll</button>
 </article></div></div>
 <div class="bar" aria-hidden="true"><i></i><i></i></div>
