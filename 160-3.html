@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CIT 160 Module 3 | Cable Troubleshooting, Network Interfaces &amp; Switchports</title>
+
 <style>
   .cit3-module {
     --bg-1: #00051a;
@@ -897,7 +898,7 @@
 :is(#cit3-maclab,[data-part="cit3-maclab"]) details::details-content{content-visibility:visible!important;display:block!important}
 }
 
-/* --- ADA patch: accordion affordance + unclipped focus --- */
+
 :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-chevron{
   flex:0 0 auto;width:.65rem;height:.65rem;margin-right:.35rem;
   border-right:3px solid #94efff;border-bottom:3px solid #94efff;
@@ -919,11 +920,26 @@
   :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-chevron{border-color:ButtonText}
 }
 
-/* Restored live rules that shared selector lists with removed dead CSS */
+
 .cit3-command-header strong,.cit3-status-row strong{display:block;color:var(--text)}
 @container (max-width: 520px){
   .cit3-command-header,.cit3-status-row,.cit3-terminal-card,.cit3-card-list li,.cit3-project-card{border-radius:1rem}
 }
+
+.cit3-module .cit3-reader-switch{background:#a0f2ff;color:#031831;border:2px solid #a0f2ff;font:inherit;font-weight:700;border-radius:.8rem;padding:.65rem 1rem;min-height:46px;max-width:100%;cursor:pointer}
+.cit3-module .cit3-reader-switch:hover{background:white}
+.cit3-module.reading,.cit3-module.reading .cit3-nav{background:#fff!important;color:#111!important;box-shadow:none;overflow:visible}
+.cit3-module.reading .cit3-brand{color:#111!important}
+.cit3-module.reading .cit3-reader-switch{background:#102952;color:white;border-color:#102952}
+.cit3-module.reading *,.cit3-module.reading{animation:none!important;transition:none!important}
+.cit3-module.reading::before,.cit3-module.reading::after,.cit3-module.reading .cit3-brand-mark,.cit3-module.reading .cit3-nav-list,.cit3-module.reading .cit3-pause,.cit3-module.reading .cit3-content{display:none!important}
+.cit3-module .cit3-reading{max-width:70ch;margin:0 auto;padding:1rem clamp(1rem,4vw,3rem) 3rem;font:1.125rem/1.65 system-ui,sans-serif;color:#111;overflow-wrap:anywhere}
+.cit3-module .cit3-reading :is(h2,h3){font-weight:700;line-height:1.3;color:#111;margin:1.6em 0 .6em;letter-spacing:normal}
+.cit3-module .cit3-reading h2{font-size:1.55em}
+.cit3-module .cit3-reading h3{font-size:1.2em}
+.cit3-module .cit3-reading :is(ul,ol){padding-inline-start:1.4em}
+.cit3-module .cit3-reading li{margin:.65em 0}
+@media print{.cit3-module .cit3-reader-switch,.cit3-module.reading .cit3-content.cit3-content{display:none!important}}
 </style>
 </head>
 <body>
@@ -935,6 +951,7 @@
       <span class="cit3-brand-mark" aria-hidden="true"></span>
       CIT 160 Module 3
     </h1>
+    <button type="button" class="cit3-reader-switch" hidden>Text-only view</button>
 
     <button type="button" class="cit3-pause" hidden><span aria-hidden="true">Ⅱ</span><span>Pause background animation</span></button>
     <ul class="cit3-nav-list" hidden aria-label="Select one module section to display">
@@ -944,6 +961,7 @@
       <li><button type="button" class="cit3-nav-link" data-target="cit3-competencies">Demonstrate Competencies</button></li>
     </ul>
   </nav>
+  <div class="cit3-reading" tabindex="-1" hidden></div>
 
   <div tabindex="-1" class="cit3-content" data-part="cit3-main-content" id="cit3-main-content">
     <span class="cit3-wave" aria-hidden="true"></span>
@@ -1123,6 +1141,42 @@ function setup(fn){try{fn()}catch(error){console.warn('Module 3',error)}}
 const motionQuery=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:true};
 let paused=false;
 setup(()=>{
+ const reader=find('.cit3-reading'),button=find('.cit3-reader-switch');
+ function add(tag,text,parent=reader){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node
+ }
+ for(const [i,page] of all('.cit3-section').entries()){
+ const q=sel=>page.querySelector(sel);
+ add('h2',(i===0?'Module Overview — ':'')+q('h2').textContent);
+ if(i!==2)add('p',q('.cit3-lead').textContent);
+ if(i===0){
+ const list=add('ul','');
+ for(const row of page.querySelectorAll('.cit3-status-row'))add('li',row.firstElementChild.textContent+' — '+row.lastElementChild.textContent,list)
+ }
+ if(q('.cit3-card-list')){
+ const list=add('ul','');
+ for(const item of page.querySelectorAll('.cit3-card-list li'))add('li',item.textContent.trim(),list)
+ }
+ if(i===2){
+ for(const item of page.querySelectorAll('.cit3-project-item')){
+ add('h3',item.querySelector('h3').textContent);
+ for(const p of item.querySelectorAll('p'))reader.append(p.cloneNode(true))
+ }
+ add('h3','Optional practice — '+q('header h3').textContent);
+ for(const el of page.querySelectorAll('header p,.mac-hint,details p,details ol'))reader.append(el.cloneNode(true));
+ add('p','The final MAC table lists PC A (02:00:00:00:00:0A) on port 1 and PC C (02:00:00:00:00:0C) on port 3.')
+ }
+ }
+ button.onclick=()=>{
+ const plain=module.classList.toggle('reading');
+ reader.hidden=!plain;
+ button.textContent=plain?'Return to interactive view':'Text-only view';
+ module.dispatchEvent(new Event('readermode'));
+ button.focus({preventScroll:true})
+ };
+ button.hidden=false
+});
+setup(()=>{
  const tabs=all('.cit3-nav-link'),pages=all('.cit3-section'),list=find('.cit3-nav-list');
  function select(i,focus){
  tabs.forEach((t,j)=>{
@@ -1143,7 +1197,7 @@ setup(()=>{
  if(Number.isInteger(k)){e.preventDefault();select(k,true)}
  }
  });
- find('.cit3-skip-link').onclick=e=>{e.preventDefault();pages.find(p=>!p.hidden).focus()};
+ find('.cit3-skip-link').onclick=e=>{e.preventDefault();if(module.classList.contains('reading')){find('.cit3-reading').focus();return}pages.find(p=>!p.hidden).focus()};
  list.hidden=false;module.classList.add('tabs');select(0,false)
 });
 setup(()=>{
@@ -1174,7 +1228,7 @@ setup(()=>{
     const paths=[...lab.querySelectorAll('.link')],signals=[...lab.querySelectorAll('.frame')];
     const play=get('play'),next=get('next'),back=get('back');
     let step=0,auto=false,frameId=0,elapsed=0,lastTime=0;
-    // Signed port numbers indicate traffic direction. Positive enters the switch.
+
     const events=[[],[1],[],[-2,-3,-4],[3],[-1],[1,-3]];
     function paintPorts(){
       const phase=step===6&&elapsed>=1550?1:0;
@@ -1227,6 +1281,7 @@ setup(()=>{
     }
     function sync(){
       cancelAnimationFrame(frameId);lastTime=0;
+      if(module.classList.contains('reading')){auto=false;buttons();return}
       if(document.hidden||panel.hasAttribute('inert')||motionQuery.matches)auto=false;
       buttons();
       if(motionQuery.matches){elapsed=3200;paintPorts();return}
@@ -1250,7 +1305,7 @@ setup(()=>{
     };
     
     motionQuery.addEventListener('change',sync);
-    document.addEventListener('visibilitychange',sync);
+    document.addEventListener('visibilitychange',sync);module.addEventListener('readermode',sync);
     new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['inert']});
     sync();
 
@@ -1288,7 +1343,7 @@ setup(()=>{
       const rim=g.createRadialGradient(X,Y,0,X,Y,R);
       rim.addColorStop(0,'#06112900');rim.addColorStop(.79,'#020e2812');
       rim.addColorStop(.955,'#1267ae3b');rim.addColorStop(.99,'#2998e494');rim.addColorStop(1,'#a2efff');
-      // Anchor traffic to light clusters on the illustrated world map.
+
       const cities=[[159,80],[89,90],[275,62],[280,69],[203,184],[143,107],[118,121],[263,85],[318,94],[359,103],[389,111],[426,139],[500,88],[500,197],[463,96],[315,189],[287,130],[72,63],[31,105],[321,53],[449,80],[478,83],[425,117],[542,211]].map(([x,y])=>[x*360/560-180,90-y*180/280]);
       const vectors=cities.map(([lon,lat])=>[Math.cos(lat*rad)*Math.sin(lon*rad),Math.sin(lat*rad),Math.cos(lat*rad)*Math.cos(lon*rad)]);
       const routes=[[0,2],[1,0],[0,5],[0,7],[5,4],[4,7],[4,16],[2,19],[3,8],[7,16],[16,15],[8,9],[9,10],[10,11],[11,13],[12,14],[14,11],[12,17],[17,1],[1,18],[18,12],[6,5],[19,20],[21,20],[22,14],[13,23],[23,18],[9,15],[10,22],[18,17],[12,13]];
@@ -1351,7 +1406,7 @@ setup(()=>{
         cancelAnimationFrame(request);last=0;
         if(!ready)return;
         if(motionQuery.matches){render(0);return}
-        if(inView&&!panel.hasAttribute('inert')&&!document.hidden&&!paused)request=requestAnimationFrame(loop)
+        if(!module.classList.contains("reading")&&inView&&!panel.hasAttribute('inert')&&!document.hidden&&!paused)request=requestAnimationFrame(loop)
       }
       new MutationObserver(syncEarth).observe(panel,{attributes:true,attributeFilter:['inert']});
       new MutationObserver(syncEarth).observe(module,{attributes:true,attributeFilter:['class']});
@@ -1377,7 +1432,7 @@ setup(()=>{
 
 
 });
-// Keep relationships local when a course page contains a second copy.
+
 if(document.getElementById(module.id)!==module){
  const suffix='-'+Array.from(document.querySelectorAll('.cit3-module')).indexOf(module);
  const nodes=[module,...all('[id]')], ids=new Set(nodes.map(n=>n.id));
