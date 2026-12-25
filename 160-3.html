@@ -89,7 +89,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1rem clamp(1rem, 4vw, 2rem);
+    padding: 1rem clamp(1rem, 4cqw, 2rem);
     background: var(--glass);
     border-bottom: 1px solid var(--glass-border);
     backdrop-filter: blur(18px);
@@ -201,9 +201,9 @@
   .cit3-section {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
-    gap: clamp(1.5rem, 4vw, 3rem);
+    gap: clamp(1.5rem, 4cqw, 3rem);
     align-items: start;
-    padding: clamp(2rem, 5vw, 4rem) clamp(1rem, 5vw, 3rem);
+    padding: clamp(2rem, 5cqw, 4rem) clamp(1rem, 5cqw, 3rem);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   }
 
@@ -242,7 +242,7 @@
 
   .cit3-module h1,
   .cit3-module h2 {
-    font-size: clamp(2.25rem, 7vw, 5.4rem);
+    font-size: clamp(2.1rem, 7cqw, 4.25rem);
     max-width: 12ch;
   }
 
@@ -257,29 +257,22 @@
 
 
   .cit3-module h3 {
-    font-size: clamp(1.45rem, 4vw, 2.3rem);
+    font-size: clamp(1.45rem, 4cqw, 2.3rem);
   }
 
   .cit3-lead {
     max-width: 64ch;
     color: var(--muted);
-    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-size: clamp(1rem, 2cqw, 1.25rem);
     line-height: 1.7;
     margin: 0 0 1.6rem;
-  }
-
-  .cit3-section-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-top: 1.4rem;
   }
 .cit3-panel {
     position: relative;
     border: 1px solid var(--card-border);
     background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.05));
     border-radius: 2rem;
-    padding: clamp(1rem, 3vw, 1.6rem);
+    padding: clamp(1rem, 3cqw, 1.6rem);
     box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
@@ -323,27 +316,6 @@
     box-shadow: 0 0 26px rgba(103, 232, 249, 0.62);
     animation: cit3-command-pulse 2.8s ease-in-out infinite;
     flex: 0 0 auto;
-  }
-
-  .cit3-command-header strong,
-  .cit3-status-row strong,
-  .cit3-mode-panel strong {
-    display: block;
-    color: var(--text);
-  }
-
-  .cit3-mode-panel div {
-    min-width: 0;
-  }
-
-  .cit3-mode-panel strong {
-    font-size: clamp(1.05rem, 2.1cqw, 1.35rem);
-    line-height: 1.2;
-    letter-spacing: 0.01em;
-    word-spacing: 0.04em;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: none;
   }
 
 
@@ -400,29 +372,6 @@
     font-size: 0.78rem;
   }
 
-  .cit3-mode-panel {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.7rem;
-  }
-
-  .cit3-mode-panel div {
-    padding: 0.85rem;
-    border-radius: 1rem;
-    background: rgba(2, 12, 27, 0.34);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-  }
-
-  .cit3-mode-panel span {
-    display: block;
-    color: var(--muted);
-    font-size: 0.78rem;
-    font-weight: 850;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.35rem;
-  }
-
   .cit3-terminal-card {
     padding: 1rem;
     border-radius: 1.25rem;
@@ -475,79 +424,13 @@
     box-shadow: 0 0 18px var(--accent);
   }
 
-  .cit3-energy-gate {
-    position: relative;
-    width: 100%;
-    height: 12rem;
-    min-height: 12rem;
-    margin: 0 0 0.75rem;
-    border-radius: 1.5rem;
-    background: transparent;
-    border: 0;
-    overflow: hidden;
-  }
-
-  .cit3-energy-gate svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 12rem;
-  }
-
-  .cit3-energy-grid-dot {
-    fill: rgba(255, 255, 255, 0.14);
-  }
-
-  .cit3-energy-track {
-    stroke: rgba(103, 232, 249, 0.28);
-    stroke-width: 4;
-    stroke-linecap: round;
-    filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.35));
-  }
-
-  .cit3-energy-gate-shape {
-    fill: rgba(103, 232, 249, 0.08);
-    stroke: rgba(103, 232, 249, 0.65);
-    stroke-width: 2;
-    filter: drop-shadow(0 0 10px rgba(103, 232, 249, 0.45));
-    transform-origin: center;
-    animation: cit3-gate-glow 3.8s ease-in-out infinite;
-  }
-
-  .cit3-energy-gate-shape:nth-of-type(2) {
-    animation-delay: -1.2s;
-  }
-
-  .cit3-energy-gate-shape:nth-of-type(3) {
-    animation-delay: -2.4s;
-  }
-
-  .cit3-energy-core {
-    fill: url(#ebEnergyCoreGradient);
-    stroke: rgba(255, 255, 255, 0.85);
-    stroke-width: 1.5;
-    filter: drop-shadow(0 0 12px rgba(103, 232, 249, 0.9));
-  }
-
-  .cit3-energy-particle {
-    fill: rgba(190, 242, 255, 0.98);
-    filter: drop-shadow(0 0 8px rgba(103, 232, 249, 0.88));
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: cit3-particle-flow 4.6s linear infinite;
-  }
-
-  .cit3-energy-particle.cit3-p2 { animation-delay: -1.15s; }
-  .cit3-energy-particle.cit3-p3 { animation-delay: -2.3s; }
-  .cit3-energy-particle.cit3-p4 { animation-delay: -3.45s; }
-
   :is(#cit3-activities,[data-part="cit3-activities"]) {
     align-items: start;
   }
 
   :is(#cit3-activities,[data-part="cit3-activities"]) .cit3-panel {
     display: block;
-    padding: clamp(0.75rem, 2vw, 1rem);
+    padding: clamp(0.75rem, 2cqw, 1rem);
   }
 
   :is(#cit3-activities,[data-part="cit3-activities"]) .cit3-project-path {
@@ -567,17 +450,9 @@
     margin-bottom: 0;
   }
 
-  @keyframes cit3-gate-glow {
-    0%, 100% { opacity: 0.58; transform: scaleY(0.94); }
-    50% { opacity: 1; transform: scaleY(1.04); }
-  }
+  
 
-  @keyframes cit3-particle-flow {
-    0% { transform: translateX(0); opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% { transform: translateX(250px); opacity: 0; }
-  }
+  
 
   .cit3-project-path {
     display: grid;
@@ -732,15 +607,6 @@
       grid-template-columns: 1fr;
       gap: 2rem;
     }
-
-    .cit3-mode-panel {
-      grid-template-columns: 1fr;
-    }
-
-    .cit3-network-graphic {
-      width: min(100%, 24rem);
-      height: 10.5rem;
-    }
   }
 
   @media (max-width: 720px) {
@@ -779,7 +645,7 @@
 
     .cit3-module h1,
     .cit3-module h2 {
-      font-size: clamp(2.2rem, 12vw, 4rem);
+      font-size: clamp(2rem, 11cqw, 3.5rem);
       max-width: 13ch;
     }
 .cit3-status-row {
@@ -811,43 +677,11 @@
       border-radius: 1.35rem;
       padding: 1rem;
     }
-
-    .cit3-command-header,
-    .cit3-status-row,
-    .cit3-mode-panel div,
-    .cit3-terminal-card,
-    .cit3-card-list li,
-    .cit3-project-card {
-      border-radius: 1rem;
-    }
-
-    .cit3-network-graphic {
-      height: 8rem;
-      width: 100%;
-    }
-
-    .cit3-energy-gate {
-      height: 8rem;
-      min-height: 8rem;
-    }
-
-    .cit3-energy-gate svg {
-      min-height: 8rem;
-    }
   }
 @container (max-width: 900px) {
     .cit3-section {
       grid-template-columns: 1fr;
       gap: 2rem;
-    }
-
-    .cit3-mode-panel {
-      grid-template-columns: 1fr;
-    }
-
-    .cit3-network-graphic {
-      width: min(100%, 24rem);
-      height: 10.5rem;
     }
   }
 
@@ -888,7 +722,7 @@
 
     .cit3-module h1,
     .cit3-module h2 {
-      font-size: clamp(2.2rem, 12vw, 4rem);
+      font-size: clamp(2rem, 11cqw, 3.5rem);
       max-width: 13ch;
     }
 
@@ -922,29 +756,6 @@
       padding: 1rem;
     }
 
-    .cit3-command-header,
-    .cit3-status-row,
-    .cit3-mode-panel div,
-    .cit3-terminal-card,
-    .cit3-card-list li,
-    .cit3-project-card {
-      border-radius: 1rem;
-    }
-
-    .cit3-network-graphic {
-      height: 8rem;
-      width: 100%;
-    }
-
-    .cit3-energy-gate {
-      height: 8rem;
-      min-height: 8rem;
-    }
-
-    .cit3-energy-gate svg {
-      min-height: 8rem;
-    }
-
     .cit3-nav-list {
       grid-template-columns: 1fr;
     }
@@ -959,10 +770,6 @@
       animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
       transition-duration: 0.001ms !important;
-    }
-
-    .cit3-energy-particle {
-      display: none;
     }
   }
 
@@ -1016,22 +823,11 @@
   .cit3-earth canvas {display:block;width:100%;height:auto}
 :is(#cit3-activities,[data-part="cit3-activities"]) {grid-template-columns:minmax(0,1fr);gap:1rem}
 :is(#cit3-activities,[data-part="cit3-activities"]) .cit3-lead{margin-bottom:0}
-:is(#cit3-concepts,[data-part="cit3-concepts"]) .cit3-route-head {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem}
-:is(#cit3-concepts,[data-part="cit3-concepts"]) .cit3-route-head h2 {margin:0 0 1rem}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-route {margin:0;background:#020e22;border:1px solid #477696;border-radius:1.25rem;overflow:hidden}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-route svg {display:block;width:100%;height:auto}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-labels {display:grid;grid-template-columns:32% 22% 23% 23%;list-style:none;margin:-3.2% 0 0;padding:0 0 2%;position:relative;text-align:center;color:white;font-size:clamp(1rem,2cqw,1.3rem);font-weight:750}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-labels li {margin:0;padding:0}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-route figcaption {padding:1rem 1.3rem;font-size:1rem;line-height:1.6;color:#e3f2ff;border-top:1px solid #345477}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-route strong {color:#89edff}
 
 :is(#cit3-concepts,[data-part="cit3-concepts"]) .cit3-lead {max-width:none;margin:0}
-:is(#cit3-activities,[data-part="cit3-activities"]) .cit3-nums {display:none}
 :is(#cit160-module3,[data-part="cit160-module3"]) {overflow-wrap:anywhere}
 :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-section>* {min-width:0}
 @container (max-width: 42rem) {
- :is(#cit3-activities,[data-part="cit3-activities"]) .cit3-labels {display:block;text-align:left;padding:.8rem 1.3rem;margin:0;list-style:decimal inside;line-height:1.65}
- :is(#cit3-activities,[data-part="cit3-activities"]) .cit3-nums {display:block}
  :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-nav-list {flex:auto;width:100%}
 }
 @media(forced-colors:active){:is(#cit160-module3,[data-part="cit160-module3"]) :focus-visible{outline:3px solid Highlight}}
@@ -1100,6 +896,34 @@
 :is(#cit160-module3,[data-part="cit160-module3"]) h2{font-size:18pt!important}
 :is(#cit3-maclab,[data-part="cit3-maclab"]) details::details-content{content-visibility:visible!important;display:block!important}
 }
+
+/* --- ADA patch: accordion affordance + unclipped focus --- */
+:is(#cit160-module3,[data-part="cit160-module3"]) .cit3-chevron{
+  flex:0 0 auto;width:.65rem;height:.65rem;margin-right:.35rem;
+  border-right:3px solid #94efff;border-bottom:3px solid #94efff;
+  transform:rotate(45deg);transition:transform 200ms ease;
+}
+:is(#cit160-module3,[data-part="cit160-module3"]) .cit3-project-toggle[aria-expanded="true"] .cit3-chevron{
+  transform:rotate(225deg);
+}
+:is(#cit160-module3,[data-part="cit160-module3"]) .cit3-project-toggle:hover{
+  background:rgba(255,255,255,.08);text-decoration:underline;text-underline-offset:.25em;
+}
+:is(#cit160-module3,[data-part="cit160-module3"]) .cit3-project-toggle:focus-visible{
+  outline-offset:-4px;box-shadow:inset 0 0 0 7px #061323;
+}
+@media (prefers-reduced-motion: reduce){
+  :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-chevron{transition:none}
+}
+@media (forced-colors: active){
+  :is(#cit160-module3,[data-part="cit160-module3"]) .cit3-chevron{border-color:ButtonText}
+}
+
+/* Restored live rules that shared selector lists with removed dead CSS */
+.cit3-command-header strong,.cit3-status-row strong{display:block;color:var(--text)}
+@container (max-width: 520px){
+  .cit3-command-header,.cit3-status-row,.cit3-terminal-card,.cit3-card-list li,.cit3-project-card{border-radius:1rem}
+}
 </style>
 </head>
 <body>
@@ -1139,16 +963,16 @@
           <span class="cit3-command-light" aria-hidden="true"></span>
           <div>
             <strong>Module Command Center</strong>
-            <span>Learning dashboard</span>
+            <span>At a glance</span>
           </div>
         </div>
 
         <div class="cit3-status-grid">
-          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Module Status</span><strong>Online</strong></div>
-          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Reading</span><strong>Ready</strong></div>
-          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Activities</span><strong>Queued</strong></div>
-          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Assessment</span><strong>Pending</strong></div>
-          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Support</span><strong>Available</strong></div>
+          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Focus</span><strong>Physical layer</strong></div>
+          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Interfaces</span><strong>Wired + wireless</strong></div>
+          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Switching</span><strong>Ethernet + VLANs</strong></div>
+          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Practice</span><strong>MAC address lab</strong></div>
+          <div class="cit3-status-row"><span><i class="cit3-status-dot" aria-hidden="true"></i>Outcome</span><strong>Reliable networks</strong></div>
         </div>
 
     
@@ -1291,7 +1115,9 @@
 </main>
 <script>
 (()=>{
-const module=document.currentScript.previousElementSibling;
+const sibling=document.currentScript&&document.currentScript.previousElementSibling;
+const module=(sibling&&sibling.classList&&sibling.classList.contains('cit3-module')&&!sibling.dataset.cit3Init)?sibling:document.querySelector('.cit3-module:not([data-cit3-init])');
+if(!module)return;module.dataset.cit3Init='1';
 const find=q=>module.querySelector(q),all=q=>Array.from(module.querySelectorAll(q));
 function setup(fn){try{fn()}catch(error){console.warn('Module 3',error)}}
 const motionQuery=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:true};
@@ -1324,13 +1150,12 @@ setup(()=>{
  const items=all('.cit3-project-item');
  items.forEach(item=>{
  const h=item.querySelector('h3'),p=item.querySelector('.cit3-project-panel'),b=document.createElement('button');
- b.type='button';b.className='cit3-project-toggle';b.textContent=h.textContent;
+ b.type='button';b.className='cit3-project-toggle';const label=document.createElement('span');label.textContent=h.textContent;const chevron=document.createElement('span');chevron.className='cit3-chevron';chevron.setAttribute('aria-hidden','true');b.append(label,chevron);
  b.setAttribute('aria-controls',p.id);b.setAttribute('aria-expanded','false');
- b.onclick=()=>{const expand=p.hidden;items.forEach(x=>{
- const yes=expand&&item===x;x.classList.toggle('cit3-open',yes);
- x.querySelector('button').setAttribute('aria-expanded',yes);
- x.querySelector('.cit3-project-panel').hidden=!yes
- })};h.replaceChildren(b);p.hidden=true
+ b.onclick=()=>{const expand=p.hidden;
+ item.classList.toggle('cit3-open',expand);
+ b.setAttribute('aria-expanded',expand);
+ p.hidden=!expand};h.replaceChildren(b);p.hidden=true
  })
 });
 setup(()=>{
