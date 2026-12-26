@@ -197,7 +197,7 @@
   <label class="r155-stereo-auto"><input type="checkbox" id="r155-stereoAuto"> Auto-play next stop</label>
  </div>
 </div>
-<p class="r155-stereo-note">Choose AUDIOBOOK to hear the section text read aloud, or MUSIC for webpage inspiring music. The same text is on the reading board and in the text version. If you use a screen reader, narration may talk over it.</p>
+<p class="r155-stereo-note">Choose AUDIOBOOK to hear the section text read aloud — opening a stop's sign starts reading that section — or MUSIC for webpage inspiring music. The same text is on the reading board and in the text version. If you use a screen reader, narration may talk over it.</p>
 </section><div role="status" aria-atomic="true" class="r155-sr" id="r155-notice"></div>
 <section id="r155-drive" hidden><label id="r155-settings"><input type="checkbox" id="r155-still">Skip driving animations</label><p id="r155-motionNote" hidden>Your device’s reduced-motion setting is on, so driving animations are skipped automatically.</p><section id="r155-intro"><h2>Welcome to Route 155</h2><p>Take a scenic drive along the coast as you explore Module 10 – Integrating Audio and Video. Stop at each billboard to discover what you’ll learn, why it matters, and what you’ll need to complete.</p><ol id="r155-routeOrder" aria-label="Stops in order"></ol><p>Prefer to skip the drive? Select <strong>Switch to Text-Only Version</strong> at any time.</p></section><div id="r155-scene"><div id="r155-sun"></div><div id="r155-launch"><button id="r155-begin">Start Driving<br>Module Overview</button></div><div id="r155-roadSign" hidden><small></small><strong id="r155-stopTitle"></strong><span class="r155-sr" id="r155-hint"></span><div class="r155-choices"><button id="r155-read" aria-expanded="false" aria-controls="r155-board" aria-describedby="r155-hint"><span id="r155-readLabel">Read Module Overview</span></button><button id="r155-next" hidden>Continue Driving</button></div></div><div id="r155-board" hidden><small id="r155-place"></small><h2 tabindex="-1">Module Overview</h2><div id="r155-copy"></div><div class="r155-actions"><button id="r155-back">Close Reading and Return to Car</button><button id="r155-go">Continue driving</button></div></div></div>
 <footer><span id="r155-status"></span><button id="r155-pause" hidden>Pause</button><button id="r155-skip" hidden>Go straight to first sign</button></footer><div id="r155-slow" hidden>The drive may be running slowly. You can keep driving or skip animations for the rest of this visit. <button id="r155-simplify">Skip animations</button><button id="r155-dismiss">Keep driving</button></div><section id="r155-finish" hidden><small>ROUTE 155 &nbsp; / &nbsp; END OF THE ROAD</small><h2 id="r155-endtitle" tabindex="-1">Sunset Overlook</h2><p>You’ve visited all four stops. Return to Blackboard to begin the module activities, or review any stop below.</p></section></section>
@@ -999,13 +999,15 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
   presetsBox.append(b);return b;
  });
  let on=false,state='idle',chunk=0,generation=0,voice=null;
- const pickVoice=()=>{const vs=synth.getVoices();
+ const isIOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+ const pickVoice=()=>{if(isIOS){voice=null;return} // iOS: default voice only
+  const vs=synth.getVoices();
   voice=vs.find(v=>/^en[-_]US/i.test(v.lang)&&v.localService)
       ||vs.find(v=>/^en/i.test(v.lang)&&v.localService)
       ||vs.find(v=>/^en[-_]US/i.test(v.lang))
       ||vs.find(v=>/^en/i.test(v.lang))||null};
  pickVoice();
- const noVoice=()=>synth.getVoices().length===0;
+ const noVoice=()=>!isIOS&&synth.getVoices().length===0; // iOS can speak with its default voice before getVoices() populates
  function voiceGate(){
   const missing=noVoice()&&source==='audiobook';
   playBtn.disabled=missing;stopBtn.disabled=missing;
@@ -1059,7 +1061,7 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
   chunk=i;state='speaking';show();
   const u=new SpeechSynthesisUtterance(parts[i]);
   u.lang='en-US';u.rate=Number(rateSel.value);u.volume=Number(volInput.value);
-  const alt=synth.getVoices().find(v=>/^en/i.test(v.lang)&&v!==voice);
+  const alt=isIOS?null:synth.getVoices().find(v=>/^en/i.test(v.lang)&&v!==voice); // never set an explicit voice on iOS, retries included
   const useVoice=attempt===0?voice:attempt===2?alt:null;
   if(useVoice)u.voice=useVoice;
   let started=false;
@@ -1073,7 +1075,7 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
    playBtn.disabled=true;stopBtn.disabled=true;
    announce('Narration is not working in this browser. Try Chrome, Edge, or Safari. Music still works.');
   };
-  const watchdog=setTimeout(()=>{if(!started)fail()},2200);
+  const watchdog=setTimeout(()=>{if(!started)fail()},isIOS?6000:2200); // iOS can be slow to fire onstart; a short watchdog cancels narration that was about to speak
   u.onstart=()=>{started=true;clearTimeout(watchdog)};
   u.onend=()=>{clearTimeout(watchdog);
    if(gen!==generation||state!=='speaking')return;
@@ -1098,7 +1100,8 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
  }
  playBtn.onclick=()=>{
   if(source==='music'){
-   if(ambientOn){stopAmbient();announce('Music paused.')}
+   if(ambientOn&&actx&&actx.state==='suspended'){actx.resume().catch(()=>{});announce('Sunset music playing.')}
+   else if(ambientOn){stopAmbient();announce('Music paused.')}
    else{startAmbient();announce('Sunset music playing.')}
    show();return;
   }
@@ -1149,7 +1152,16 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
   if(board.hidden)return;
   const title=clean(board.querySelector('h2').textContent);
   const i=titles.indexOf(title);
-  if(i>=0&&trackIndex!==i+1){stopNarration(false);trackIndex=i+1;show()}
+  if(i<0)return;
+  const target=i+1;
+  if(trackIndex!==target){stopNarration(false);trackIndex=target;show()}
+  // Opening a sign's reading board starts narration of that section when
+  // the stereo is on and AUDIOBOOK is the selected source. If that section
+  // is already being read, leave it playing.
+  if(on&&source==='audiobook'&&state!=='speaking'){
+   announce('Playing '+track().label+'.');
+   speakFrom(0);
+  }
  }
  new MutationObserver(syncToBoard).observe(board,{attributes:true,attributeFilter:['hidden']});
  // Generative sunset music: slow Gmaj7-Em7-Cmaj7-D6 pad progression with
@@ -1171,7 +1183,7 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
   const finished=!el('finish').hidden;
   const music=driving?.95:finished?.85:.65;
   const t=actx.currentTime;
-  master.gain.setTargetAtTime(.13*Number(volInput.value),t,.35);
+  master.gain.setTargetAtTime(.5*Number(volInput.value),t,.35);
   if(musicGain)musicGain.gain.setTargetAtTime(music,t,.6);
  }
  function padNote(freq,time,dur){
@@ -1250,10 +1262,14 @@ drive.hidden=preferText;labels.forEach((label,i)=>label(title(i)));controls();dr
   const AC=window.AudioContext||window.webkitAudioContext;
   if(!AC){announce('Music is not supported in this browser.');return}
   actx=new AC();
+  try{const ub=actx.createBuffer(1,1,22050),us=actx.createBufferSource();
+   us.buffer=ub;us.connect(actx.destination);us.start(0)}catch(e){} // iOS unlock
   master=actx.createGain();master.gain.value=0;master.connect(actx.destination);
   buildMusic();
   actx.resume();
   ambientOn=true;show();updateAmbient();
+  setTimeout(()=>{if(ambientOn&&actx&&actx.state==='suspended'){
+   displaySub.textContent='TAP PLAY TO ENABLE AUDIO'}},900);
   ambientTimer=setInterval(updateAmbient,600);
  }
  function stopAmbient(){
