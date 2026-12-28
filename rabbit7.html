@@ -1,257 +1,606 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Module Overview</title>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100vh;
-      width: 100%;
-      background: white;
-      font-family: 'Merriweather', serif;
-    }
-    .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      max-width: 850px;
-      width: 100%;
-      margin: 0 auto;
-    }
-    #infoHeading {
-      color: black;
-      font-size: 1.8rem;
-      text-shadow: 1px 1px 4px black;
-      font-family: 'Merriweather', serif;
-      text-align: center;
-      margin: 10px 0;
-    }
-    .wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 850px;
-      height: 90vh;
-      background: url("https://elearning.kctcs.edu/bbcswebdav/xid-520727475_4") no-repeat center center;
-      background-size: contain;
-      overflow: hidden;
-    }
-    .rabbit {
-      position: absolute;
-      width: 20vw;
-      max-width: 200px;
-      pointer-events: none;
-      z-index: 10;
-      transform: scaleX(1);
-    }
-    .butterfly1, .butterfly2 {
-      position: absolute;
-      width: 28px;
-      opacity: 0.9;
-      pointer-events: none;
-    }
-    .butterfly1 {
-      top: 45%;
-      z-index: 5;
-      animation: fly1 10s ease-in-out 0s 1 forwards, fly2left 10s ease-in-out 10s 1 forwards, fly1 10s ease-in-out 20s infinite alternate;
-    }
-    .butterfly2 {
-      top: 58%;
-      z-index: 15;
-      animation: fly3 12s ease-in-out 1s 1 forwards, fly4right 12s ease-in-out 13s 1 forwards, fly3 12s ease-in-out 25s infinite alternate;
-    }
-    @keyframes fly1 {
-      0%   { transform: translateX(1100px) translateY(0px) scaleX(-1); }
-      25%  { transform: translateX(800px) translateY(-15px) scaleX(-1); }
-      50%  { transform: translateX(600px) translateY(20px) scaleX(-1); }
-      75%  { transform: translateX(300px) translateY(-10px) scaleX(-1); }
-      100% { transform: translateX(-100px) translateY(5px) scaleX(-1); }
-    }
-    @keyframes fly2left {
-      0%   { transform: translateX(-100px) translateY(5px) scaleX(1); }
-      25%  { transform: translateX(300px) translateY(-10px) scaleX(1); }
-      50%  { transform: translateX(600px) translateY(20px) scaleX(1); }
-      75%  { transform: translateX(800px) translateY(-15px) scaleX(1); }
-      100% { transform: translateX(1100px) translateY(0px) scaleX(1); }
-    }
-    @keyframes fly3 {
-      0%   { transform: translateX(-120px) translateY(0px) scaleX(1); }
-      25%  { transform: translateX(200px) translateY(25px) scaleX(1); }
-      50%  { transform: translateX(500px) translateY(-20px) scaleX(1); }
-      75%  { transform: translateX(800px) translateY(15px) scaleX(1); }
-      100% { transform: translateX(1100px) translateY(0px) scaleX(1); }
-    }
-    @keyframes fly4right {
-      0%   { transform: translateX(1100px) translateY(0px) scaleX(-1); }
-      25%  { transform: translateX(800px) translateY(15px) scaleX(-1); }
-      50%  { transform: translateX(500px) translateY(-20px) scaleX(-1); }
-      75%  { transform: translateX(200px) translateY(25px) scaleX(-1); }
-      100% { transform: translateX(-120px) translateY(0px) scaleX(-1); }
-    }
-    .textbox {
-      position: absolute;
-      left: 50%;
-      top: 10%;
-      transform: translateX(-50%);
-      background: rgba(255,255,255,0.95);
-      color: #1e3a8a;
-      padding: 1rem 1.5rem;
-      border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      display: none;
-      z-index: 20;
-      max-width: 90%;
-      font-size: 1rem;
-    }
-    .textbox ul {
-      padding-left: 1.2em;
-      margin-top: 0.5em;
-    }
-    nav.sign-row {
-      position: absolute;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      gap: 2vw;
-      z-index: 30;
-      pointer-events: auto;
-    }
-    .sign {
-      width: 180px;
-      height: 100px;
-      background: white;
-      color: #1e3a8a;
-      font-weight: bold;
-      font-size: 0.95rem;
-      font-family: 'Merriweather', serif;
-      border: 3px solid #1e3a8a;
-      border-radius: 6px;
-      cursor: pointer;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      text-align: center;
-      padding: 1rem;
-      transition: transform 0.2s ease;
-    }
-    .sign:hover {
-      transform: translateY(-4px);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 - Building a Webpage Template with HTML5</title>
+<style>
+body {
+  box-sizing:border-box;
+  margin:0;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  height:auto;
+  min-height:1600px;
+}
+#forest-module {
+  --ink:#38230e;
+  --green:#1b4332;
+  --focus:#145c9e;
+  box-sizing:border-box;
+  width:100%;
+  max-width:850px;
+  margin:0 auto;
+  flex-shrink:0;
+  padding:20px 12px 24px;
+  font:1rem/1.6 system-ui,sans-serif;
+  color:var(--ink);
+}
+#forest-module *, #forest-module *::before, #forest-module *::after { box-sizing:border-box; }
+#forest-module [hidden] { display:none !important; }
+#forest-module h1 {
+  font:bold clamp(1.4rem,3cqw,1.85rem)/1.25 Georgia,serif;
+  color:var(--green);
+  text-align:center;
+  margin:0 0 16px;
+}
+#forest-module h2 { font:bold 1.35rem/1.3 Georgia,serif; color:var(--green); margin:0 0 12px; }
+#forest-module button { font:inherit; cursor:pointer; color:inherit; }
+#forest-module button:focus-visible, #forest-module [tabindex="-1"]:focus-visible {
+  outline:3px solid var(--focus);
+  outline-offset:4px;
+}
+#forest-module .sign-row {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+  gap:14px;
+  margin:0 0 14px;
+}
+#forest-module .sign {
+  position:relative;
+  min-height:84px;
+  padding:12px 19px;
+  border:2px solid #79502b;
+  border-radius:5px;
+  font:bold 1.05rem/1.3 Georgia,serif;
+  color:#38230e;
+  background:
+    repeating-linear-gradient(2deg,transparent 0 13px,rgba(105,60,20,.09) 14px 15px,transparent 16px 24px),
+    linear-gradient(100deg,#eac68e,#dfb779 55%,#edcc98);
+  box-shadow:0 3px 0 #79502b,0 5px 8px #0002;
+}
+#forest-module .sign::before, #forest-module .sign::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#79502b;
+}
+#forest-module .sign::before { left:7px; }
+#forest-module .sign::after { right:7px; }
+#forest-module .sign:hover { background-color:#f4d7a6; box-shadow:0 3px 0 #79502b,0 0 0 2px #79502b; }
+#forest-module .sign[aria-expanded="true"] {
+  outline:3px solid var(--green);
+  outline-offset:2px;
+  border-color:var(--green);
+  background:#f8e4bd;
+}
+#forest-module .sign[aria-expanded="true"] .selected {
+  display:block;
+  font:bold .76rem/1.4 system-ui,sans-serif;
+  margin-top:4px;
+}
+#forest-module .selected { display:none; }
+#forest-module .tools {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin:0 0 12px;
+}
+#forest-module .tool, #forest-module .close {
+  border:1px solid #315b32;
+  background:#fff9e9;
+  color:#1b4332;
+  border-radius:5px;
+  padding:7px 12px;
+  min-height:44px;
+  font-weight:600;
+}
+#forest-module .tool[aria-pressed="true"] { background:#1b4332; color:white; }
+#forest-module .status { font-size:.88rem; text-align:center; color:#354b37; margin:0 0 10px; }
+#forest-module .scene {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:start;
+  min-width:0;
+}
+#forest-module .landscape {
+  grid-area:1/1;
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+  /* Rustic wooden frame, matching the trail signs. */
+  border:clamp(8px,1.8cqw,16px) solid transparent;
+  border-radius:12px;
+  background:
+    #42693c url('https://elearning.kctcs.edu/bbcswebdav/xid-520727475_4') center/cover no-repeat; 
+  background-origin:padding-box;
+  background-clip:padding-box;
+  box-shadow:0 0 0 1px #69421f,0 5px 12px #38230e35;
+}
+#forest-module .landscape::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:6;
+  pointer-events:none;
+  border-radius:4px;
+  box-shadow:inset 0 0 0 2px #57371488,inset 0 2px 8px #38230e55;
+}
+/* The frame is painted behind the clipped forest, with CSS wood grain. */
+#forest-module .landscape {
+  background-image:url('https://elearning.kctcs.edu/bbcswebdav/xid-520727475_4'),
+    repeating-linear-gradient(3deg,transparent 0 8px,#79502b33 9px 10px,transparent 11px 18px),
+    linear-gradient(135deg,#eac68e 0%,#ac7842 26%,#dfb779 53%,#936032 80%,#eac68e 100%);
+  background-origin:padding-box,border-box,border-box;
+  background-clip:padding-box,border-box,border-box;
+  background-size:cover,auto,auto;
+  background-position:center;
+  background-repeat:no-repeat,repeat,no-repeat;
+}
+#forest-module .rabbit-track, #forest-module .butterfly-track {
+  position:absolute;
+  left:0;
+  right:0;
+}
+#forest-module .rabbit-track {
+  bottom:12%;
+  height:24%;
+  z-index:3;
+}
+#forest-module .rabbit-trigger {
+  cursor:default;
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:23%;
+  max-width:200px;
+  background:none;
+  border:0;
+  padding:0;
+  color:inherit;
+}
+#forest-module .rabbit-trigger:hover .rabbit,
+#forest-module .rabbit-trigger:focus-visible .rabbit { filter:drop-shadow(0 2px 5px rgba(0,0,0,.35)); }
+#forest-module .rabbit { display:block; width:100%; height:auto; position:relative; z-index:0; }
+#forest-module .rabbit-bubble {
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 18px);
+  z-index:5;
+  transform:translateX(-50%);
+  width:min(235px,75cqw);
+  padding:10px 12px;
+  border:2px solid #a27a43;
+  border-radius:14px;
+  background:#fff9e9;
+  color:#38230e;
+  box-shadow:0 6px 14px rgba(0,0,0,.18);
+  font:600 .9rem/1.35 system-ui,sans-serif;
+  text-align:left;
+  pointer-events:none;
+}
+#forest-module .rabbit-bubble::after {
+  content:"";
+  position:absolute;
+  left:28%;
+  top:100%;
+  border:10px solid transparent;
+  border-top-color:#fff9e9;
+  filter:drop-shadow(0 2px 0 #a27a43);
+}
+#forest-module .butterfly-track {
+  bottom:31%;
+  height:16%;
+  pointer-events:none;
+  z-index:2;
+}
+#forest-module .butterfly {
+  position:absolute;
+  width:clamp(14px,3.5%,30px);
+  height:auto;
+  left:0;
+  bottom:30%;
+}
+#forest-module .butterfly.two { left:75%; bottom:65%; }
+#forest-module .sign-bottom {
+  position:absolute;
+  z-index:4;
+  pointer-events:none;
+  bottom:0;
+  left:69%;
+  transform:translateX(-50%);
+  width:20%;
+  max-width:200px;
+}
+#forest-module.enhanced .rabbit-trigger { animation:forest-rabbit-travel 24s linear infinite; }
+#forest-module.enhanced .butterfly.one { animation:forest-fly-one 11s linear -2s infinite; }
+#forest-module.enhanced .butterfly.two { animation:forest-fly-two 15s linear -3s infinite; }
+#forest-module.enhanced .rabbit { animation:forest-rabbit-facing 24s steps(1,end) infinite; }
+@keyframes forest-rabbit-travel {
+  0%, 8.333% { left:-30%; }
+  41.667%, 50% { left:110%; }
+  91.667%, 100% { left:-30%; }
+}
+@keyframes forest-rabbit-facing {
+  0% { transform:scaleX(-1); }
+  50% { transform:scaleX(1); }
+  100% { transform:scaleX(-1); }
+}
+@keyframes forest-fly-one {
+  0% { left:-40px; bottom:30%; transform:scaleX(1); }
+  12.5% { bottom:calc(100% + 18px); z-index:5; }
+  25% { bottom:25%; }
+  37.5% { bottom:75%; }
+  49.99% { left:calc(100% + 40px); bottom:30%; transform:scaleX(1); }
+  50% { left:calc(100% + 40px); bottom:30%; transform:scaleX(-1); }
+  62.5% { bottom:calc(100% + 18px); z-index:5; }
+  75% { bottom:25%; }
+  87.5% { bottom:75%; }
+  99.99% { left:-40px; bottom:30%; transform:scaleX(-1); }
+  100% { left:-40px; bottom:30%; transform:scaleX(1); }
+}
+@keyframes forest-fly-two {
+  0% { left:calc(100% + 40px); bottom:65%; transform:scaleX(-1); }
+  12.5% { bottom:10%; }
+  25% { bottom:80%; }
+  37.5% { bottom:20%; }
+  49.99% { left:-40px; bottom:65%; transform:scaleX(-1); }
+  50% { left:-40px; bottom:65%; transform:scaleX(1); }
+  62.5% { bottom:10%; }
+  75% { bottom:80%; }
+  87.5% { bottom:20%; }
+  99.99% { left:calc(100% + 40px); bottom:65%; transform:scaleX(1); }
+  100% { left:calc(100% + 40px); bottom:65%; transform:scaleX(-1); }
+}
+#forest-module.paused .rabbit,
+#forest-module.paused .rabbit-trigger,
+#forest-module.paused .butterfly { animation-play-state:paused; }
+#forest-module .content {
+  grid-area:1/1;
+  z-index:1;
+  width:min(86%,680px);
+  margin:7% auto 25%;
+  min-width:0;
+}
+#forest-module .panel {
+  background:#fff9e9;
+  border:2px solid #a27a43;
+  border-radius:8px;
+  padding:clamp(16px,3cqw,28px);
+  box-shadow:0 5px 16px #0003;
+  overflow-wrap:anywhere;
+  margin-bottom:12px;
+}
+#forest-module .panel p { margin:0 0 12px; }
+#forest-module .panel p:last-child { margin-bottom:0; }
+#forest-module .panel ul { margin:0; padding-left:1.4em; }
+#forest-module .panel li + li { margin-top:4px; }
+#forest-module .panel-head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  border-bottom:1px solid #bfa77d;
+  margin-bottom:14px;
+  padding-bottom:8px;
+}
+#forest-module .panel-head h2 { margin:0; padding-top:5px; }
+#forest-module .welcome { text-align:center; }
+#forest-module:not(.enhanced) .content,
+#forest-module.text-only .content,
+#forest-module.below .content {
+  grid-area:auto;
+  width:100%;
+  margin:14px 0 0;
+}
+#forest-module:not(.enhanced) .landscape,
+#forest-module.text-only .landscape { display:none; }
+#forest-module.text-only .panel { background:white; border:1px solid #777; box-shadow:none; }
+@media (max-width:600px) {
+  #forest-module .sign-row { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  #forest-module .sign { min-height:68px; font-size:.96rem; padding:10px 13px; }
+  #forest-module .content { grid-area:auto; width:100%; margin:12px 0 0; }
+  #forest-module .rabbit-bubble { width:min(220px,75cqw); font-size:.86rem; }
+}
+@media (max-width:340px) {
+  #forest-module .sign-row { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #forest-module:not(.motion-opt-in) .rabbit,
+  #forest-module:not(.motion-opt-in) .rabbit-trigger,
+  #forest-module:not(.motion-opt-in) .butterfly {
+    animation-play-state:paused;
+  }
+}
+@media (forced-colors:active) {
+  #forest-module .landscape { border-color:CanvasText; }
+  #forest-module .sign, #forest-module .panel, #forest-module .tool, #forest-module .rabbit-bubble {
+    border:2px solid ButtonText;
+  }
+  #forest-module .sign[aria-expanded="true"] { outline:3px solid Highlight; }
+  #forest-module button:focus-visible { outline:3px dashed Highlight; }
+}
+
+#forest-module{container-type:inline-size}
+@media print{#forest-module .scene,#forest-module .sign-row,#forest-module .tools,#forest-module .status,#forest-module .close{display:none!important}
+#forest-module .panel{display:block!important;background:#fff;color:#000;box-shadow:none}
+#forest-module h1,#forest-module h2{color:#000}}
+</style>
 </head>
 <body>
-<div class="container">
-  <h1 id="infoHeading">Module Overview</h1>
-  <main class="wrapper" id="wrapper" role="img" aria-label="Illustration of a forest path with trees and bushes">
-    <img class="rabbit" id="rabbit" src="https://elearning.kctcs.edu/bbcswebdav/xid-520727476_4" alt="A rabbit riding a tricycle" />
-    <img class="butterfly1" src="borboletas-butterflies.gif" alt="A butterfly flying" />
-    <img class="butterfly2" src="borboletas-butterflies%20(1).gif" alt="A purple butterfly flying" />
-    <div class="textbox" id="infoBox" aria-live="polite" aria-hidden="true"></div>
-    <nav class="sign-row" id="signRow" aria-label="Module navigation buttons">
-      <button class="sign" onclick="showText('overview')" aria-expanded="false">Module Overview</button>
-      <button class="sign" onclick="showText('why')" aria-expanded="false">Why It Matters</button>
-      <button class="sign" onclick="showText('activities')" aria-expanded="false">Module Activities</button>
-      <button class="sign" onclick="showText('competency')" aria-expanded="false">Demonstrate Competency</button>
-    </nav>
-  </main>
-</div>
+<main id="forest-module">
+  <h1>Module 3 - Building a Webpage Template with HTML5</h1>
+
+  <div class="sign-row" role="group" aria-label="Module sections" hidden>
+    <button type="button" class="sign" aria-controls="forest-overview" aria-expanded="false">Module Overview<span class="selected" aria-hidden="true">Selected</span></button>
+    <button type="button" class="sign" aria-controls="forest-why" aria-expanded="false">Why It Matters<span class="selected" aria-hidden="true">Selected</span></button>
+    <button type="button" class="sign" aria-controls="forest-activities" aria-expanded="false">Module Activities<span class="selected" aria-hidden="true">Selected</span></button>
+    <button type="button" class="sign" aria-controls="forest-competency" aria-expanded="false">Demonstrate Competency<span class="selected" aria-hidden="true">Selected</span></button>
+  </div>
+
+  <div class="tools" hidden>
+    <button type="button" class="tool" id="forest-motion" aria-describedby="forest-status">Pause animation</button>
+    <button type="button" class="tool" id="forest-text" aria-pressed="false">Text-only view</button>
+  </div>
+
+  <p class="status" id="forest-status" role="status" hidden></p>
+
+  <div class="scene">
+    <div class="landscape">
+      <div class="rabbit-track">
+        <button type="button" class="rabbit-trigger" id="forest-rabbit" aria-label="Rabbit surprise message">
+          <span class="rabbit-bubble" id="forest-rabbit-bubble" hidden aria-live="polite"></span>
+          <img class="rabbit" src="https://elearning.kctcs.edu/bbcswebdav/xid-520727476_4" alt="">
+        </button>
+      </div>
+      <div class="butterfly-track">
+        <img class="butterfly one" src="https://elearning.kctcs.edu/bbcswebdav/xid-521612330_4" alt="">
+        <img class="butterfly two" src="https://elearning.kctcs.edu/bbcswebdav/xid-521612329_4" alt="">
+      </div>
+      <img class="sign-bottom" src="https://elearning.kctcs.edu/bbcswebdav/xid-524924166_4" alt="">
+    </div>
+
+    <div class="content">
+      <section class="panel welcome" id="forest-welcome" hidden>
+        <h2>Welcome to Module 3</h2>
+        <p>Every great website starts with a strong foundation.</p>
+        <p>Select a trail sign above to explore the concepts, activities, and learning goals for this module.</p>
+      </section>
+
+      <section class="panel lesson" id="forest-overview" aria-labelledby="forest-overview-title">
+        <div class="panel-head">
+          <h2 id="forest-overview-title" tabindex="-1">Module Overview</h2>
+          <button type="button" class="close" hidden>Close section</button>
+        </div>
+        <p>Every trail through the forest begins with a clear path, and every successful website begins with a strong structure. In this module, you will gather the building blocks needed to create that foundation by organizing website files, exploring HTML5 semantic elements, designing a semantic wireframe, and building a reusable webpage template.</p>
+        <p>As you move through the module, you will validate your HTML and use your template to create a home page. By the end, you will have a practical starting point you can build on as your web design journey continues.</p>
+      </section>
+
+      <section class="panel lesson" id="forest-why" aria-labelledby="forest-why-title">
+        <div class="panel-head">
+          <h2 id="forest-why-title" tabindex="-1">Why It Matters</h2>
+          <button type="button" class="close" hidden>Close section</button>
+        </div>
+        <p>A well-marked trail helps travelers move confidently through the woods, and a well-designed template helps developers build websites with the same confidence. Reusable templates save time, reduce repeated work, and keep a site consistent as it grows from one page into many.</p>
+        <p>Semantic HTML acts like trail markers for browsers, search engines, and assistive technologies by making the structure and purpose of your content easier to understand. Learning these habits now gives you a dependable path forward for the rest of the course and for future web development work.</p>
+      </section>
+
+      <section class="panel lesson" id="forest-activities" aria-labelledby="forest-activities-title">
+        <div class="panel-head">
+          <h2 id="forest-activities-title" tabindex="-1">Module Activities</h2>
+          <button type="button" class="close" hidden>Close section</button>
+        </div>
+        <ul>
+          <li>Chapter 2 Reading</li>
+          <li>Chapter 2 - Lab 2</li>
+        </ul>
+      </section>
+
+      <section class="panel lesson" id="forest-competency" aria-labelledby="forest-competency-title">
+        <div class="panel-head">
+          <h2 id="forest-competency-title" tabindex="-1">Demonstrate Competency</h2>
+          <button type="button" class="close" hidden>Close section</button>
+        </div>
+        <ul>
+          <li>Explain how to manage website files</li>
+          <li>Describe and use HTML 5 semantic elements</li>
+          <li>Determine the elements to use when setting the structure of a webpage</li>
+          <li>Design and build a semantic wireframe</li>
+          <li>Create a webpage template</li>
+          <li>Insert comments in an HTML document</li>
+          <li>Add static content to a webpage template</li>
+          <li>Insert symbol codes and other character entities</li>
+          <li>Describe and use heading elements</li>
+          <li>Describe the benefits of validating web documents</li>
+          <li>Validate an HTML template</li>
+          <li>Create a home page from an HTML template</li>
+          <li>Add unique content to a webpage</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
 <script>
-  const wrapper = document.getElementById('wrapper');
-  const rabbit = document.getElementById('rabbit');
-  const infoBox = document.getElementById('infoBox');
-  const signRow = document.getElementById('signRow');
-  const signButtons = signRow.querySelectorAll('button');
-  let currentMessage = null;
+(() => {
+  const root = document.getElementById('forest-module');
+  if (!root || root.classList.contains('enhanced')) return;
 
-  function updatePositions() {
-    const rect = wrapper.getBoundingClientRect();
-    const size = Math.min(rect.width, rect.height);
-    const imageTop = (rect.height - size) / 2;
-    const imageBottom = imageTop + size;
+  const buttons = [...root.querySelectorAll('.sign')];
+  const panels = [...root.querySelectorAll('.lesson')];
+  const welcome = root.querySelector('.welcome');
+  const motion = root.querySelector('#forest-motion');
+  const text = root.querySelector('#forest-text');
+  const status = root.querySelector('#forest-status');
+  const scene = root.querySelector('.scene');
+  const content = root.querySelector('.content');
+  const landscape = root.querySelector('.landscape');
+  const rabbitButton = root.querySelector('#forest-rabbit');
+  const rabbitBubble = root.querySelector('#forest-rabbit-bubble');
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-    const pathY = imageTop + size * 0.87;
-    rabbit.style.bottom = `${rect.height - pathY}px`;
+  const rabbitMessages = [
+    "I'm not lost. I'm exploring an undocumented feature.",
+    "I'd ride faster, but Blackboard has speed limits.",
+    "Always wear a helmet and close your HTML tags.",
+    "My motorcycle runs on JavaScript.",
+    "I brake for semantic HTML.",
+    "404: Carrot Not Found.",
+    "There are two types of web developers: those who validate their HTML and those who eventually wish they had.",
+    "Never trust a rabbit who uses tables for page layout."
+  ];
 
-    infoBox.style.top = `${imageTop + 20}px`;
+  let active = null;
+  let textOnly = false; try{textOnly = localStorage.getItem('forest-text')==='1'}catch{}
+  let manuallyPaused = true; try{manuallyPaused = preference.matches || localStorage.getItem('forest-motion')!=='play'}catch{}
+  let rabbitTimer = null;
 
-    const signHeight = signRow.offsetHeight || 100;
-    signRow.style.top = `${imageBottom - signHeight - 15}px`;
+  function updateMotion() {
+    root.classList.toggle('paused', manuallyPaused || textOnly || document.hidden);
+    motion.textContent = manuallyPaused ? 'Resume animation' : 'Pause animation';
+
+    let message = 'Animation is playing.';
+    if (textOnly) message = 'Animations are off in text-only view.';
+    else if (manuallyPaused) message = 'Animation is paused.';
+    else if (document.hidden) message = 'Animation is temporarily paused while this page is hidden.';
+
+    if (status.textContent !== message) status.textContent = message;
   }
 
-  function showText(key) {
-    const messages = {
-      overview: `<strong>Module Overview</strong><p>Many of today's modern websites use some type of content management system or web framework. Both tools provide a means to create beautiful, responsive webpages more quickly than a standard text editor.</p><p>This chapter provides an introduction to Bootstrap, a popular front-end web framework used to create responsive webpages. You will learn how to create a webpage using Bootstrap's starter template, and then integrate and design a responsive navigation system using the Bootstrap framework. You will learn how to create a hero feature using the Bootstrap framework, to use the Bootstrap grid system to lay out webpage content, and to style text, images, and a table using the Bootstrap framework. Finally, you will learn about content management systems. You can see examples of themes built for developers <a href="https://themes.getbootstrap.com/official-themes/" target="_blank">on the official Bootstrap themes page</a>.</p>`,
-      why: `<strong>Why It Matters</strong><p>Content management systems (CMS) and web frameworks have revolutionized the way websites are built, offering developers efficient tools to create visually appealing and responsive webpages. In an era where user experience is paramount, these tools provide the speed and flexibility needed to stay competitive in the digital landscape.</p><p>Bootstrap, in particular, stands out as a frontrunner among web frameworks, known for its simplicity and robustness. Mastering Bootstrap enables developers to create responsive and mobile-friendly websites quickly, ensuring a seamless experience across various devices.</p><p>Understanding the importance of CMS platforms is equally crucial. These systems empower developers to efficiently manage website content, streamline workflows, and deliver dynamic and customizable websites to clients.</p>`,
-      activities: `<strong>Module Activities</strong><ol><li>Chapter 12 Reading</li><li>Chapter 12 - Lab 2</li></ol>`,
-      competency: `<strong>Demonstrate Competency</strong><ul><li>Describe the Bootstrap framework</li><li>Create a webpage using Bootstrap's starter template</li><li>Create a Bootstrap navbar</li><li>Integrate a Bootstrap hamburger menu</li><li>Style navigation links using Bootstrap</li><li>Define and create a jumbotron</li><li>Explain how to style text using Bootstrap</li><li>Write a jQuery document ready event</li><li>Describe and use the Bootstrap grid system</li><li>Explain how to style images using Bootstrap</li><li>Style a table using Bootstrap</li><li>Describe a content management system</li></ul>`
-    };
-
-    signButtons.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
-
-    if (currentMessage === key) {
-      infoBox.style.display = 'none';
-      infoBox.setAttribute('aria-hidden', 'true');
-      currentMessage = null;
-    } else {
-      infoBox.innerHTML = messages[key];
-      infoBox.style.display = 'block';
-      infoBox.setAttribute('aria-hidden', 'false');
-      document.querySelector(`button[onclick="showText('${key}')"]`).setAttribute('aria-expanded', 'true');
-      currentMessage = key;
+  function fitContent() {
+    if (textOnly) return;
+    root.classList.remove('below');
+    const width = landscape.getBoundingClientRect().width;
+    if (width <= 600 || content.getBoundingClientRect().height > width * 0.65) {
+      root.classList.add('below');
     }
   }
 
-  let direction = -1;
-  let speed = 250;
-  let positionX = window.innerWidth;
-  let lastTime = null;
-  let paused = false;
-  let pauseStart = null;
-  const pauseDuration = 3000;
+  function render() {
+    root.classList.toggle('text-only', textOnly);
+    text.setAttribute('aria-pressed', String(textOnly));
+    text.textContent = textOnly ? 'Return to forest view' : 'Text-only view';
+    motion.hidden = textOnly;
+    root.querySelector('.sign-row').hidden = textOnly;
+    welcome.hidden = textOnly || active !== null;
 
-  function animateRabbit(timestamp) {
-    if (!lastTime) lastTime = timestamp;
-    const deltaTime = (timestamp - lastTime) / 1000;
-    lastTime = timestamp;
+    buttons.forEach(button => {
+      const expanded = !textOnly && button.getAttribute('aria-controls') === active;
+      button.setAttribute('aria-expanded', String(expanded));
+    });
 
-    const rabbitWidth = rabbit.offsetWidth;
+    panels.forEach(panel => {
+      const shown = textOnly || panel.id === active;
+      panel.hidden = !shown;
+      panel.querySelector('.close').hidden = textOnly || panel.id !== active;
+    });
 
-    if (paused) {
-      if (!pauseStart) pauseStart = timestamp;
-      if (timestamp - pauseStart >= pauseDuration) {
-        paused = false;
-        pauseStart = null;
-        direction = 1;
-        rabbit.style.transform = "scaleX(-1)";
-        positionX = -rabbitWidth;
-      }
-      requestAnimationFrame(animateRabbit);
+    updateMotion();
+    fitContent();
+  }
+
+  function closePanel() {
+    const previous = buttons.find(button => button.getAttribute('aria-controls') === active);
+    active = null;
+    render();
+    if (previous) previous.focus();
+  }
+
+  function positionRabbitBubble() {
+    if (rabbitBubble.hidden) return;
+    const sceneRect = landscape.getBoundingClientRect();
+    const rabbitRect = rabbitButton.getBoundingClientRect();
+    if (rabbitRect.right <= sceneRect.left + landscape.clientLeft || rabbitRect.left >= sceneRect.left + landscape.clientLeft + landscape.clientWidth) {
+      rabbitBubble.hidden = true;
+      if (rabbitTimer) clearTimeout(rabbitTimer);
+      rabbitTimer = null;
       return;
     }
-
-    positionX += direction * speed * deltaTime;
-    rabbit.style.left = `${positionX}px`;
-
-    if (direction === -1 && positionX + rabbitWidth < 0) {
-      paused = true;
-    } else if (direction === 1 && positionX > window.innerWidth) {
-      direction = -1;
-      rabbit.style.transform = "scaleX(1)";
-      positionX = window.innerWidth;
-    }
-
-    requestAnimationFrame(animateRabbit);
+    requestAnimationFrame(positionRabbitBubble);
   }
 
-  window.addEventListener('load', () => {
-    updatePositions();
-    positionX = window.innerWidth;
-    rabbit.style.left = `${positionX}px`;
-    requestAnimationFrame(animateRabbit);
+  function showRabbitMessage() {
+    const message = rabbitMessages[Math.floor(Math.random() * rabbitMessages.length)];
+    rabbitBubble.textContent = message;
+    const wasHidden = rabbitBubble.hidden;
+    rabbitBubble.hidden = false;
+    if (wasHidden) positionRabbitBubble();
+    if (rabbitTimer) clearTimeout(rabbitTimer);
+  }
+
+  let lastKey=false; root.addEventListener('keydown',()=>lastKey=true); root.addEventListener('pointerdown',()=>lastKey=false);
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const id = button.getAttribute('aria-controls');
+    if (active === id) {
+      closePanel();
+      return;
+    }
+    active = id;
+    render();
+    if(lastKey) root.querySelector('#' + id + ' h2').focus();
+  }));
+
+  panels.forEach(panel => {
+    panel.querySelector('.close').addEventListener('click', closePanel);
   });
 
-  window.addEventListener('resize', updatePositions);
+  root.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && active && !textOnly) {
+      event.preventDefault();
+      closePanel();
+    }
+  });
+
+  motion.addEventListener('click', () => {
+    manuallyPaused = !manuallyPaused; try{localStorage.setItem('forest-motion',manuallyPaused?'pause':'play')}catch{}
+    root.classList.toggle('motion-opt-in', !manuallyPaused);
+    updateMotion();
+  });
+
+  text.addEventListener('click', () => {
+    textOnly = !textOnly; try{localStorage.setItem('forest-text',textOnly?'1':'0')}catch{}
+    render();
+    text.focus();
+  });
+
+  rabbitButton.addEventListener('click', showRabbitMessage);
+
+  const onPreference = event => {
+    manuallyPaused = event.matches;
+    root.classList.remove('motion-opt-in');
+    updateMotion();
+  };
+
+  if (preference.addEventListener) preference.addEventListener('change', onPreference);
+  else preference.addListener(onPreference);
+
+  document.addEventListener('visibilitychange', updateMotion);
+  window.addEventListener('resize', fitContent);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    let lastWidth = -1;
+    new ResizeObserver(entries => {
+      const width = entries[0].contentRect.width;
+      if (width !== lastWidth) {
+        lastWidth = width;
+        fitContent();
+      }
+    }).observe(scene);
+  }
+
+  root.classList.add('enhanced');
+  root.querySelector('.tools').hidden = false;
+  status.hidden = false;
+  render();
+})();
 </script>
 </body>
 </html>
