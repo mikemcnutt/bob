@@ -220,10 +220,10 @@ body {
   width:20%;
   max-width:200px;
 }
-#forest-module.enhanced .rabbit-trigger { animation:forest-rabbit-travel 24s linear infinite; }
+#forest-module.enhanced .rabbit-trigger { animation:forest-rabbit-travel 24s linear -7.3s infinite; }
 #forest-module.enhanced .butterfly.one { animation:forest-fly-one 11s linear -2s infinite; }
 #forest-module.enhanced .butterfly.two { animation:forest-fly-two 15s linear -3s infinite; }
-#forest-module.enhanced .rabbit { animation:forest-rabbit-facing 24s steps(1,end) infinite; }
+#forest-module.enhanced .rabbit { animation:forest-rabbit-facing 24s steps(1,end) -7.3s infinite; }
 @keyframes forest-rabbit-travel {
   0%, 8.333% { left:-30%; }
   41.667%, 50% { left:110%; }
@@ -335,7 +335,7 @@ body {
 #forest-module h1,#forest-module h2{color:#000}}
 
 #forest-module.paused .rabbit-trigger{animation:none;left:62%}
-#forest-module.paused .rabbit{animation:none;transform:none}
+#forest-module.paused .rabbit{animation:none;transform:scaleX(-1)}
 #forest-module.paused .butterfly{animation:none}
 #forest-module.paused .butterfly.one{left:18%;bottom:45%}
 #forest-module.paused .butterfly.two{left:78%;bottom:60%}
