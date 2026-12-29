@@ -530,11 +530,22 @@
 .m11 .dragon{animation:m11Bob 5s ease-in-out infinite}
 .m11 .girl{animation:m11Bob 6s ease-in-out infinite reverse}
 @keyframes m11Bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
-.m11 .boat{-webkit-box-reflect:below 2px linear-gradient(transparent 55%,rgba(255,255,255,.35))}
-.m11 .textbox.active{animation:m11Unroll .45s cubic-bezier(.2,.8,.3,1)}
+
+.m11 .textbox.active:not(.closing){animation:m11Unroll .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes m11Unroll{from{transform:translateX(-50%) scaleY(.08);opacity:.4}to{transform:translateX(-50%) scaleY(1);opacity:1}}
 .m11.m11-still .m11-mist,.m11.m11-still .m11-lantern,.m11.m11-still .dragon,.m11.m11-still .girl{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){.m11-mist,.m11-lantern,.m11 .dragon,.m11 .girl{animation:none!important}}
+.m11-tree{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;animation:m11Sway 7s ease-in-out infinite alternate}
+.m11-tree1{clip-path:ellipse(13% 17% at 11% 56%);transform-origin:11% 72%}
+.m11-tree2{clip-path:ellipse(15% 20% at 68% 50%);transform-origin:68% 72%;animation-duration:8.5s;animation-delay:-2s}
+.m11-tree3{clip-path:ellipse(14% 20% at 93% 44%);transform-origin:93% 68%;animation-duration:6.2s;animation-delay:-4s}
+@keyframes m11Sway{from{transform:rotate(-.55deg) skewX(-.4deg)}to{transform:rotate(.55deg) skewX(.4deg)}}
+.m11.m11-still .m11-tree{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.m11-tree{animation:none!important}}
+.m11-shimmer{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:6;pointer-events:none;background:repeating-linear-gradient(100deg,transparent 0 46px,rgba(255,255,255,.20) 52px,transparent 60px);background-size:220px 100%;mix-blend-mode:screen;animation:m11Shimmer 9s linear infinite;opacity:.55}
+@keyframes m11Shimmer{from{background-position:0 0}to{background-position:220px 0}}
+.m11.m11-still .m11-shimmer{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.m11-shimmer{animation:none!important}}
 </style>
 </head>
 <body><div class="m11">
@@ -572,7 +583,7 @@
 </g></defs>
 <use href="#m11-fret" transform="rotate(0 512 512)"/><use href="#m11-fret" transform="rotate(90 512 512)"/><use href="#m11-fret" transform="rotate(180 512 512)"/><use href="#m11-fret" transform="rotate(270 512 512)"/></svg>
     <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124446_4" alt="" class="backback">
-    <div class="m11-mist m11-mist1" aria-hidden="true"></div><div class="m11-mist m11-mist2" aria-hidden="true"></div><div class="m11-lantern" aria-hidden="true"></div><img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" class="backfront">
+    <div class="m11-mist m11-mist1" aria-hidden="true"></div><div class="m11-mist m11-mist2" aria-hidden="true"></div><div class="m11-lantern" aria-hidden="true"></div><img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" class="backfront"><div class="m11-shimmer" aria-hidden="true"></div><img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" aria-hidden="true" class="m11-tree m11-tree1"><img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" aria-hidden="true" class="m11-tree m11-tree2"><img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" aria-hidden="true" class="m11-tree m11-tree3">
     <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird1">
     <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird2">
     <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird3">
