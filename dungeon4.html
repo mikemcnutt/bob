@@ -480,6 +480,12 @@
 .m9-proc-title{font-family:'Cinzel',Georgia,serif;font-size:1.5rem;font-weight:700;margin:.4em 0}
 .m9-proc-name{font-family:'Cinzel',Georgia,serif;font-size:2rem;font-weight:700;color:#7b1d12;margin:.3em 0;overflow-wrap:anywhere}
 @media print{.m9 .completion-message{display:block!important}.m9-parchment{box-shadow:none}}
+@media print{
+ body.m9-printing-cert .m9 *{visibility:hidden}
+ body.m9-printing-cert .m9-parchment,body.m9-printing-cert .m9-parchment *{visibility:visible}
+ body.m9-printing-cert .m9-parchment{position:absolute;top:0;left:0;right:0;margin:0 auto}
+ body.m9-printing-cert .m9-article{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -986,7 +992,7 @@
   })();
 
   var pcBtn=document.getElementById('m9PrintCert');
-  if(pcBtn) pcBtn.addEventListener('click',function(){window.print()});
+  if(pcBtn) pcBtn.addEventListener('click',function(){document.body.classList.add('m9-printing-cert');window.print();setTimeout(function(){document.body.classList.remove('m9-printing-cert')},500)});window.addEventListener('afterprint',function(){document.body.classList.remove('m9-printing-cert')});
 </script>
 </div>
 </body>
