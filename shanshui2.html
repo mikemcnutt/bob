@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC&display=swap" rel="stylesheet">
+
+  <title>Module Overview</title>
+  <style>
+    .m11 body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+.m11 .top-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.m11 .top-wrapper header {
+  width: 100%;
+}
+
+.m11 .button-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+    .m11 h1 {
+      width: min(94%, 980px);
+      margin: 28px auto 20px;
+      padding: 18px clamp(22px, 5cqw, 64px);
+      box-sizing: border-box;
+      color: #35200f;
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-size: clamp(1.45rem, 3cqw, 2.25rem);
+      line-height: 1.3;
+      border: 3px solid #8a5a21;
+      border-radius: 10px;
+      background:
+        linear-gradient(90deg, rgba(113,72,23,.14), transparent 8%, transparent 92%, rgba(113,72,23,.14)),
+        linear-gradient(180deg, #f7e8b8 0%, #ead296 52%, #d9b96f 100%);
+      box-shadow:
+        0 8px 18px rgba(66, 40, 14, .24),
+        inset 0 0 0 2px rgba(255, 248, 213, .65),
+        inset 0 0 22px rgba(104, 58, 12, .16);
+    }
+
+   
+
+    .m11 .button {
+      position: relative;
+      min-width: 210px;
+      min-height: 56px;
+      padding: 10px 20px;
+      color: #fffdf2;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+      border: 2px solid #214c2d;
+      text-align: center;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #43875a 0%, #24613a 100%);
+      box-shadow:
+        0 5px 10px rgba(24, 67, 39, .22),
+        inset 0 1px 0 rgba(255, 255, 255, .24);
+      transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease;
+	    overflow: hidden;
+    }
+
+    .m11 .button:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 15px rgba(24, 67, 39, .28),
+        inset 0 1px 0 rgba(255, 255, 255, .24);
+    }
+
+    .m11 .button:focus-visible {
+      outline: 3px solid #7b3f00;
+      outline-offset: 3px;
+    }
+
+    .m11 .button[aria-expanded="true"] {
+      color: #243017;
+      border-color: #7b541e;
+      background: linear-gradient(180deg, #f2dda1 0%, #dcb86e 100%);
+    }
+
+	.m11 .particle
+{
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	background: #fff;
+	border-radius: 50%;
+	pointer-events: none;
+	opacity: 1;
+	transform: translate(0, 0);
+	animation: particleAnim .55s ease-out forwards;
+}
+@keyframes particleAnim {
+	to
+	{
+		opacity: 0;
+		transform: translate(var(--tx), var(--ty)) scale(5);
+	}
+}
+
+    .m11 .image-container {
+      position: relative;
+      display: inline-block;
+      margin-top: 20px;
+      overflow: hidden;
+      width: 1024px;
+      height: 1024px;
+    }
+
+    .m11 main {
+      position: relative;
+    }
+
+    .m11 .image-container img.backback,
+    .m11 .image-container img.backfront {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1024px;
+      height: 1024px;
+    }
+
+    .m11 .image-container img.backback {
+      z-index: 1;
+    }
+
+    .m11 .image-container img.backfront {
+      z-index: 5;
+    }
+
+    .m11 .dragon {
+      position: absolute;
+      bottom: 145px;
+      left: 46%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 170px;
+    }
+
+        .m11 .girl {
+      position: absolute;
+      bottom: 158px;
+      left: 31%;
+      transform: translateX(-50%);
+      z-index: 6;
+      width: 100px;
+    }
+
+    .m11 .bird {
+      opacity: 0;
+      position: absolute;
+      height: 23px !important;
+ 
+      object-fit: contain;
+      z-index: 3;
+    }
+
+    .m11 .bird1 {
+      top: 320px;
+      left: -120px;
+      animation: flyacross1 15s linear infinite;
+    }
+
+    .m11 .bird2 {
+      top: 330px;
+      left: -120px;
+      animation: flyacross2 18s linear infinite;
+    }
+
+    .m11 .bird3 {
+      top: 340px;
+      left: -120px;
+      animation: flyacross3 16s linear infinite;
+    }
+
+    @keyframes flyacross1 {
+      0% { left: -120px; top: 320px; opacity: 0; }
+      10% { opacity: 1; }
+      40% { opacity: 1; top: 270px; }
+      100% { left: 1024px; top: 295px; opacity: 0; }
+    }
+
+    @keyframes flyacross2 {
+      0% { left: -120px; top: 330px; opacity: 0; }
+      10% { opacity: 1; }
+      40% { opacity: 1; top: 210px; }
+      100% { left: 1024px; top: 315px; opacity: 0; }
+    }
+
+    @keyframes flyacross3 {
+      0% { left: -120px; top: 340px; opacity: 0; }
+      10% { opacity: 1; }
+      40% { opacity: 1; top: 170px; }
+      100% { left: 1024px; top: 325px; opacity: 0; }
+    }
+
+    .m11 .boat {
+      position: absolute;
+      bottom: 200px;
+      right: -200px;
+      height: 100px;
+      z-index: 6;
+      animation: sailleft 27s linear infinite;
+    }
+
+    @keyframes sailleft {
+      0% { right: -200px; bottom: 200px; opacity: 0; }
+      10% { opacity: 1; }
+      50% { opacity: 1; bottom: 265px; }
+      100% { right: 110%; bottom: 335px; opacity: 0; }
+    }
+
+    .m11 .textbox {
+      display: block;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px) scale(.98);
+      width: min(600px, calc(100cqw - 40px));
+      max-height: 82vh;
+      background: url('https://elearning.kctcs.edu/bbcswebdav/xid-524184273_4') no-repeat center;
+      background-size: 100% 100%;
+      padding: 58px 64px 48px;
+      box-sizing: border-box;
+      color: #2f2115;
+      font: 17px/1.65 Georgia, 'Times New Roman', serif;
+      border-radius: 8px;
+      overflow: hidden;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      z-index: 1000;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity .35s ease,
+        transform .35s ease,
+        visibility 0s linear .35s;
+    }
+
+    .m11 .textbox::-webkit-scrollbar {
+      display: none;
+    }
+
+    .m11 .textbox.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0) scale(1);
+      transition-delay: 0s;
+    }
+
+    .m11 .textbox.closing {
+      pointer-events: none;
+      transform-origin: center;
+      animation: rollUpDesktop .45s cubic-bezier(.55, 0, .8, .2) forwards;
+    }
+
+    @keyframes rollUpDesktop {
+      0% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scaleX(1) scaleY(1);
+        filter: brightness(1);
+      }
+      65% {
+        opacity: .92;
+        transform: translateX(-50%) translateY(0) scaleX(.98) scaleY(.32);
+        filter: brightness(.96);
+      }
+      100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(0) scaleX(.9) scaleY(.06);
+        filter: brightness(.82);
+      }
+    }
+
+    #textboxContent {
+      max-width: 470px;
+      max-height: calc(82vh - 220px);
+      margin: 12px auto;
+      padding: 20px 26px;
+      box-sizing: border-box;
+      text-align: left;
+      overflow-y: auto;
+      border: 1px solid rgba(111, 74, 31, .38);
+      border-radius: 4px;
+      background: rgba(255, 248, 218, .82);
+      box-shadow: inset 0 0 24px rgba(111, 74, 31, .12);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    #textboxContent h2 {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      color: #4b2d16;
+      font-family: 'Noto Serif SC', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      text-align: center;
+      border-bottom: 2px solid rgba(123, 84, 30, .55);
+    }
+
+    #textboxContent p {
+      margin: 0 0 1rem;
+    }
+
+    #textboxContent ul {
+      margin: .75rem 0 1rem;
+      padding-left: 1.35rem;
+    }
+
+    #textboxContent li + li {
+      margin-top: .55rem;
+    }
+
+    #textboxContent::-webkit-scrollbar {
+      display: none;
+    }
+
+    .m11 .close-btn {
+      cursor: pointer;
+      min-height: 44px;
+      padding: 8px 18px;
+      border: 2px solid #6f461c;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #8b5b27 0%, #5e3515 100%);
+      color: #fff9df;
+      font: 700 15px/1.2 Arial, sans-serif;
+      box-shadow: 0 4px 8px rgba(55, 31, 12, .25), inset 0 1px 0 rgba(255,255,255,.22);
+    }
+
+    .m11 .close-btn:hover {
+      background: linear-gradient(180deg, #9b6a32 0%, #6c401d 100%);
+    }
+
+    .m11 .close-btn:focus-visible {
+      outline: 3px solid #174f2d;
+      outline-offset: 3px;
+    }
+
+    .m11 .close-btn-bottom {
+      display: block;
+      margin: 16px auto 0;
+    }
+
+    @media (min-width: 601px) and (max-width: 1100px) {
+      .m11 body {
+        overflow-x: hidden;
+      }
+
+      .m11 .top-wrapper,
+      .m11 main {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+      }
+
+      .m11 .top-wrapper header,
+      .m11 nav,
+      .m11 .button-container {
+        width: 100%;
+        margin-inline: auto;
+      }
+
+      .m11 .button-container {
+        max-width: 900px;
+        padding-inline: 24px;
+      }
+
+      .m11 .image-container {
+        display: block;
+        width: 100%;
+        max-width: 1024px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        margin: 20px auto 0;
+      }
+
+      .m11 .image-container img.backback,
+      .m11 .image-container img.backfront {
+        width: 100%;
+        height: 100%;
+      }
+
+      .m11 .textbox {
+        left: 50%;
+        width: min(600px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+    }
+
+	  	@media (max-width: 600px) {
+
+ .m11 .button-container {
+   width: 100%;
+   padding: 0 12px;
+   box-sizing: border-box;
+   justify-content: center;
+ }
+
+ .m11 .button {
+   flex: 0 1 360px;
+   width: 88%;
+   min-width: 0;
+   max-width: 360px;
+   margin-inline: auto;
+ }
+
+ .m11 .image-container {
+   display:none;
+ }
+
+  .m11 .textbox {
+    display: none;
+    position: static;
+    width: 88%;
+    max-width: 520px;
+    max-height: none;
+    margin: 22px auto 40px;
+    padding: 48px clamp(24px, 8cqw, 48px) 38px;
+    transform: none;
+    overflow: visible;
+  }
+
+  .m11 .textbox.active {
+    display: block;
+    transform: none;
+  }
+
+  .m11 .textbox.closing {
+    transform-origin: center;
+    animation-name: rollUpMobile;
+  }
+
+  @keyframes rollUpMobile {
+    0% {
+      opacity: 1;
+      transform: scaleX(1) scaleY(1);
+      filter: brightness(1);
+    }
+    65% {
+      opacity: .92;
+      transform: scaleX(.98) scaleY(.32);
+      filter: brightness(.96);
+    }
+    100% {
+      opacity: 0;
+      transform: scaleX(.9) scaleY(.06);
+      filter: brightness(.82);
+    }
+  }
+
+  #textboxContent {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 10px auto;
+    padding: 18px;
+    overflow: visible;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .m11 .particle {
+    display: none;
+  }
+}
+  
+/* Pavilion window. The painting remains a separate animation layer. */
+.m11 .m11{min-height:1050px}
+.m11 .pavilion{display:none}
+@media(min-width:601px){
+ .m11 .pavilion{
+  display:block;position:relative;isolation:isolate;
+  width:min(1068px,calc(100% - 24px));box-sizing:border-box;
+  padding:clamp(14px,2cqw,22px);margin:24px auto 32px;
+  background:repeating-linear-gradient(4deg,#2e0e071f 0 1px,transparent 1px 4px, #eaaa6615 5px,transparent 7px 11px),
+    linear-gradient(120deg,#502418,#88432b 25%,#5a261a 53%,#79391f 78%,#36140e);
+  box-shadow:0 9px 20px #31170d38,inset 0 0 0 2px #351610,inset 0 0 0 3px #be874d,inset 0 0 0 6px #59271b,inset 0 0 0 7px #35160f,inset 0 0 0 8px #995633;
+ }
+ .m11 .pavilion .image-container{display:block;width:100%;height:auto;aspect-ratio:1;margin:0;isolation:isolate;
+  box-shadow:0 0 0 2px #391810,0 0 0 3px #e3b972,0 0 0 5px #532012}
+ .m11 .pavilion .image-container img.backback,.pavilion .image-container img.backfront{width:100%;height:100%}
+ .m11 .pavilion .image-container:after{content:"";position:absolute;inset:0;z-index:9;pointer-events:none;box-shadow:inset 2px 4px 15px #29110559}
+ .m11 .window-fret{position:absolute;inset:0;width:100%;height:100%;z-index:10;pointer-events:none;filter:drop-shadow(1px 3px 2px #34160d55)}
+}
+.m11{container-type:inline-size}
+.m11-article{max-width:760px;margin:1em auto;text-align:left;background:#fff8da;color:#2f2115;padding:1.2em 1.5em;border:1px solid #b08d4f;border-radius:8px}
+.m11 .m11-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:.5em}
+.m11 .m11-tools button{min-height:44px;padding:.5em 1.2em;border:2px solid #214c2d;background:#24613a;color:#fffdf2;border-radius:10px;cursor:pointer;font:inherit}
+.m11.m11-still .bird,.m11.m11-still .boat{animation-play-state:paused!important}
+@media (forced-colors:active){.m11 .pavilion,.m11 .image-container{display:none!important}.m11-article{background:Canvas;color:CanvasText;border-color:CanvasText}}
+@media print{.m11 .pavilion,.m11 nav,.m11 .m11-tools,.m11 .textbox{display:none!important}.m11-article{display:block!important;background:#fff;color:#000;break-inside:avoid}}
+</style>
+</head>
+<body><div class="m11">
+  <div class="top-wrapper">
+   <header> <h1>Module 11 - Creating Interactivity with CSS and JavaScript</h1><div class="m11-tools"><button type="button" id="m11Text" aria-pressed="false" hidden>Text-only view</button><button type="button" id="m11Motion" aria-pressed="false" hidden>Resume animations</button></div></header>
+  <nav>
+<div class="button-container">
+  <button class="button" type="button" aria-expanded="false" aria-controls="infoTextbox" data-m11="0">Module Overview</button>
+
+  <button class="button" type="button" aria-expanded="false" aria-controls="infoTextbox" data-m11="1">Why It Matters</button>
+
+  <button class="button" type="button" aria-expanded="false" aria-controls="infoTextbox" data-m11="2">Module Activities</button>
+
+  <button class="button" type="button" aria-expanded="false" aria-controls="infoTextbox" data-m11="3">Demonstrate Competency</button>
+</div>
+
+  </nav></div>
+<main>
+  <div class="textbox" id="infoTextbox">
+    <button class="close-btn" type="button" onclick="hideTextbox()">Roll Up Scroll</button>
+    <div id="textboxContent">Content goes here.</div>
+    <button class="close-btn close-btn-bottom" type="button" onclick="hideTextbox()">Roll Up Scroll</button>
+  </div>
+
+  <div class="pavilion"><div class="image-container"><svg class="window-fret" viewBox="0 0 1024 1024" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="m11-joinery" d="M0 14H512 M14 0V512 M0 146H39V93H66V66H93V39H146V0 M14 119H39 M119 14V39 M14 66H39V39H66V14 M14 93H66 M93 14V66 M39 14V39H14 M93 39H119 M39 93V119 M146 14L166 34H220L240 14 M14 146L34 166V220L14 240 M174 14V34 M212 14V34 M14 174H34 M14 212H34"/>
+<g id="m11-fret" fill="none" stroke-linejoin="miter" stroke-linecap="square">
+<use href="#m11-joinery" stroke="#35160f" stroke-width="9"/>
+<use href="#m11-joinery" stroke="#71331f" stroke-width="6"/>
+<use href="#m11-joinery" stroke="#ae6940" stroke-width="1.3" transform="translate(-1 -1)"/>
+<path d="M14 14H512 M14 14V512" stroke="#d9a75b" stroke-width="1.4"/>
+<path d="M39 28L50 39L39 50L28 39Z" fill="#472016" stroke="#deb16b" stroke-width="2"/>
+<path d="M39 34L44 39L39 44L34 39Z" fill="#f0c77d"/>
+</g></defs>
+<use href="#m11-fret" transform="rotate(0 512 512)"/><use href="#m11-fret" transform="rotate(90 512 512)"/><use href="#m11-fret" transform="rotate(180 512 512)"/><use href="#m11-fret" transform="rotate(270 512 512)"/></svg>
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124446_4" alt="" class="backback">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124447_4" alt="" class="backfront">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird1">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird2">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524528029_4" alt="" class="bird bird3">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524124448_4" alt="" class="boat">
+    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524269578_4" alt="" class="dragon">
+	    <img src="https://elearning.kctcs.edu/bbcswebdav/xid-524789327_4" alt="" class="girl">
+  </div>
+</div>
+</main>
+ <article class="m11-article">
+    <h2>Module Overview</h2>
+    <p>Most modern websites include some form of interactivity. Interactivity is commonly integrated within a website using CSS and JavaScript, a web programming language used to enhance a website and create interactivity. An effective way to create interesting and useful webpages is to include dynamic content to make the webpage interactive. One way to engage and interact with customers on a webpage is to use JavaScript code to display messages.</p>
+        <p>In this chapter, you will explore how to integrate animation on a webpage using CSS and JavaScript. You will learn how to use the CSS transform property to make elements move on a webpage. You will also use CSS to create an animation using keyframes. Next, you will learn how to create an external JavaScript file and write several functions. Finally, you will learn how to reference the external JavaScript file within an HTML webpage.</p>
+        <p>We will also be taking Test 3 this module which covers the material from the chapters 7, 8 and 9 of the book. The test consists of 25 multiple choice questions and has no time limit. There is only 1 attempt allowed. </p>
+      
+  </article>
+<article class="m11-article">
+  <h2>Why It Matters</h2>
+    <p>Interactivity is a cornerstone of modern website design, enhancing user engagement and enriching the browsing experience. By leveraging CSS and JavaScript, web developers can infuse websites with dynamic content and interactive elements, fostering deeper connections with visitors. Incorporating animation adds visual interest and liveliness to webpages, capturing attention and encouraging exploration.</p>
+        <p>In this chapter, you'll discover techniques for integrating animation using CSS and JavaScript. You'll learn how to use CSS transform properties to animate webpage elements, creating captivating visual effects. Additionally, you'll explore CSS keyframes to craft complex animations with precise control. By creating external JavaScript files and writing functions, you'll enhance website interactivity and functionality, enabling seamless user interactions.</p>
+        <p>Mastering these techniques empowers you to create compelling and interactive web experiences that keep visitors engaged and entertained. Whether you're animating elements or adding dynamic functionality, CSS and JavaScript are powerful tools for elevating website design and delivering memorable user experiences.</p>
+   
+  </article>
+<article class="m11-article">
+    <h2>Module Activities</h2>
+    <ul>
+          <li>Test 3 - This test covers the material from chapters 7-9. Test questions may be in the form of fill in the blank, multiple answer, multiple choice, short answer and/or true/false.</li>
+                  <li>Chapter 10 Reading</li>
+          <li>Chapter 10 - Lab 2</li>
+          <li>C10 Extend Your Knowledge: Using jQuery</li>
+        </ul>
+  </article>
+<article class="m11-article">
+<h2>Demonstrate Competency</h2>
+<ul>
+          <li>Use the CSS transform property</li>
+          <li>Create animations with CSS keyframes</li>
+          <li>Understand JavaScript</li>
+          <li>Describe JavaScript code</li>
+          <li>Understand and use the script element</li>
+          <li>Understand where JavaScript code may be written</li>
+          <li>Create an external JavaScript file</li>
+          <li>Create JavaScript functions</li>
+          <li>Understand events</li>
+          <li>Use an onclick event handler</li>
+        </ul>
+  </article>
+<script>
+  let lastActiveButton = null;
+  let closeTimer = null;
+
+  function showTextbox(button, content) {
+    const textbox = document.getElementById('infoTextbox');
+    const textboxContent = document.getElementById('textboxContent');
+
+    if (button.getAttribute('aria-expanded') === 'true' && textbox.classList.contains('active')) {
+      hideTextbox(false);
+      return;
+    }
+
+    window.clearTimeout(closeTimer);
+    textbox.classList.remove('closing');
+    buttons.forEach(item => item.setAttribute('aria-expanded', 'false'));
+    button.setAttribute('aria-expanded', 'true');
+    lastActiveButton = button;
+    textboxContent.innerHTML = content;
+    textbox.classList.add('active');
+
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.setTimeout(() => {
+        textbox.scrollIntoView({
+          behavior: reducedMotion ? 'auto' : 'smooth',
+          block: 'start'
+        });
+      }, reducedMotion ? 0 : 80);
+    }
+  }
+
+  function hideTextbox(returnFocus = true) {
+    const textbox = document.getElementById('infoTextbox');
+
+    if (!textbox.classList.contains('active') || textbox.classList.contains('closing')) {
+      return;
+    }
+
+    buttons.forEach(item => item.setAttribute('aria-expanded', 'false'));
+
+    const finishClose = () => {
+      textbox.classList.remove('active', 'closing');
+      if (returnFocus && lastActiveButton) {
+        lastActiveButton.focus();
+      }
+    };
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      finishClose();
+      return;
+    }
+
+    textbox.classList.add('closing');
+    closeTimer = window.setTimeout(finishClose, 460);
+  }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.getElementById('infoTextbox').classList.contains('active')) {
+      hideTextbox();
+    }
+  });
+
+  
+  const buttons = document.querySelectorAll('.button');
+  buttons.forEach(button => {
+    button.addEventListener('click', function (e) {
+      const rect = button.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      for (let i = 0; i < 6; i++) { 
+        createParticle(x, y, button);
+      }
+    });
+  });
+
+  function createParticle(x, y, button) {
+    const particle = document.createElement('div');
+    particle.classList.add('particle');
+
+    particle.style.left = `${x}px`;
+    particle.style.top = `${y}px`;
+
+    const angle = Math.random() * 2 * Math.PI;
+    const distance = Math.random() * 60 + 10; 
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
+
+    particle.style.setProperty('--tx', `${tx}px`);
+    particle.style.setProperty('--ty', `${ty}px`);
+
+    button.appendChild(particle);
+
+    setTimeout(() => particle.remove(), 550); 
+  }
+
+  // ADA layer: articles are source of truth
+  (function(){
+    var root=document.querySelector('.m11');
+    var arts=[...root.querySelectorAll('.m11-article')];
+    var btns=[...root.querySelectorAll('[data-m11]')];
+    arts.forEach(a=>a.hidden=true);
+    btns.forEach(function(b,i){
+      b.addEventListener('click',function(){ showTextbox(b, arts[i].innerHTML); });
+    });
+    var tb=document.getElementById('m11Text'), mb=document.getElementById('m11Motion');
+    function textOnly(on){
+      tb.setAttribute('aria-pressed',String(on)); tb.textContent=on?'Scene view':'Text-only view';
+      arts.forEach(a=>a.hidden=!on);
+      root.querySelectorAll('nav,.pavilion').forEach(el=>el.hidden=on);
+      try{localStorage.setItem('m11-text',on?'1':'0')}catch(e){}
+    }
+    tb.hidden=false;
+    var start=false; try{start=localStorage.getItem('m11-text')==='1'}catch(e){}
+    if(start) textOnly(true);
+    tb.addEventListener('click',function(){textOnly(tb.getAttribute('aria-pressed')!=='true')});
+    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function motion(on){
+      root.classList.toggle('m11-still',!on);
+      mb.setAttribute('aria-pressed',String(on)); mb.textContent=on?'Pause animations':'Resume animations';
+      try{localStorage.setItem('m11-motion',on?'1':'0')}catch(e){}
+    }
+    mb.hidden=false;
+    var mstart=false; try{mstart=localStorage.getItem('m11-motion')==='1'}catch(e){}
+    motion(mstart && !reduced);
+    mb.addEventListener('click',function(){motion(mb.getAttribute('aria-pressed')!=='true')});
+  })();
+</script>
+
+</div></body>
+</html>
