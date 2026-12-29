@@ -397,16 +397,13 @@
 .m14 .m14-curtain-l{left:0;transform:translateX(-102%)}
 .m14 .m14-curtain-r{right:0;transform:translateX(102%)}
 .m14.m14-curtains-closed .m14-curtain{transform:translateX(0);transition-duration:.7s}
-.m14 .m14-steam{position:relative;height:0}
-.m14 .m14-steam i{position:absolute;bottom:6px;width:8px;height:34px;border-radius:50%;background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.65),rgba(255,255,255,0));filter:blur(3px);animation:m14Steam 3s ease-in-out infinite}
-@keyframes m14Steam{0%{transform:translateY(8px) scaleY(.7);opacity:0}40%{opacity:.9}100%{transform:translateY(-16px) scaleY(1.15);opacity:0}}
-@media (prefers-reduced-motion:reduce){.m14 .m14-bulbs i,.m14 .m14-steam i{animation:none!important}.m14 .m14-curtain{transition:none!important}.m14 .movie-title{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.m14 .m14-bulbs i,.m14 .m14-curtain{transition:none!important}.m14 .movie-title{transition:none!important}}
 @media print{.m14 .marquee-wrapper,.m14 .theater,.m14 .m14-tools,.m14 .marquee-heading,.m14 #lineup-toggle,.m14 #scroll-control{display:none!important}.m14-article{display:block!important;background:#fff;color:#000;break-inside:avoid}}
 .m14 .marquee-heading{animation:m14BulbChase .9s steps(3) infinite}
 @keyframes m14BulbChase{from{background-position:top 2px left 0,bottom 2px left 0,0 0}to{background-position:top 2px left 20px,bottom 2px left -20px,0 0}}
 .m14.m14-textonly{min-height:0!important;padding-bottom:1.5em}
 @media (prefers-reduced-motion:reduce){.m14 .marquee-heading{animation:none!important}}
-.m14.m14-paused .marquee-heading,.m14.m14-paused .m14-steam i{animation:none!important}
+.m14.m14-paused .marquee-heading{animation:none!important}
 .m14.m14-paused .m14-curtain,.m14.m14-paused .movie-title{transition:none!important}
 </style>
 </head>
@@ -508,7 +505,7 @@
           <div class="scrolling-text" id="text-content">
             <div class="theater-welcome">
               <p>Welcome to the Advanced CSS Theater! Click on any movie poster above for a free screening!</p>
-              <div class="m14-steam" aria-hidden="true"><i style="left:46%"></i><i style="left:50%;animation-delay:1s"></i><i style="left:54%;animation-delay:2s"></i></div><svg class="welcome-popcorn" viewBox="0 0 160 170" width="160" height="170" aria-hidden="true" focusable="false">
+              <svg class="welcome-popcorn" viewBox="0 0 160 170" width="160" height="170" aria-hidden="true" focusable="false">
                 <defs>
                   <clipPath id="popcorn-bucket-clip">
                     <path d="M17 63h126l-18 91q-45 16-90 0z"/>
