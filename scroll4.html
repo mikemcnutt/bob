@@ -105,10 +105,7 @@ input{width:22px;height:22px;flex:none;accent-color:#643019}
 .m15 #seal{transition:transform .45s ease,opacity .45s ease}
 .m15.open #seal{visibility:visible!important;opacity:0;transform:scale(1.25) rotate(-6deg);pointer-events:none}
 .m15 #medallion{transition:transform .3s ease}
-.m15 .m15-stamp{display:inline-block;border:3px double #7a1f2b;color:#7a1f2b;border-radius:50%;padding:.6em .8em;font-weight:700;transform:rotate(-8deg)}
-.m15.motion .m15-stamp{animation:m15Stamp .45s ease}
-@keyframes m15Stamp{0%{transform:scale(2.2) rotate(-20deg);opacity:0}60%{transform:scale(.92) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
-@media (prefers-reduced-motion:reduce){.m15 .candle,.m15 .m15-stamp{animation:none!important}.m15 #seal{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.m15 .candle,.m15 #seal{transition:none!important}}
 </style><!-- Copyright (c) 2012 by Brian J. Bonislawsky DBA Astigmatic (AOETI)
 (astigma@astigmatic.com), with Reserved Font Names "Parisienne"
 
@@ -334,7 +331,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <label><input type="checkbox" autocomplete="off">I’ve verified that my GitHub Pages link opens the published website.</label>
 <label><input type="checkbox" autocomplete="off">I’ve submitted all three items in Blackboard.</label>
 </div>
-<span id="medallion" hidden aria-hidden="true"><span class="m15-stamp">✓ Complete</span></span>
+<span id="medallion" hidden aria-hidden="true">✓</span>
 <output id="status" aria-atomic="true"></output>
 <div class="divider" aria-hidden="true"></div>
 <h2>The Final Chapter</h2>
