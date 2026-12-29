@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7 - Responsive Design Part 2</title>
+<style>
+.m7{container-type:inline-size;font:1.125rem/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:#26221a}
+.m7 h1{text-align:center;font-size:clamp(1.4rem,3cqw,2rem);font-family:"Comic Sans MS","Segoe Print",cursive}
+.m7 .m7-pad{position:relative;max-width:80ch;margin:1em auto;padding:2.5em 2em 1.5em 4em;background:#fdf6c2;box-shadow:1px 1px 2px 2px rgba(0,0,0,.2);
+background-image:linear-gradient(rgba(153,204,255,.35) .1em,transparent .1em);background-size:100% 1.6em}
+.m7 .m7-pad::after{content:"";position:absolute;top:0;bottom:0;left:2.5em;border-left:solid .1em #f4a7a7}
+.m7 .m7-row{display:flex;align-items:center;gap:.6em;min-height:44px}
+.m7 .m7-row input{width:24px;height:24px;accent-color:#00467f}
+.m7 .m7-row label{cursor:pointer;font-family:"Comic Sans MS","Segoe Print",cursive;font-size:1.2rem}
+.m7 .m7-viewed{font:700 .85rem system-ui;color:#14532d}
+.m7 :focus-visible{outline:3px solid #00467f;outline-offset:2px}
+.m7 .m7-progress{font-weight:700;margin:.5em 0}
+.m7 .m7-bar{height:10px;background:#e7d98a;border:1px solid #8a7a2e;border-radius:5px;overflow:hidden}
+.m7 .m7-fill{height:100%;width:0;background:#b45309;transition:width .4s}
+.m7 .m7-stamp{display:inline-block;transform:rotate(-8deg);border:3px solid #b91c1c;color:#b91c1c;font:700 1.3rem system-ui;padding:.1em .5em;border-radius:6px;margin:.5em 0}
+.m7 .m7-demo{border:2px dashed #8a7a2e;padding:1em;margin:1em 0;background:#fffdf0}
+.m7 .m7-stage{margin:0 auto;border:2px solid #444;background:#fff;padding:.5em;transition:max-width .3s}
+.m7 .m7-cols{display:grid;gap:.5em;grid-template-columns:1fr}
+.m7 .m7-cols div{background:#dbeafe;border:1px solid #2563eb;padding:.5em;text-align:center}
+.m7 input[type=range]{width:100%;min-height:44px}
+@media print{.m7 .m7-tools,.m7 .m7-demo{display:none!important}.m7 .m7-panel{display:block!important}.m7 .m7-pad{background:#fff;box-shadow:none}}
+@media (forced-colors:active){.m7 .m7-pad,.m7 .m7-stage{background:Canvas;color:CanvasText}.m7 button{border:2px solid ButtonText}}
+@media (prefers-reduced-motion:reduce){.m7 *{animation:none!important;transition:none!important}}
+</style></head><body>
+<main class="m7">
+<h1>Module 7 - Responsive Design Part 2: Designing for Tablet and Desktop Devices</h1>
+<div class="m7-pad">
+<p>Check a box to open that section on the pad.</p>
+<div class="m7-row"><input type="checkbox" id="m7-overview" aria-controls="m7-section-overview"><label for="m7-overview">Module Overview <span class="m7-viewed" hidden>✓ viewed</span></label></div><div class="m7-row"><input type="checkbox" id="m7-matters" aria-controls="m7-section-matters"><label for="m7-matters">Why It Matters <span class="m7-viewed" hidden>✓ viewed</span></label></div><div class="m7-row"><input type="checkbox" id="m7-activities" aria-controls="m7-section-activities"><label for="m7-activities">Module Activities <span class="m7-viewed" hidden>✓ viewed</span></label></div><div class="m7-row"><input type="checkbox" id="m7-competency" aria-controls="m7-section-competency"><label for="m7-competency">Demonstrate Competency <span class="m7-viewed" hidden>✓ viewed</span></label></div>
+<div class="m7-tools" hidden>
+<p class="m7-progress" id="m7-progress" aria-live="polite">0 of 4 sections checked off</p>
+<div class="m7-bar" aria-hidden="true"><div class="m7-fill" id="m7-fill"></div></div>
+<p class="m7-stamp" id="m7-stamp" hidden>DONE ✓</p>
+<div class="m7-demo">
+<h2>Try it: drag the breakpoint</h2>
+<label for="m7-width">Reading area width: <span id="m7-width-label">360px — phone, 1 column</span></label>
+<input type="range" id="m7-width" min="320" max="1100" step="10" value="360">
+<div class="m7-stage" id="m7-stage" style="max-width:360px" aria-hidden="true">
+<div class="m7-cols" id="m7-cols"><div>Article 1</div><div>Article 2</div><div>Article 3</div></div>
+</div>
+<p id="m7-demo-note">Below 600px: one column. 600–899px: two columns (tablet). 900px and up: three columns (desktop).</p>
+</div>
+</div>
+<section id="m7-section-overview" class="m7-panel" aria-labelledby="m7-h-overview"><h2 id=m7-h-overview tabindex=-1>Module Overview</h2>
+ <p>As you learned in Chapter 5, the responsive web design approach styles content differently depending upon the type of device used to view the site. The mobile-first approach focuses on styling content appropriately for smaller, mobile devices. It also uses a single-column layout to prevent horizontal scrolling and minimize vertical scrolling. This layout creates a more enjoyable experience for users of mobile devices.</p><br>
+  <p>The design process for tablet and desktop displays allows more flexibility with the webpage layout. A tablet design can use a two-column layout, while a desktop design can use a multicolumn layout. Designing layouts for tablet and desktop displays is simplified through the use of media queries. Media queries are essential to responsive web design because they let you customize layouts for various viewport sizes. If you take a mobile-first approach, use media queries to create the desired look for various-sized viewports, such as tablet, laptop, desktop, and larger desktop viewports.</p></section><section id="m7-section-matters" class="m7-panel" aria-labelledby="m7-h-matters"><h2 id=m7-h-matters tabindex=-1>Why It Matters</h2>
+<p>Responsive web design is essential in today's multi-device world, ensuring that website content is styled appropriately for various devices. The mobile-first approach prioritizes the user experience on smaller screens, using a single-column layout to eliminate horizontal scrolling and minimize vertical scrolling. This method creates a more enjoyable and accessible experience for mobile users, who make up a significant portion of web traffic.</p><br>
+<p>As screen sizes increase, such as with tablets and desktops, responsive design offers more layout flexibility. Tablets can benefit from two-column layouts, while desktops can utilize multicolumn designs. This adaptability is made possible through media queries, which are crucial to responsive web design. Media queries allow developers to customize layouts for different viewport sizes, ensuring that the website looks and functions optimally across all devices. By adopting a mobile-first approach and leveraging media queries, you can create seamless and intuitive user experiences, regardless of the device used to access the site.</p></section><section id="m7-section-activities" class="m7-panel" aria-labelledby="m7-h-activities"><h2 id=m7-h-activities tabindex=-1>Module Activities</h2>
+      <ul>
+    <li>Chapter 6 Reading</li> 
+    <li>Chapter 6 - Lab 2</li> 
+    <li>Final Project Theme</li> 
+    </ul></section><section id="m7-section-competency" class="m7-panel" aria-labelledby="m7-h-competency"><h2 id=m7-h-competency tabindex=-1>Demonstrate Competency</h2>
+     <ul>
+    <li>Identify and use media query expressions</li> 
+    <li>Explain the design principles of a tablet website</li> 
+    <li>Insert a media query to target tablet viewports</li> 
+    <li>Create style rules for tablet viewports</li> 
+    <li>Explain the design principles of a desktop website</li> 
+    <li>Insert a media query and create style rules to target desktop viewports</li> 
+    <li>Insert a media query and create a style rule for large desktop viewports</li> 
+    <li>Create a media query for print</li> 
+    <li>Identify and modify breakpoints</li> 
+    <li>Describe and add dynamic pseudo-classes to a website</li> 
+    <li>Explain linear and radial gradients</li>   
+    <li>Apply a linear gradient to a webpage for a desktop viewport</li> 
+  
+    </ul></section>
+</div>
+</main>
+<script>
+(()=>{
+const root=document.querySelector('.m7');
+const boxes=[...root.querySelectorAll('input[type=checkbox]')];
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem('m7-seen')||'[]'))}catch{}
+function update(){
+ let open=0;
+ boxes.forEach(b=>{
+  const panel=root.querySelector('#'+b.getAttribute('aria-controls'));
+  panel.hidden=!b.checked;
+  b.setAttribute('aria-expanded',String(b.checked));
+  if(b.checked){open++;seen.add(b.id);}
+  b.parentElement.querySelector('.m7-viewed').hidden=!seen.has(b.id);
+ });
+ try{localStorage.setItem('m7-seen',JSON.stringify([...seen]))}catch{}
+ root.querySelector('#m7-progress').textContent=seen.size+' of 4 sections checked off';
+ root.querySelector('#m7-fill').style.width=(seen.size*25)+'%';
+ root.querySelector('#m7-stamp').hidden=seen.size!==4;
+}
+boxes.forEach(b=>{b.checked=seen.has(b.id);b.addEventListener('change',update);});
+root.querySelector('.m7-tools').hidden=false;
+update();
+const slider=root.querySelector('#m7-width'),stage=root.querySelector('#m7-stage'),
+ cols=root.querySelector('#m7-cols'),label=root.querySelector('#m7-width-label');
+function demo(){
+ const w=+slider.value;stage.style.maxWidth=w+'px';
+ const n=w<600?1:w<900?2:3;
+ cols.style.gridTemplateColumns='repeat('+n+',1fr)';
+ label.textContent=w+'px — '+(n===1?'phone':n===2?'tablet':'desktop')+', '+n+' column'+(n===1?'':'s');
+}
+slider.addEventListener('input',demo);demo();
+})();
+</script>
+</body></html>
