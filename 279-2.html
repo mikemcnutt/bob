@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>CIT 279 – Module 2 Windows Server and Azure Interface</title>
+<style>
+.wsoc-module {
+  --ws-bg:#07111f;--ws-nav:#101b2c;--ws-surface:#102238;--ws-accent:#75c4ff;
+  --ws-text:#f0f6fd;--ws-muted:#d2e1f0;--ws-line:#34516c;
+  container-type:inline-size;
+  width:100%;max-width:1200px;margin:0 auto 28px;
+  background:var(--ws-bg);color:var(--ws-text);
+  font:normal 16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;
+  border:1px solid #273f59;border-radius:16px;overflow:hidden;
+  box-shadow:0 12px 28px rgba(2,6,23,.14);
+}
+.wsoc-module,.wsoc-module *,.wsoc-module *::before,.wsoc-module *::after{box-sizing:border-box}
+.wsoc-module button{font:inherit}
+.wsoc-module :focus-visible{outline:3px solid #ffdd80;outline-offset:3px}
+.wsoc-hero{position:relative;min-height:360px;background:#0a2546 url('https://elearning.kctcs.edu/bbcswebdav/xid-566211267_4') center 30%/cover no-repeat;padding:24px;display:flex;align-items:flex-start}
+.wsoc-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(180deg,transparent,#07111f);pointer-events:none}
+.wsoc-hero-shell{position:relative;z-index:1;width:100%;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wsoc-hero-text{display:inline-block;flex:1 1 380px;max-width:580px;padding:20px 24px;border-radius:16px;background:rgba(2,6,23,.52);backdrop-filter:blur(2px)}
+.wsoc-course-label{text-shadow:0 1px 6px rgba(0,0,0,.85);font-size:.94rem;letter-spacing:.06em;text-transform:uppercase;color:#a9d8ff;font-weight:600}
+.wsoc-hero h1{text-shadow:0 2px 10px rgba(0,0,0,.7);margin:6px 0 0;font-size:clamp(1.9rem,4.2cqw,2.8rem);line-height:1.15;color:#fff}
+.wsoc-hero-console{flex:0 1 420px;min-width:280px;max-width:440px;padding:18px 20px;border-radius:18px;background:rgba(7,21,39,.55);border:1px solid rgba(95,150,195,.55);backdrop-filter:blur(2px);box-shadow:0 12px 28px rgba(2,6,23,.22)}
+.wsoc-brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1rem;color:#ecf6ff}
+.wsoc-brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:#23466d;color:#c2e4ff;border:1px solid #547aa1}
+.wsoc-topbar-note{display:block;margin-top:12px;padding:1px 0 1px 12px;border-left:3px solid #78c8ff;color:#c9e5fc;font-size:.92rem;font-weight:500;letter-spacing:.025em}
+.wsoc-glance{margin:14px 0 0;padding:12px 0 0;border-top:1px solid #2f5578;list-style:none;display:grid;gap:7px}
+.wsoc-glance li{display:flex;justify-content:space-between;gap:14px;font-size:.92rem;color:#c9e5fc}
+.wsoc-glance li span:first-child{color:#8fb8d8;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem;font-weight:700}
+.wsoc-glance li span:last-child{font-weight:650;color:#f0f6fd;text-align:right}
+.wsoc-workspace{display:grid;grid-template-columns:minmax(210px,245px) minmax(0,1fr);min-height:400px}
+.wsoc-nav{padding:24px 12px;background:#101b2c;border-right:1px solid #31465e;display:flex;flex-direction:column;align-items:stretch}
+.wsoc-nav-heading{padding:0 11px 13px;letter-spacing:.07em;font-size:.85rem;font-weight:700;color:#aac5df}
+.wsoc-nav-button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;border-left:4px solid transparent;border-radius:7px;padding:13px 11px;background:transparent;color:#dae9f7;cursor:pointer;min-height:48px;transition:background .18s ease,border-color .18s ease}
+.wsoc-nav-button:hover{background:#1e344d}
+.wsoc-nav-button[aria-selected="true"],.wsoc-nav-button.wsoc-active{background:#234669;border-color:#456d96;border-left-color:#8ecfff;color:#fff;font-weight:700}
+.wsoc-nav-glyph{font-size:1.2rem;line-height:1;flex:none;width:24px;text-align:center;color:#a9d8ff}
+.wsoc-nav-label{flex:1}
+.wsoc-visited{flex:none;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;border:1px solid #3d5a76;color:transparent;font-size:.8rem;line-height:1}
+.wsoc-nav-button.wsoc-seen .wsoc-visited{border-color:#4caf8a;background:rgba(76,175,138,.18);color:#7fe3b8}
+.wsoc-reading{min-width:0;padding:clamp(23px,3.3cqw,42px);background:radial-gradient(circle at top right,rgba(30,80,140,.1),transparent 35%),#081424}
+.wsoc-content-section{max-width:860px;margin:0}
+.wsoc-content-section h2{font-size:clamp(1.4rem,2.7cqw,1.9rem);line-height:1.35;margin:5px 0 12px;color:#fff}
+.wsoc-section-marker{font-size:.85rem;letter-spacing:.09em;font-weight:700;color:#92cdfa}
+.wsoc-lead{font-size:1.06rem;line-height:1.6;color:#d9eafa;margin:0 0 23px;padding-bottom:20px;border-bottom:1px solid #38516a}
+.wsoc-content-body{font-size:1.04rem;color:#edf4fc;line-height:1.75;overflow-wrap:anywhere}
+.wsoc-content-body p{margin:0 0 17px}
+.wsoc-content-body ul{margin:8px 0 18px;padding-left:1.6rem}
+.wsoc-content-body li{padding-left:3px;margin-bottom:11px}
+.wsoc-content-body li::marker{color:#8fccff}
+.wsoc-content-body h3{margin:20px 0 10px;font-size:1.1rem;color:#badafa}
+.wsoc-content-body .content-group{margin:0;padding:0;border:0;background:none}
+.wsoc-content-body .nowrap{white-space:nowrap}
+.wsoc-checklist{list-style:none;padding-left:0!important}
+.wsoc-checklist li{position:relative;padding:12px 14px 12px 48px;margin-bottom:10px;border:1px solid #2c4a68;border-radius:10px;background:rgba(24,56,82,.45)}
+.wsoc-checklist li::before{content:"";position:absolute;left:15px;top:50%;width:18px;height:18px;transform:translateY(-50%);border:2px solid #75c4ff;border-radius:4px;background:rgba(7,17,31,.6)}
+.wsoc-nav-description{margin-top:18px;padding:12px;color:#b8cfe3;font-size:.9rem;border-top:1px solid #31465e}
+.wsoc-nav-aux{margin-top:14px;padding:16px 10px 2px;border-top:1px solid #34516c;display:flex;flex-direction:column;align-items:center;gap:12px}
+.wsoc-globe-area{position:relative;z-index:1;width:160px;height:160px;max-width:100%;display:grid;place-items:center;isolation:isolate}
+.wsoc-globe-area::before{content:"";position:absolute;inset:10px;border-radius:50%;box-shadow:0 0 35px rgba(51,170,251,.20),0 0 70px rgba(22,88,155,.15);pointer-events:none}
+.wsoc-globe-area .wsoc-globe-fallback,.wsoc-globe-area .wsoc-globe-canvas{width:100%;height:100%;display:block}
+.wsoc-globe-area canvas{filter:drop-shadow(0 0 14px rgba(117,196,255,.20))}
+.wsoc-module:not(.wsoc-ready) .wsoc-nav{display:none}
+.wsoc-module:not(.wsoc-ready) .wsoc-workspace{display:block}
+.wsoc-module:not(.wsoc-ready) .wsoc-content-section + .wsoc-content-section{margin-top:35px;padding-top:28px;border-top:1px solid var(--ws-line)}
+.wsoc-module.wsoc-ready .wsoc-content-section[hidden]{display:none}
+.wsoc-statusbar{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 18px;border-top:1px solid #31465e;background:#0b1828;color:#8fb8d8;font-size:.85rem;letter-spacing:.04em}
+.wsoc-statusbar span::before{content:"●";margin-right:7px;color:#4caf8a;font-size:.7rem;vertical-align:2px}
+@container (max-width:720px){
+ .wsoc-hero{min-height:190px;padding:16px}
+ .wsoc-hero-shell{gap:14px}
+ .wsoc-hero-text{padding:15px 17px;flex-basis:100%}
+ .wsoc-hero-console{width:100%;min-width:0;max-width:none;padding:14px 16px}
+ .wsoc-workspace{display:flex;flex-direction:column;min-height:0}
+ .wsoc-nav{border-right:0;border-bottom:1px solid #31465e;padding:14px 11px}
+ .wsoc-nav-heading{padding-bottom:8px}
+ .wsoc-nav-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .wsoc-nav-button{font-size:.93rem;padding:10px;min-width:0}
+ .wsoc-reading{padding:21px 18px 30px}
+ .wsoc-nav-description{margin-top:12px;padding:8px 3px 0}
+ .wsoc-brand{font-size:.94rem}
+ .wsoc-nav-aux{margin-top:12px;padding-top:14px;max-width:225px;margin-left:auto;margin-right:auto}
+ .wsoc-rack-monitor{height:153px}
+ .wsoc-globe-area{width:145px;height:145px}
+}
+@container (max-width:380px){.wsoc-nav-glyph{display:none}.wsoc-nav-button{font-size:.9rem}.wsoc-brand-icon{display:none}.wsoc-topbar-note{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.wsoc-module *{transition:none!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){
+ .wsoc-module,.wsoc-nav,.wsoc-reading{forced-color-adjust:auto;border-color:CanvasText}
+ .wsoc-nav-button{border:1px solid ButtonText}
+ .wsoc-nav-button[aria-selected="true"]{outline:2px solid Highlight;outline-offset:-2px}
+ .wsoc-hero-text,.wsoc-hero-console{background:Canvas;color:CanvasText}
+ .wsoc-hero h1,.wsoc-section-marker,.wsoc-content-section h2,.wsoc-lead,.wsoc-content-body,.wsoc-course-label,.wsoc-brand,.wsoc-topbar-note,.wsoc-nav-description,.wsoc-glance li,.wsoc-glance li span{color:CanvasText}
+ .wsoc-topbar-note{border-left-color:CanvasText}
+ .wsoc-globe-area,.wsoc-hero::after{display:none}
+ .wsoc-checklist li{border:1px solid CanvasText}
+ .wsoc-checklist li::before{border-color:CanvasText}
+}
+.wsoc-module .wsoc-rack{position:relative;width:min(100%,190px);padding:11px 10px 12px;border:2px solid #577895;border-radius:12px;background:linear-gradient(115deg,#243e56 0%,#111f31 12%,#0b192a 65%,#1d364b 100%);box-shadow:inset 0 1px 0 rgba(204,236,255,.18),inset 0 0 0 4px rgba(5,13,23,.35),0 10px 22px rgba(0,0,0,.25)}
+.wsoc-module .wsoc-rack::before,.wsoc-module .wsoc-rack::after{content:"";position:absolute;z-index:2;top:14px;bottom:14px;width:4px;background:linear-gradient(#6d8ca7,#1d3b54,#5c7d99);border-radius:4px}
+.wsoc-module .wsoc-rack::before{left:3px}
+.wsoc-module .wsoc-rack::after{right:3px}
+.wsoc-module .wsoc-rack-monitor{display:grid;place-items:center;height:166px;border-radius:7px;border:1px solid #2b5c80;background:radial-gradient(circle at center,#123550 0%,#071726 75%);box-shadow:inset 0 0 15px rgba(3,10,22,.85)}
+.wsoc-module .wsoc-globe-area .wsoc-globe-canvas{display:none}
+.wsoc-module .wsoc-globe-area.wsoc-globe-enhanced .wsoc-globe-canvas{display:block}
+.wsoc-module .wsoc-globe-area.wsoc-globe-enhanced .wsoc-globe-fallback{display:none}
+.wsoc-module .wsoc-rack-bays{display:grid;gap:5px;margin-top:9px}
+.wsoc-module .wsoc-rack-bay{height:21px;border-radius:4px;border:1px solid #42647f;background:linear-gradient(#263f57,#162b40);display:flex;justify-content:space-between;align-items:center;padding:0 9px;box-shadow:inset 0 1px 0 rgba(195,230,255,.13)}
+.wsoc-module .wsoc-rack-vents{width:70%;height:7px;border-radius:1px;background:repeating-linear-gradient(90deg,#6187a6 0 3px,transparent 3px 6px);opacity:.65}
+.wsoc-module .wsoc-rack-lights{display:flex;gap:6px}
+.wsoc-module .wsoc-rack-lights i{display:block;width:5px;height:5px;border-radius:50%;background:#6ddcae;opacity:.75}
+.wsoc-module .wsoc-rack-lights i+i{background:#7ab4dd}
+.wsoc-module.wsoc-animations-running .wsoc-rack-lights i:nth-child(1){animation:wsoc-led-green 2.4s steps(1,end) infinite}
+.wsoc-module.wsoc-animations-running .wsoc-rack-lights i:nth-child(2){animation:wsoc-led-blue 3.1s steps(1,end) infinite}
+.wsoc-module.wsoc-animations-running .wsoc-rack-bay:nth-child(2) .wsoc-rack-lights i:nth-child(1){animation-delay:-1.3s;animation-duration:3.7s}
+.wsoc-module.wsoc-animations-running .wsoc-rack-bay:nth-child(2) .wsoc-rack-lights i:nth-child(2){animation-delay:-2.0s;animation-duration:2.6s}
+.wsoc-module.wsoc-animations-running .wsoc-rack-bay:nth-child(3) .wsoc-rack-lights i:nth-child(1){animation-delay:-.7s;animation-duration:4.1s}
+.wsoc-module.wsoc-animations-running .wsoc-rack-bay:nth-child(3) .wsoc-rack-lights i:nth-child(2){animation-delay:-1.8s;animation-duration:3.4s}
+@keyframes wsoc-led-green{0%,18%,34%,72%,100%{opacity:1;box-shadow:0 0 6px 1px rgba(109,220,174,.55)}19%,33%,73%,82%{opacity:.2;box-shadow:none}}
+@keyframes wsoc-led-blue{0%,14%,40%,65%,100%{opacity:.28;box-shadow:none}15%,39%,66%,88%{opacity:1;box-shadow:0 0 7px 1px rgba(120,189,245,.65)}}
+.wsoc-module .wsoc-rack-reflection{width:min(100%,190px);height:31px;margin-top:-13px;position:relative;pointer-events:none;flex:none;background:linear-gradient(180deg,rgba(96,190,247,.17),rgba(21,96,156,.055) 48%,transparent 98%),radial-gradient(ellipse 73% 40% at 50% 10%,rgba(95,191,248,.28),transparent 100%);clip-path:ellipse(49% 48% at 50% 0%);filter:blur(4px);opacity:.9}
+@media(forced-colors:active){.wsoc-module .wsoc-rack{border:2px solid CanvasText}.wsoc-module .wsoc-rack-monitor,.wsoc-module .wsoc-rack-bay{border:1px solid CanvasText}}
+.wsoc-module .wsoc-animation-toggle{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:min(100%,190px);min-height:44px;padding:9px 12px;margin:0;border:1px solid #6b9bbb;border-radius:9px;background:#183852;color:#f4faff;font-size:.92rem;font-weight:650;line-height:1.4;cursor:pointer;transition:background-color .18s ease,border-color .18s ease}
+.wsoc-module .wsoc-animation-toggle[hidden]{display:none!important}
+.wsoc-module .wsoc-animation-toggle:hover{background:#245478;border-color:#a5dfff}
+.wsoc-module .wsoc-animation-toggle-symbol{display:inline-block;font-size:1rem;line-height:1}
+@media(forced-colors:active){.wsoc-module .wsoc-animation-toggle{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}.wsoc-module .wsoc-animation-toggle:hover{border:2px solid Highlight}}
+@media print{
+ .wsoc-module{max-width:none;border:0;border-radius:0;box-shadow:none;background:#fff;color:#000}
+ .wsoc-hero{min-height:0;padding:0 0 12px;background:#fff}
+ .wsoc-hero::after,.wsoc-hero-console,.wsoc-nav,.wsoc-statusbar{display:none!important}
+ .wsoc-hero-text{padding:0;background:#fff;backdrop-filter:none}
+ .wsoc-course-label,.wsoc-hero h1{color:#000}
+ .wsoc-workspace{display:block;min-height:0}
+ .wsoc-reading{padding:0;background:#fff}
+ .wsoc-content-section{display:block!important;margin:0 0 22px;padding-bottom:16px;border-bottom:1px solid #888;break-inside:avoid}
+ .wsoc-section-marker,.wsoc-content-section h2,.wsoc-lead,.wsoc-content-body,.wsoc-content-body h3{color:#000}
+ .wsoc-lead{border-bottom:0;padding-bottom:0}
+ .wsoc-checklist li{border-color:#888;background:#fff}
+ .wsoc-checklist li::before{border-color:#000;background:#fff}
+}
+
+.wsoc-view-toggle{margin-top:16px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:9px 16px;border:1px solid #6b9bbb;border-radius:999px;background:#183852;color:#f4faff;font-size:.92rem;font-weight:650;cursor:pointer}
+.wsoc-view-toggle:hover{background:#245478;border-color:#a5dfff}
+.wsoc-view-toggle[hidden]{display:none!important}
+.wsoc-switch-track{position:relative;flex:none;width:40px;height:22px;border-radius:999px;border:1px solid #6b9bbb;background:#0b1828}
+.wsoc-switch-track::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#a9d8ff;transition:transform .18s ease}
+.wsoc-view-toggle[aria-checked="true"] .wsoc-switch-track{background:#1d5c46;border-color:#4caf8a}
+.wsoc-view-toggle[aria-checked="true"] .wsoc-switch-track::after{transform:translateX(18px);background:#7fe3b8}
+.wsoc-module.wsoc-text-only{background:#fff;color:#10243a}
+.wsoc-module.wsoc-text-only .wsoc-hero{min-height:0;padding:24px 24px 8px;background:#fff}
+.wsoc-module.wsoc-text-only .wsoc-hero::after,.wsoc-module.wsoc-text-only .wsoc-hero-console,.wsoc-module.wsoc-text-only .wsoc-nav,.wsoc-module.wsoc-text-only .wsoc-statusbar{display:none!important}
+.wsoc-module.wsoc-text-only .wsoc-hero-text{padding:0;background:transparent;backdrop-filter:none;max-width:860px}
+.wsoc-module.wsoc-text-only .wsoc-course-label{color:#145f7d}
+.wsoc-module.wsoc-text-only .wsoc-hero h1{color:#10243a;font-size:clamp(1.7rem,3.6cqw,2.4rem)}
+.wsoc-module.wsoc-text-only .wsoc-view-toggle{background:#fff;color:#10243a;border-color:#235979}
+.wsoc-module.wsoc-text-only .wsoc-view-toggle:hover{background:#eaf7ff}
+.wsoc-module.wsoc-text-only .wsoc-workspace{display:block;min-height:0}
+.wsoc-module.wsoc-text-only .wsoc-reading{padding:16px 24px 28px;background:#fff}
+.wsoc-module.wsoc-text-only .wsoc-content-section{display:block!important;max-width:860px;margin:0 0 18px;padding:20px 22px;border:1px solid #b9cada;border-radius:12px;background:#fff;box-shadow:0 6px 18px rgba(16,36,58,.08)}
+.wsoc-module.wsoc-text-only .wsoc-section-marker{color:#145f7d}
+.wsoc-module.wsoc-text-only .wsoc-content-section h2,.wsoc-module.wsoc-text-only .wsoc-lead,.wsoc-module.wsoc-text-only .wsoc-content-body,.wsoc-module.wsoc-text-only .wsoc-content-body h3{color:#10243a}
+.wsoc-module.wsoc-text-only .wsoc-lead{border-bottom-color:#b9cada}
+.wsoc-module.wsoc-text-only .wsoc-content-body li::marker{color:#145f7d}
+.wsoc-module.wsoc-text-only .wsoc-checklist li{border-color:#b9cada;background:#f4f9fd}
+.wsoc-module.wsoc-text-only .wsoc-checklist li::before{border-color:#235979;background:#fff}
+@media(forced-colors:active){.wsoc-view-toggle{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}.wsoc-switch-track{border-color:ButtonText}.wsoc-switch-track::after{background:ButtonText}}
+@media print{.wsoc-view-toggle{display:none!important}}
+</style>
+</head>
+<body style="margin:0;padding:16px;background:#fff">
+<div class="wsoc-module" data-module-number="2" id="wsoc-m2">
+<header>
+<div class="wsoc-hero">
+<div class="wsoc-hero-shell">
+<div class="wsoc-hero-text">
+<div class="wsoc-course-label">CIT 279 — Configuring Windows Server</div>
+<h1>Module 2 – Windows Server and Azure Interface</h1>
+<button aria-checked="false" class="wsoc-view-toggle" hidden="" id="wsoc-m2-view-toggle" role="switch" type="button"><span aria-hidden="true" class="wsoc-switch-track"></span><span>Text-only view</span></button>
+</div>
+<div aria-label="Module at a glance" class="wsoc-hero-console" role="group">
+<div class="wsoc-brand"><span aria-hidden="true" class="wsoc-brand-icon">▤</span>Windows Server Operations Console</div>
+<span class="wsoc-topbar-note">Windows Server and Azure</span>
+<ul class="wsoc-glance">
+<li><span>Reading</span><span>CompTIA Section 1</span></li>
+<li><span>Sections</span><span>4</span></li>
+<li><span>Competencies</span><span>3</span></li>
+</ul>
+</div>
+</div>
+</div>
+</header>
+<div class="wsoc-workspace">
+<nav aria-label="Module 2 sections" class="wsoc-nav">
+<div class="wsoc-nav-heading">MODULE NAVIGATION</div>
+<div aria-label="Module section tabs" class="wsoc-nav-list" role="tablist">
+<button aria-controls="wsoc-m2-panel-overview" aria-selected="true" class="wsoc-nav-button" id="wsoc-m2-tab-overview" role="tab" tabindex="0" type="button"><span aria-hidden="true" class="wsoc-nav-glyph">▤</span><span class="wsoc-nav-label">Overview</span><span aria-hidden="true" class="wsoc-visited">✓</span></button>
+<button aria-controls="wsoc-m2-panel-why" aria-selected="false" class="wsoc-nav-button" id="wsoc-m2-tab-why" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="wsoc-nav-glyph">◈</span><span class="wsoc-nav-label">Why It Matters</span><span aria-hidden="true" class="wsoc-visited">✓</span></button>
+<button aria-controls="wsoc-m2-panel-activities" aria-selected="false" class="wsoc-nav-button" id="wsoc-m2-tab-activities" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="wsoc-nav-glyph">≡</span><span class="wsoc-nav-label">Activities</span><span aria-hidden="true" class="wsoc-visited">✓</span></button>
+<button aria-controls="wsoc-m2-panel-competency" aria-selected="false" class="wsoc-nav-button" id="wsoc-m2-tab-competency" role="tab" tabindex="-1" type="button"><span aria-hidden="true" class="wsoc-nav-glyph">◇</span><span class="wsoc-nav-label">Competency</span><span aria-hidden="true" class="wsoc-visited">✓</span></button>
+</div>
+<p class="wsoc-nav-description">Select a section to view its course information. A check mark shows sections you have opened.</p>
+<div class="wsoc-nav-aux">
+<div aria-hidden="true" class="wsoc-rack" id="wsoc-m2-animation-visual">
+<div class="wsoc-rack-monitor">
+<div class="wsoc-globe-area">
+<svg class="wsoc-globe-fallback" focusable="false" viewBox="0 0 180 180">
+<defs><radialGradient cx="30%" cy="25%" id="wsoc-m2-sphere" r="80%"><stop stop-color="#1e638c" stop-opacity=".45"></stop><stop offset="1" stop-color="#071728" stop-opacity=".92"></stop></radialGradient><clipPath id="wsoc-m2-clip"><circle cx="90" cy="90" r="66"></circle></clipPath></defs>
+<circle cx="90" cy="90" fill="none" opacity=".3" r="72" stroke="#1b6896"></circle>
+<circle cx="90" cy="90" fill="url(#wsoc-m2-sphere)" r="66" stroke="#72cfff" stroke-width="1.5"></circle>
+<g clip-path="url(#wsoc-m2-clip)" fill="none" opacity=".75" stroke="#55bbf0" stroke-width=".85">
+<ellipse cx="90" cy="90" rx="66" ry="17"></ellipse><ellipse cx="90" cy="90" rx="66" ry="39"></ellipse><ellipse cx="90" cy="90" rx="66" ry="55"></ellipse>
+<ellipse cx="90" cy="90" rx="17" ry="66"></ellipse><ellipse cx="90" cy="90" rx="40" ry="66"></ellipse><path d="M90 24V156 M24 90H156"></path>
+</g>
+<circle cx="90" cy="90" fill="none" opacity=".65" r="66" stroke="#a5e9ff" stroke-width=".9"></circle>
+</svg>
+<canvas class="wsoc-globe-canvas" height="180" width="180"></canvas>
+</div>
+</div>
+<div class="wsoc-rack-bays">
+<div class="wsoc-rack-bay"><span class="wsoc-rack-vents"></span><span class="wsoc-rack-lights"><i></i><i></i></span></div>
+<div class="wsoc-rack-bay"><span class="wsoc-rack-vents"></span><span class="wsoc-rack-lights"><i></i><i></i></span></div>
+<div class="wsoc-rack-bay"><span class="wsoc-rack-vents"></span><span class="wsoc-rack-lights"><i></i><i></i></span></div>
+</div>
+</div>
+<div aria-hidden="true" class="wsoc-rack-reflection"></div>
+<button class="wsoc-animation-toggle" hidden="" id="wsoc-m2-animation-toggle" type="button">
+<span aria-hidden="true" class="wsoc-animation-toggle-symbol">▶</span>
+<span class="wsoc-animation-toggle-label">Resume Animation</span>
+</button>
+</div>
+</nav>
+<div class="wsoc-reading" id="wsoc-m2-reading">
+<section aria-labelledby="wsoc-m2-tab-overview" class="wsoc-content-section" id="wsoc-m2-panel-overview" role="tabpanel" tabindex="0">
+<div class="wsoc-section-marker">MODULE 02 / OVERVIEW</div>
+<h2>Module Overview</h2>
+<p class="wsoc-lead">Get started with the Windows Server and Azure interfaces used throughout this course.</p>
+<div class="wsoc-content-body"><p>In this module, you will be introduced to the core interfaces used for Windows Server administration and cloud-connected management. You will explore the Azure interface, Windows 11, and the Windows Server interface so you can become familiar with the environments used throughout the course.</p><div class="content-group"><p>This module focuses on becoming comfortable with the major administration environments used in the course. You will learn where key tools are located, how the interfaces are organized, and how these environments support server administration tasks.</p><ul>
+<li>Begin working with the Azure interface.</li>
+<li>Review Windows 11 as an administrative workstation.</li>
+<li>Explore the Windows Server interface.</li>
+<li>Connect these environments to common Windows Server administration tasks.</li>
+</ul></div></div>
+</section>
+<section aria-labelledby="wsoc-m2-tab-why" class="wsoc-content-section" id="wsoc-m2-panel-why" role="tabpanel" tabindex="0">
+<div class="wsoc-section-marker">MODULE 02 / CONTEXT</div>
+<h2>Why It Matters</h2>
+<p class="wsoc-lead">Knowing where tools are located is the first step toward confident server administration.</p>
+<div class="wsoc-content-body"><p>Modern Windows Server administration often requires working across multiple interfaces. Administrators may use Windows Server directly, manage resources from a Windows 11 workstation, and use Azure tools to support cloud-connected services.</p><p>Understanding these interfaces early makes later tasks easier. When you know where to find settings, tools, services, and management consoles, you can troubleshoot more efficiently and complete administrative work with greater confidence.</p><div class="content-group"><h3>How this supports real-world administration</h3><ul>
+<li>Builds confidence with the tools used in Windows Server administration.</li>
+<li>Connects local server management to cloud-connected services.</li>
+<li>Helps students recognize where common administrative tasks are performed.</li>
+<li>Prepares students for later work involving configuration, security, monitoring, and troubleshooting.</li>
+</ul></div></div>
+</section>
+<section aria-labelledby="wsoc-m2-panel-activities" class="wsoc-content-section" id="wsoc-m2-panel-activities" role="tabpanel" tabindex="0">
+<div class="wsoc-section-marker">MODULE 02 / ASSIGNMENTS</div>
+<h2>Module Activities</h2>
+<p class="wsoc-lead">Complete the CompTIA Section 1 activities.</p>
+<div class="wsoc-content-body">
+<div class="content-group">
+<h3>This module, complete the following:</h3>
+<ul class="wsoc-checklist"><li>CompTIA Section 1 reading and assignments.</li></ul>
+</div>
+</div>
+</section>
+<section aria-labelledby="wsoc-m2-tab-competency" class="wsoc-content-section" id="wsoc-m2-panel-competency" role="tabpanel" tabindex="0">
+<div class="wsoc-section-marker">MODULE 02 / OUTCOMES</div>
+<h2>Demonstrate Competency</h2>
+<p class="wsoc-lead">Show that you can navigate the main environments used in this course.</p>
+<div class="wsoc-content-body"><p>By completing this module, you demonstrate that you can navigate the core interfaces needed for Windows Server administration coursework.</p><div class="content-group"><h3>Evidence of competency for Module 2</h3><p>By the end of this module, you should be able to:</p><ul>
+<li>Navigate the Azure interface.</li>
+<li>Navigate Windows 11.</li>
+<li>Navigate the Windows Server interface.</li>
+</ul></div></div>
+</section>
+</div>
+</div>
+<div aria-hidden="true" class="wsoc-statusbar"><span>CIT 279</span><span>Module 2</span><span>4 sections</span><span>CompTIA Section 1</span></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  function setupConsole() {
+    var module = document.getElementById('wsoc-m2');
+    if (!module || module.classList.contains('wsoc-ready')) return;
+    var buttons = Array.prototype.slice.call(module.querySelectorAll('.wsoc-nav-button'));
+    var sections = Array.prototype.slice.call(module.querySelectorAll('.wsoc-content-section'));
+    if (!buttons.length || buttons.length !== sections.length) return;
+    function activate(index, focusTab, markSeen) {
+      buttons.forEach(function (b, i) {
+        var selected = i === index;
+        b.setAttribute('aria-selected', selected ? 'true' : 'false');
+        b.setAttribute('tabindex', selected ? '0' : '-1');
+        b.classList.toggle('wsoc-active', selected);
+        sections[i].hidden = !selected;
+      });
+      if (markSeen) buttons[index].classList.add('wsoc-seen');
+      if (focusTab) buttons[index].focus();
+    }
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () { activate(index, false, true); });
+      button.addEventListener('keydown', function (event) {
+        var next = index;
+        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % buttons.length;
+        else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index + buttons.length - 1) % buttons.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = buttons.length - 1;
+        else return;
+        event.preventDefault(); activate(next, true, true);
+      });
+    });
+    activate(0, false, false);
+    module.classList.add('wsoc-ready');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupConsole);
+  else setupConsole();
+})();
+</script>
+<script>
+/* Animation is off by default; the student's choice persists. */
+(function () {
+  'use strict';
+  var root = document.getElementById('wsoc-m2');
+  var button = root && root.querySelector('#wsoc-m2-animation-toggle');
+  if (!root || !button) return;
+  var preference = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var stored = null;
+  try { stored = window.localStorage.getItem('cit279m2-animations'); } catch (e) {}
+  var running = stored === 'on' && !(preference && preference.matches);
+  function apply() {
+    root.classList.toggle('wsoc-animations-running', running);
+    button.querySelector('.wsoc-animation-toggle-symbol').textContent = running ? '❚❚' : '▶';
+    button.querySelector('.wsoc-animation-toggle-label').textContent = running ? 'Pause Animation' : 'Resume Animation';
+    root.dispatchEvent(new CustomEvent('wsoc-motion-change', { detail: { running: running } }));
+  }
+  button.hidden = false;
+  button.addEventListener('click', function () {
+    running = !running;
+    try { window.localStorage.setItem('cit279m2-animations', running ? 'on' : 'off'); } catch (e) {}
+    apply();
+  });
+  if (preference) {
+    var onPreference = function () { if (preference.matches && running) { running = false; apply(); } };
+    if (preference.addEventListener) preference.addEventListener('change', onPreference);
+    else if (preference.addListener) preference.addListener(onPreference);
+  }
+  apply();
+})();
+</script>
+<script>
+/* A 3-D wireframe globe drawn locally; no network requests or libraries. */
+(function () {
+  'use strict';
+  var root = document.getElementById('wsoc-m2');
+  if (!root) return;
+  var area = root.querySelector('.wsoc-globe-area');
+  var canvas = area && area.querySelector('canvas');
+  if (!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  var running = root.classList.contains('wsoc-animations-running');
+  var cssSize = 180, frame = 0, then = 0, angle = .4;
+  var TAU = Math.PI * 2;
+  var nodes = [[-.65,.18],[-.25,1.12],[.48,1.95],[.12,-.7],[.8,-1.85],[-.48,-2.45],[.18,2.8]];
+  function point(lat, lon, spin) { var cl = Math.cos(lat), a = lon + spin; return { x: cl * Math.sin(a), y: Math.sin(lat), z: cl * Math.cos(a) }; }
+  function resize() {
+    cssSize = area.getBoundingClientRect().width || 164;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.round(cssSize * dpr));
+    canvas.height = Math.max(1, Math.round(cssSize * dpr));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    draw();
+  }
+  function drawLine(points, frontOnly, stroke, width) {
+    ctx.strokeStyle = stroke; ctx.lineWidth = width;
+    var began = false;
+    for (var j = 0; j < points.length; j++) {
+      var p = points[j], visible = frontOnly ? p.z >= 0 : p.z < 0;
+      if (!visible) { if (began) { ctx.stroke(); began = false; } continue; }
+      var x = cssSize / 2 + p.x * cssSize * .354, y = cssSize / 2 - p.y * cssSize * .354;
+      if (!began) { ctx.beginPath(); ctx.moveTo(x, y); began = true; } else ctx.lineTo(x, y);
+    }
+    if (began) ctx.stroke();
+  }
+  function draw() {
+    var c = cssSize / 2, r = cssSize * .354;
+    ctx.clearRect(0, 0, cssSize, cssSize);
+    var halo = ctx.createRadialGradient(c, c, r * .72, c, c, r * 1.35);
+    halo.addColorStop(0, 'rgba(21,88,145,.08)'); halo.addColorStop(.74, 'rgba(50,151,223,.12)'); halo.addColorStop(1, 'rgba(10,60,120,0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(c, c, r * 1.38, 0, TAU); ctx.fill();
+    var fill = ctx.createRadialGradient(c - r * .3, c - r * .38, 3, c, c, r * 1.12);
+    fill.addColorStop(0, '#17466c'); fill.addColorStop(.55, '#0a2846'); fill.addColorStop(1, '#071628');
+    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(c, c, r, 0, TAU); ctx.fill();
+    var lines = [], la, lon, ln, lat, arr;
+    for (la = -75; la <= 75; la += 15) { arr = []; for (lon = 0; lon <= 360; lon += 3) arr.push(point(la * Math.PI / 180, lon * Math.PI / 180, angle)); lines.push(arr); }
+    for (ln = 0; ln < 360; ln += 15) { arr = []; for (lat = -90; lat <= 90; lat += 3) arr.push(point(lat * Math.PI / 180, ln * Math.PI / 180, angle)); lines.push(arr); }
+    lines.forEach(function (line) { drawLine(line, false, 'rgba(64,148,204,.19)', .65); });
+    lines.forEach(function (line) { drawLine(line, true, 'rgba(111,209,253,.63)', .85); });
+    var positions = nodes.map(function (n) { return point(n[0], n[1], angle); });
+    [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]].forEach(function (pair) {
+      var a = nodes[pair[0]], b = nodes[pair[1]], pts = [];
+      for (var k = 0; k <= 24; k++) {
+        var t = k / 24, pa = point(a[0], a[1], angle), pb = point(b[0], b[1], angle);
+        var x = pa.x * (1 - t) + pb.x * t, y = pa.y * (1 - t) + pb.y * t, z = pa.z * (1 - t) + pb.z * t;
+        var length = Math.hypot(x, y, z) || 1; pts.push({ x: x / length, y: y / length, z: z / length });
+      }
+      drawLine(pts, true, 'rgba(130,220,255,.43)', 1.1);
+    });
+    positions.forEach(function (p) {
+      if (p.z < 0) return;
+      var x = c + p.x * r, y = c - p.y * r;
+      ctx.beginPath(); ctx.arc(x, y, 2.5, 0, TAU); ctx.fillStyle = 'rgba(111,215,255,.18)'; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 1.4, 0, TAU); ctx.fillStyle = '#aff0ff'; ctx.fill();
+    });
+    ctx.beginPath(); ctx.arc(c, c, r, 0, TAU); ctx.strokeStyle = 'rgba(132,215,255,.86)'; ctx.lineWidth = 1.15; ctx.stroke();
+    ctx.beginPath(); ctx.arc(c, c, r + 4.5, 0, TAU); ctx.strokeStyle = 'rgba(65,158,228,.17)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  function animate(t) {
+    if (!running || document.hidden) { frame = 0; then = 0; return; }
+    if (then) { var delta = Math.min(t - then, 80); angle += delta * TAU / 40000; }
+    then = t; draw(); frame = window.requestAnimationFrame(animate);
+  }
+  function syncMotion() {
+    window.cancelAnimationFrame(frame); frame = 0; then = 0; draw();
+    if (running && !document.hidden) frame = window.requestAnimationFrame(animate);
+  }
+  area.classList.add('wsoc-globe-enhanced');
+  if (window.ResizeObserver) { new ResizeObserver(resize).observe(area); }
+  else window.addEventListener('resize', resize);
+  resize(); syncMotion();
+  root.addEventListener('wsoc-motion-change', function (event) { running = !!(event.detail && event.detail.running); syncMotion(); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { window.cancelAnimationFrame(frame); frame = 0; then = 0; } else syncMotion();
+  });
+})();
+</script>
+
+<script>
+/* Text-only view: same content, flat layout; the student's choice persists. */
+(function () {
+  'use strict';
+  var root = document.getElementById('wsoc-m2');
+  var button = root && root.querySelector('#wsoc-m2-view-toggle');
+  if (!root || !button) return;
+  var stored = null;
+  try { stored = window.localStorage.getItem('cit279m2-textonly'); } catch (e) {}
+  function apply(on) {
+    root.classList.toggle('wsoc-text-only', on);
+    button.setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  button.hidden = false;
+  apply(stored === 'on');
+  button.addEventListener('click', function () {
+    var on = !root.classList.contains('wsoc-text-only');
+    try { window.localStorage.setItem('cit279m2-textonly', on ? 'on' : 'off'); } catch (e) {}
+    apply(on);
+  });
+})();
+</script>
+</body>
+</html>
