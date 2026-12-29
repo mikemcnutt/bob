@@ -1017,7 +1017,7 @@
       </div>
 
       <div>
-        <p class="cit6-lead">This module provides an in-depth exploration of critical network security and management concepts, focusing on firewalls, enterprise network topologies, virtual LANs (VLANs), and troubleshooting techniques for routing and VLANs. You will learn how firewalls protect networks from unauthorized access, understand the design principles behind enterprise network topologies, and gain practical knowledge in configuring and managing VLANs. The module also covers troubleshooting strategies to resolve routing and VLAN issues, ensuring optimal network performance and security. By the end of this module, you will have the skills needed to design, secure, and troubleshoot complex enterprise networks.</p>
+        <p class="cit6-lead">This module provides an in-depth exploration of critical network security and management concepts, focusing on firewalls, enterprise network topologies, virtual LANs (VLANs), network address translation (NAT), and troubleshooting techniques for routing and VLANs. You will learn how firewalls protect networks from unauthorized access, understand the design principles behind enterprise network topologies, and gain practical knowledge in configuring and managing VLANs, and learn how NAT lets many private addresses share a public address at the network edge. The module also covers troubleshooting strategies to resolve routing and VLAN issues, ensuring optimal network performance and security. By the end of this module, you will have the skills needed to design, secure, and troubleshoot complex enterprise networks.</p>
       </div>
 
       <div class="cit6-panel cit6-command-center">
@@ -1043,7 +1043,7 @@
       <div>
 <span class="cit6-eyebrow" aria-hidden="true">Why It Matters</span>
         <h2 data-part="cit6-concepts-title" id="cit6-concepts-title">Why It Matters</h2>
-        <p class="cit6-lead">In today’s digital landscape, securing and managing enterprise networks is more challenging and crucial than ever. Firewalls serve as the first line of defense against cyber threats, making their proper configuration and management essential for any organization. Understanding enterprise network topologies is key to designing scalable and efficient networks that meet the needs of large organizations. Virtual LANs (VLANs) enable network segmentation, which improves performance, enhances security, and simplifies network management. However, the complexity of these technologies requires a deep understanding of how to troubleshoot routing and VLAN issues effectively. Mastery of these concepts is vital for network engineers and administrators responsible for maintaining robust and secure networks.</p>
+        <p class="cit6-lead">In today’s digital landscape, securing and managing enterprise networks is more challenging and crucial than ever. Firewalls serve as the first line of defense against cyber threats, making their proper configuration and management essential for any organization. Understanding enterprise network topologies is key to designing scalable and efficient networks that meet the needs of large organizations. Virtual LANs (VLANs) enable network segmentation, which improves performance, enhances security, and simplifies network management. Network address translation (NAT) lets an entire private network reach the internet through one or a few public addresses, conserving IPv4 space and hiding internal addressing. However, the complexity of these technologies requires a deep understanding of how to troubleshoot routing and VLAN issues effectively. Mastery of these concepts is vital for network engineers and administrators responsible for maintaining robust and secure networks.</p>
       </div>
 
       <div class="cit6-panel">
@@ -1111,7 +1111,7 @@
 </div>
 <h4>Will it ping? Predict, then check</h4>
 <div class="cards6"></div>
-<article><h4>How to read the results</h4><p>A VLAN is a broadcast domain: each access port belongs to one VLAN, and the switch forwards traffic only within that VLAN.</p><ul><li>Same VLAN, same subnet: local switching, no router needed — the trunk can even be down.</li><li>Different VLANs: the frame is tagged on trunk U1 to R1, routed between subinterfaces, and sent back tagged with the destination VLAN. This assumes no firewall rules or access lists restrict it.</li><li>A workstation plugged into a port assigned to the wrong VLAN cannot reach its own subnet's gateway or coworkers, even though its address looks correct.</li><li>Prediction checks: same-VLAN ping with trunk unplugged (works); Accounting to IT with routing on (works); VLAN 30 missing from trunk (fails); Accounting computer on a VLAN 10 port (fails until reassigned).</li><li>If a VLAN is missing from the trunk's allowed list, that network cannot reach its gateway at all.</li></ul></article>
+<article><h4>How to read the results</h4><p>A VLAN is a broadcast domain: each access port belongs to one VLAN, and the switch forwards traffic only within that VLAN.</p><ul><li>Same VLAN, same subnet: local switching, no router needed — the trunk can even be down.</li><li>Different VLANs: the frame is tagged on trunk U1 to R1, routed between subinterfaces, and sent back tagged with the destination VLAN. This assumes no firewall rules or access lists restrict it.</li><li>A workstation plugged into a port assigned to the wrong VLAN cannot reach its own subnet's gateway or coworkers, even though its address looks correct.</li><li>Prediction checks: same-VLAN ping with trunk unplugged (works); Accounting to IT with routing on (works); VLAN 30 missing from trunk (fails); Accounting computer on a VLAN 10 port (fails until reassigned); outbound browsing through NAT/PAT works, unsolicited inbound to a private address fails.</li><li>If a VLAN is missing from the trunk's allowed list, that network cannot reach its gateway at all.</li></ul></article>
 </section>
     </section>
 
@@ -1128,6 +1128,7 @@
           <li><span class="cit6-dot" aria-hidden="true"></span><span>Understand and configure firewalls to protect networks from external and internal threats.</span></li>
           <li><span class="cit6-dot" aria-hidden="true"></span><span>Design and implement enterprise network topologies that support scalability, performance, and security.</span></li>
           <li><span class="cit6-dot" aria-hidden="true"></span><span>Configure and manage virtual LANs (VLANs) to segment network traffic and enhance network efficiency.</span></li>
+          <li><span class="cit6-dot" aria-hidden="true"></span><span>Explain how NAT and PAT translate private addresses to public addresses, and why inbound connections need an existing mapping or port forwarding.</span></li>
           <li><span class="cit6-dot" aria-hidden="true"></span><span>Troubleshoot routing issues and resolve VLAN configuration problems to ensure seamless network operation.</span></li>
           <li><span class="cit6-dot" aria-hidden="true"></span><span>Apply best practices for integrating firewalls, VLANs, and routing protocols within complex enterprise networks.</span></li>
         </ul>
@@ -1251,7 +1252,8 @@ const cards=[
  ['Two Administration workstations, both on VLAN 10. The trunk to the router is unplugged.',true,'Yes. Same VLAN means local switching — the switch never needs the trunk or router.'],
  ['An Accounting workstation pings an IT workstation. Trunk carries VLANs 10, 20, 30, 40 and inter-VLAN routing is on.',true,'Yes. Traffic rides the trunk to R1 tagged VLAN 20 and returns tagged VLAN 30.'],
  ['Same Accounting-to-IT ping, but VLAN 30 was removed from the trunk allowed list.',false,'No. IT cannot reach its gateway over the trunk, so the reply never gets back.'],
- ['An Accounting computer (192.168.20.17) is plugged into a port assigned to VLAN 10. It pings an Accounting coworker.',false,'No. Its address belongs to VLAN 20 but the port puts it in VLAN 10, so it cannot reach its subnet or gateway. Reassign the port to VLAN 20.']];
+ ['An Accounting computer (192.168.20.17) is plugged into a port assigned to VLAN 10. It pings an Accounting coworker.',false,'No. Its address belongs to VLAN 20 but the port puts it in VLAN 10, so it cannot reach its subnet or gateway. Reassign the port to VLAN 20.'],
+ ['A workstation at 192.168.10.11 browses a website. The office has one public address, 203.0.113.5. A stranger on the internet then tries to connect directly to 192.168.10.11.',false,'Browsing works: NAT/PAT rewrites the source to 203.0.113.5 with a unique port and maps the reply back. The direct inbound attempt fails — 192.168.10.11 is private and unroutable on the internet, and no mapping exists for unsolicited traffic without port forwarding.']];
 const wrap=g('.cards6');
 cards.forEach(([q,answer,why],i)=>{
  const card=document.createElement('fieldset');card.className='card6';
