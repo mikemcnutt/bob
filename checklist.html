@@ -50,7 +50,7 @@ background-image:linear-gradient(rgba(120,170,230,.22) 1px,transparent 1px);back
 <div class="m7-stage" id="m7-stage" style="max-width:360px" aria-hidden="true">
 <div class="m7-cols" id="m7-cols"><div>Article 1</div><div>Article 2</div><div>Article 3</div></div>
 </div>
-<p id="m7-demo-note">Below 600px: one column. 600–899px: two columns (tablet). 900px and up: three columns (desktop).</p>
+<p id="m7-demo-note">Below 600px: one column. 600–899px: two columns (tablet). 900px and up: three columns (desktop). On a narrow screen the demo stage is scaled to fit; the slider value is the simulated width.</p>
 </div>
 </div>
 <section id="m7-section-overview" class="m7-panel" aria-labelledby="m7-h-overview"><h2 id=m7-h-overview tabindex=-1>Module Overview</h2>
@@ -105,7 +105,7 @@ update();
 const slider=root.querySelector('#m7-width'),stage=root.querySelector('#m7-stage'),
  cols=root.querySelector('#m7-cols'),label=root.querySelector('#m7-width-label');
 function demo(){
- const w=+slider.value;stage.style.maxWidth=w+'px';
+ const w=+slider.value;stage.style.maxWidth='100%';stage.style.width=Math.round(32+(w-320)/780*68)+'%';
  const n=w<600?1:w<900?2:3;
  cols.style.gridTemplateColumns='repeat('+n+',1fr)';
  label.textContent=w+'px — '+(n===1?'phone':n===2?'tablet':'desktop')+', '+n+' column'+(n===1?'':'s');
