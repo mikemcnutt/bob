@@ -497,6 +497,8 @@
 .m8 .pg p:first-of-type::first-letter{font-family:'UnifrakturCook',cursive;font-size:2.6em;float:left;line-height:.85;padding-right:.12em;color:#8a1f1f}
 @media print{.m8 .scene,.m8 .overlay,.m8 .hint,.m8 .status,.m8 .pause,.m8 .lamp,.m8 .dust{display:none!important}.m8-article{display:block!important;background:#fff;color:#000}.m8{background:#fff}}
 @media (prefers-reduced-motion:reduce){.m8 *{animation:none!important;transition:none!important}}
+.m8 .row{overflow:hidden}
+.m8 .wall{overflow:hidden}
 </style>
 </head>
 <body>
@@ -600,7 +602,7 @@
     BOOKS.forEach(function (bk, r) {
       var row = document.createElement('div'); row.className = 'row'; wall.appendChild(row);
       var rng = mulberry(11 + r * 7), rnd = function (a, b) { return Math.floor(a + rng() * (b - a + 1)); };
-      var avail = Math.floor((row.clientWidth - 12) * .98), maxH = row.clientHeight - 10, tot = 0, placed = false;
+      var avail = Math.floor((row.clientWidth - 12) * .90), maxH = row.clientHeight - 10, tot = 0, placed = false;
       var pend = PF[r].slice(0, small ? 1 : 2).map(function (f, k) { return { f: f, p: PROPS[PICK[r][k]], done: false }; });
       while (true) {
         if (!placed && tot >= avail * frac[r]) { row.appendChild(special(bk)); tot += (small ? 44 : 58) + 2; placed = true; continue; }
