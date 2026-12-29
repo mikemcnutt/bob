@@ -406,11 +406,13 @@
 @keyframes m14BulbChase{from{background-position:top 2px left 0,bottom 2px left 0,0 0}to{background-position:top 2px left 20px,bottom 2px left -20px,0 0}}
 .m14.m14-textonly{min-height:0!important;padding-bottom:1.5em}
 @media (prefers-reduced-motion:reduce){.m14 .marquee-heading{animation:none!important}}
+.m14.m14-paused .marquee-heading,.m14.m14-paused .m14-steam i{animation:none!important}
+.m14.m14-paused .m14-curtain,.m14.m14-paused .movie-title{transition:none!important}
 </style>
 </head>
 <body>
   <main class="m14" id="advanced-css-theater" aria-labelledby="main-title">
-    <h1 id="main-title">Module 14 - Advanced CSS Theater</h1><div class="m14-tools"><button type="button" id="m14Text" aria-pressed="false" hidden>Text-only view</button></div>
+    <h1 id="main-title">Module 14 - Advanced CSS Theater</h1><div class="m14-tools"><button type="button" id="m14Text" aria-pressed="false" hidden>Text-only view</button><button type="button" id="m14Pause" aria-pressed="false" hidden>Pause animations</button></div>
     <h2 class="marquee-heading is-current" id="now-showing">Now Showing</h2>
     <div class="marquee-wrapper" id="current-posters" role="navigation" aria-labelledby="now-showing">
       <button class="movie-title poster-overview" type="button" data-section="overview" aria-pressed="false">
@@ -779,12 +781,25 @@
     var start=false;try{start=localStorage.getItem('m14-text')==='1'}catch(e){}
     if(start)textOnly(true);
     tb.addEventListener('click',function(){textOnly(tb.getAttribute('aria-pressed')!=='true')});
+
+    var pb=document.getElementById('m14Pause');
+    function setPaused(on){
+      root.classList.toggle('m14-paused',on);
+      pb.setAttribute('aria-pressed',String(on));
+      pb.textContent=on?'Resume animations':'Pause animations';
+      try{localStorage.setItem('m14-paused',on?'1':'0')}catch(e){}
+    }
+    pb.hidden=false;
+    var pstart=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{var saved=localStorage.getItem('m14-paused');if(saved!==null)pstart=saved==='1'}catch(e){}
+    setPaused(pstart);
+    pb.addEventListener('click',function(){setPaused(pb.getAttribute('aria-pressed')!=='true')});
     // Curtain reveal on poster select
     var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     root.querySelectorAll('[data-section]').forEach(function(b){
       b.addEventListener('click',function(){
         try{localStorage.setItem('m14-section',b.dataset.section)}catch(e){}
-        if(reduced)return;
+        if(reduced||root.classList.contains('m14-paused'))return;
         root.classList.add('m14-curtains-closed');
         setTimeout(function(){root.classList.remove('m14-curtains-closed')},950);
       });
