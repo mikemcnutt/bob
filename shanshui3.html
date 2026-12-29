@@ -527,14 +527,14 @@
 @keyframes m11Mist{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 .m11-lantern{position:absolute;right:12%;bottom:26%;width:120px;height:120px;z-index:7;pointer-events:none;background:radial-gradient(circle,rgba(255,190,80,.55),rgba(255,160,60,0) 70%);animation:m11Lantern 3.4s ease-in-out infinite}
 @keyframes m11Lantern{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
-.m11 .dragon{animation:m11Bob 5s ease-in-out infinite}
+
 .m11 .girl{animation:m11Bob 6s ease-in-out infinite reverse}
 @keyframes m11Bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-6px)}}
 
 .m11 .textbox.active:not(.closing){animation:m11Unroll .45s cubic-bezier(.2,.8,.3,1)}
 @keyframes m11Unroll{from{transform:translateX(-50%) scaleY(.08);opacity:.4}to{transform:translateX(-50%) scaleY(1);opacity:1}}
-.m11.m11-still .m11-mist,.m11.m11-still .m11-lantern,.m11.m11-still .dragon,.m11.m11-still .girl{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.m11-mist,.m11-lantern,.m11 .dragon,.m11 .girl{animation:none!important}}
+.m11.m11-still .m11-mist,.m11.m11-still .m11-lantern,.m11.m11-still .girl{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.m11-mist,.m11-lantern,.m11 .girl{animation:none!important}}
 .m11-tree{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;animation:m11Sway 7s ease-in-out infinite alternate}
 .m11-tree1{clip-path:ellipse(13% 17% at 11% 56%);transform-origin:11% 72%}
 .m11-tree2{clip-path:ellipse(15% 20% at 68% 50%);transform-origin:68% 72%;animation-duration:8.5s;animation-delay:-2s}
