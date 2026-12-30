@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Module 9 – Creating Tables and Forms: The Greenhouse of Seasons</title>
+<!-- The Greenhouse of Seasons. Standalone file, or embed the .gh main + style + script in a
+     Blackboard Ultra HTML block; CSS is scoped under .gh and IDs are namespaced gh-.
+     Module 9 content (Creating Tables and Forms) in the Greenhouse of Seasons theme.
+     Articles are the no-JS/print default; JavaScript layers the greenhouse scene on top. -->
 <style>
 .gh{container-type:inline-size;max-width:1040px;margin:0 auto;color:#20301f;
   font:16px/1.65 Georgia,"Times New Roman",serif}
@@ -190,6 +194,31 @@
   .gh-seasons{background:none}
   .gh-seasons button::after{display:none}
 }
+
+/* --- Narrow screens (phone/tablet inside Blackboard) --- */
+.gh{max-width:min(1040px,100%);overflow-wrap:break-word}
+.gh-scene{width:100%}
+.gh-seasons{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+@container (max-width:700px){
+  .gh{font-size:15px}
+  .gh h1{font-size:1.45rem}
+  .gh-seasons{grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 6px 24px}
+  .gh-seasons button{min-height:58px;padding:8px}
+  .gh-seasons button .gh-season-name{font-size:.98rem}
+  .gh-seasons button .gh-season-sub{font-size:.82rem}
+  .gh-toolbar{justify-content:flex-start}
+  .gh-toolbar button{min-height:44px;padding:6px 12px}
+  .gh-bench{padding:16px 14px}
+  .gh-postcard{padding:16px 14px}
+  .gh-stamp{position:static;transform:none;margin:0 0 10px}
+}
+@container (max-width:380px){
+  .gh-seasons{grid-template-columns:1fr}
+  .gh h1{font-size:1.3rem}
+}
+.gh-postcard-show{min-height:46px;margin:14px 0 0;padding:8px 16px;border:2px solid var(--gh-accent);
+  border-radius:999px;background:var(--gh-soft);color:var(--gh-ink);font-weight:700}
+@media print{.gh-postcard-show{display:none!important}}
 </style>
 </head>
 <body>
@@ -283,7 +312,7 @@
 
   <section class="gh-postcard" id="gh-postcard" aria-labelledby="gh-postcard-h" hidden>
     <div class="gh-stamp" aria-hidden="true">GREENHOUSE<br>POST<br>✿</div>
-    <h2 id="gh-postcard-h">A year in the greenhouse</h2>
+    <h2 id="gh-postcard-h" tabindex="-1">A year in the greenhouse</h2>
     <p>You have visited all four seasons of this module:</p>
     <ul>
       <li>✓ Spring — Module Overview</li>
@@ -294,6 +323,7 @@
     <p>The cat slept through all of it. Time to start the activities.</p>
     <button type="button" id="gh-postcard-close">Put the postcard away</button>
   </section>
+  <button type="button" class="gh-postcard-show" id="gh-postcard-show" hidden>Show the postcard again</button>
 
   <p class="gh-note" id="gh-note" hidden>Use the season buttons (or arrow keys) to move between sections.
      Motion can be paused, and Text only shows all four sections together.</p>
@@ -347,9 +377,11 @@
   function checkPostcard(){
     var all=seasons.every(function(x){return viewed[x];});
     var card=document.getElementById('gh-postcard');
+
     if(all&&!postcardDismissed&&card.hidden){
       card.hidden=false;
       if(!postcardShown){postcardShown=true;
+        document.getElementById('gh-postcard-show').hidden=true;
         setTimeout(function(){say('All four seasons viewed. A postcard, A year in the greenhouse, is shown below the reading bench.');},600);}
     }
   }
@@ -390,11 +422,21 @@
   document.getElementById('gh-postcard-close').addEventListener('click',function(){
     postcardDismissed=true; save();
     document.getElementById('gh-postcard').hidden=true;
-    say('Postcard put away.');
-    var cur=buttons[seasons.indexOf(root.getAttribute('data-season')||'spring')];
-    (plain?document.getElementById('gh-mode'):cur).focus();
+    var showBtn=document.getElementById('gh-postcard-show');
+    showBtn.hidden=false;
+    say('Postcard put away. A Show the postcard again button is below the reading bench.');
+    showBtn.focus();
+  });
+  document.getElementById('gh-postcard-show').addEventListener('click',function(){
+    postcardDismissed=false; save();
+    document.getElementById('gh-postcard').hidden=false;
+    this.hidden=true;
+    say('Postcard shown below the reading bench.');
+    document.getElementById('gh-postcard-h').focus({preventScroll:false});
   });
   display(); checkPostcard();
+  if(seasons.every(function(x){return viewed[x];})&&document.getElementById('gh-postcard').hidden)
+    document.getElementById('gh-postcard-show').hidden=false;
 })();
 </script>
 </body>
