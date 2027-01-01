@@ -1,0 +1,441 @@
+<div id="cit155-table-practice">
+<style>
+#cit155-table-practice{--bg:#0a0f1c;--line:rgba(148,163,184,.28);--text:#f8fafc;--muted:#cbd5e1;--html:#fb923c;--css:#38bdf8;--js:#facc15;--green:#34d399;--focus:#fde047;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,'Segoe UI',Arial,sans-serif;container-type:inline-size;max-width:1120px;margin:0 auto;padding:1rem;font-family:var(--sans);color:var(--text);line-height:1.55;background:var(--bg) radial-gradient(ellipse at 20% 0%,#172554 0%,transparent 55%),radial-gradient(ellipse at 90% 30%,#1e1b4b 0%,transparent 50%);border-radius:16px}
+#cit155-table-practice,#cit155-table-practice *{box-sizing:border-box}
+#cit155-table-practice [hidden]{display:none!important}
+#cit155-table-practice a{color:#7dd3fc;text-underline-offset:.18em}
+#cit155-table-practice button:focus-visible,#cit155-table-practice input:focus-visible,#cit155-table-practice td:focus-visible,#cit155-table-practice th:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+#cit155-table-practice .tp-window{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(10,15,28,.92)}
+#cit155-table-practice .tp-titlebar{display:flex;align-items:flex-end;gap:1rem;padding:.6rem 1rem 0;background:#060a14;border-bottom:1px solid var(--line)}
+#cit155-table-practice .tp-dots{display:flex;gap:.45rem;padding-bottom:.85rem}
+#cit155-table-practice .tp-dots i{width:.75rem;height:.75rem;border-radius:50%;display:block}
+#cit155-table-practice .tp-dots i:nth-child(1){background:#fb7185}
+#cit155-table-practice .tp-dots i:nth-child(2){background:var(--js)}
+#cit155-table-practice .tp-dots i:nth-child(3){background:var(--green)}
+#cit155-table-practice .tp-tab{font:500 .85rem var(--mono);padding:.55rem 1rem;color:#fff;background:var(--bg);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:inset 0 2px 0 var(--html)}
+#cit155-table-practice .tp-tab .ext{color:var(--html)}
+#cit155-table-practice header{padding:clamp(1.25rem,4cqw,2.5rem);border-bottom:1px solid var(--line)}
+#cit155-table-practice .tp-course{margin:0 0 .75rem;font:700 .9rem var(--mono);color:var(--green)}
+#cit155-table-practice h1{margin:0;font-size:clamp(1.9rem,5cqw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+#cit155-table-practice .tp-lead{max-width:42rem;margin:1rem 0 0;color:var(--muted);font-size:1.05rem}
+#cit155-table-practice .tp-display{padding:.75rem clamp(1rem,3cqw,2rem) 0}
+#cit155-table-practice .tp-display button,#cit155-table-practice .tp-btn{font:inherit;font-weight:700;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--line);background:rgba(56,189,248,.12);color:#fff;cursor:pointer;min-height:44px}
+#cit155-table-practice .tp-btn:hover{background:rgba(56,189,248,.25)}
+#cit155-table-practice .tp-btn[disabled]{opacity:.45;cursor:not-allowed}
+#cit155-table-practice main{padding:clamp(1rem,3cqw,2rem)}
+#cit155-table-practice h2{margin:0 0 .75rem;font-size:clamp(1.35rem,3cqw,1.9rem);letter-spacing:-.02em}
+#cit155-table-practice h3{margin:1.25rem 0 .5rem;font-size:1.12rem}
+#cit155-table-practice p{margin:0 0 .95rem;color:var(--muted)}
+#cit155-table-practice strong{color:#fff}
+#cit155-table-practice code{font-family:var(--mono);color:var(--js);font-size:.92em}
+#cit155-table-practice .tp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:1rem;margin:1rem 0 2rem}
+#cit155-table-practice .tp-card{border:1px solid var(--line);border-radius:14px;background:rgba(6,10,20,.7);padding:1rem}
+#cit155-table-practice .tp-card h3{margin-top:0;color:var(--css)}
+#cit155-table-practice .tp-mini{border-collapse:collapse;margin:.5rem 0;font-size:.9rem}
+#cit155-table-practice .tp-mini caption{text-align:left;font-weight:700;color:#fff;padding-bottom:.35rem}
+#cit155-table-practice .tp-mini th,#cit155-table-practice .tp-mini td{border:1px solid var(--line);padding:.35rem .6rem;color:var(--text)!important;background:rgba(56,189,248,.08)}
+#cit155-table-practice .tp-mini th{background:rgba(251,146,60,.22)}
+#cit155-table-practice .tp-bench{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.25rem;align-items:start}
+@container (max-width:820px){#cit155-table-practice .tp-bench{grid-template-columns:1fr}}
+#cit155-table-practice .tp-pane{border:1px solid var(--line);border-radius:14px;background:rgba(6,10,20,.7);overflow:hidden}
+#cit155-table-practice .tp-pane-head{padding:.7rem 1rem;border-bottom:1px solid var(--line);background:rgba(56,189,248,.12);font:700 .85rem var(--mono);color:#fff}
+#cit155-table-practice .tp-pane-body{padding:1rem}
+#cit155-table-practice .tp-tablewrap{overflow-x:auto}
+#cit155-table-practice table.tp-grid{border-collapse:collapse;width:100%;min-width:320px}
+#cit155-table-practice table.tp-grid caption{text-align:left;font-weight:700;color:#fff;padding-bottom:.5rem}
+#cit155-table-practice table.tp-grid th,#cit155-table-practice table.tp-grid td{border:1px solid var(--line);padding:.6rem .7rem;color:var(--text)!important;background:rgba(56,189,248,.06);cursor:pointer;min-width:4.5rem}
+#cit155-table-practice table.tp-grid th{background:rgba(251,146,60,.22);font-weight:700}
+#cit155-table-practice table.tp-grid .tp-sel{background:rgba(253,224,71,.28)!important;box-shadow:inset 0 0 0 2px var(--focus)}
+#cit155-table-practice .tp-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+#cit155-table-practice .tp-field{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.6rem 0}
+#cit155-table-practice .tp-field label{font-weight:700;color:#fff}
+#cit155-table-practice .tp-field input{font:inherit;padding:.55rem .7rem;border-radius:8px;border:1px solid var(--line);background:#060a14;color:#fff;min-height:44px;flex:1 1 12rem}
+#cit155-table-practice pre.tp-code{margin:0;padding:1rem;overflow-x:auto;font:500 .85rem/1.65 var(--mono);color:#e2e8f0;background:#060a14;white-space:pre}
+#cit155-table-practice .tp-challenges{margin-top:2rem}
+#cit155-table-practice .tp-challenge{border:1px solid var(--line);border-radius:14px;background:rgba(6,10,20,.7);padding:1rem;margin:0 0 1rem}
+#cit155-table-practice .tp-challenge h3{margin-top:0}
+#cit155-table-practice .tp-feedback{margin:.6rem 0 0;font-weight:700;color:var(--muted)}
+#cit155-table-practice .tp-feedback.tp-pass{color:var(--green)}
+#cit155-table-practice .tp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#cit155-table-practice.tp-textonly{background:#fff;color:#111}
+#cit155-table-practice.tp-textonly .tp-window,#cit155-table-practice.tp-textonly .tp-card,#cit155-table-practice.tp-textonly .tp-pane,#cit155-table-practice.tp-textonly .tp-challenge{background:#fff;border-color:#999}
+#cit155-table-practice.tp-textonly p,#cit155-table-practice.tp-textonly .tp-lead{color:#222}
+#cit155-table-practice.tp-textonly strong,#cit155-table-practice.tp-textonly h1,#cit155-table-practice.tp-textonly h2,#cit155-table-practice.tp-textonly h3{color:#111}
+#cit155-table-practice.tp-textonly code{color:#7a3b00}
+#cit155-table-practice.tp-textonly .tp-titlebar,#cit155-table-practice.tp-textonly .tp-pane-head{background:#eee;color:#111}
+#cit155-table-practice.tp-textonly table.tp-grid th,#cit155-table-practice.tp-textonly table.tp-grid td,#cit155-table-practice.tp-textonly .tp-mini th,#cit155-table-practice.tp-textonly .tp-mini td{color:#111!important;background:#fff!important;border:1px solid #666!important}
+#cit155-table-practice.tp-textonly table.tp-grid caption,#cit155-table-practice.tp-textonly .tp-mini caption{color:#111}
+#cit155-table-practice.tp-textonly pre.tp-code{background:#f4f4f4;color:#111}
+#cit155-table-practice.tp-textonly .tp-btn,#cit155-table-practice.tp-textonly .tp-display button{background:#fff;color:#111;border-color:#666}
+#cit155-table-practice.tp-textonly .tp-field label{color:#111}
+#cit155-table-practice.tp-textonly .tp-field input{background:#fff;color:#111;border-color:#666}
+@media (prefers-reduced-motion:reduce){#cit155-table-practice *{transition:none!important;animation:none!important}}
+@media (forced-colors:active){
+#cit155-table-practice .tp-window,#cit155-table-practice .tp-card,#cit155-table-practice .tp-pane,#cit155-table-practice .tp-challenge{border:1px solid CanvasText}
+#cit155-table-practice table.tp-grid .tp-sel{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important}
+}
+@media print{
+#cit155-table-practice{background:#fff;color:#000}
+#cit155-table-practice .tp-display,#cit155-table-practice .tp-controls,#cit155-table-practice .tp-field{display:none!important}
+#cit155-table-practice p,#cit155-table-practice strong{color:#000}
+}
+</style>
+<div class="tp-window">
+<div class="tp-titlebar" aria-hidden="true"><div class="tp-dots"><i></i><i></i><i></i></div><div class="tp-tab">table-practice<span class="ext">.html</span></div></div>
+<header>
+<p class="tp-course">CIT 155 · Module 9 · Creating Tables and Forms</p>
+<h1>Table Practice Bench</h1>
+<p class="tp-lead">Tables organize related information into rows and columns. Read the four short ideas below, then build and reshape a real table on the practice bench — the HTML code updates live as you work, so you can see exactly what each change does.</p>
+</header>
+<div class="tp-display"><button type="button" id="tp-mode" hidden>Text only</button></div>
+<main>
+<section aria-labelledby="tp-ideas-h">
+<h2 id="tp-ideas-h">The four ideas</h2>
+<div class="tp-cards">
+<div class="tp-card">
+<h3>Rows</h3>
+<p>A row is one horizontal line of cells, written with <code>&lt;tr&gt;</code>. Each row usually holds one record — one class, one product, one day.</p>
+<table class="tp-mini"><caption>One row per day</caption>
+<tr><th scope="col">Day</th><th scope="col">Room</th></tr>
+<tr><td>Monday</td><td>A308</td></tr>
+<tr><td>Wednesday</td><td>A308</td></tr></table>
+</div>
+<div class="tp-card">
+<h3>Columns</h3>
+<p>A column is one vertical line of cells. Header cells (<code>&lt;th scope="col"&gt;</code>) name each column so readers — and screen readers — know what the values below mean.</p>
+<table class="tp-mini"><caption>Columns named by headers</caption>
+<tr><th scope="col">Item</th><th scope="col">Price</th></tr>
+<tr><td>Notebook</td><td>$4</td></tr>
+<tr><td>Pencil</td><td>$1</td></tr></table>
+</div>
+<div class="tp-card">
+<h3>colspan — merge across</h3>
+<p><code>colspan="2"</code> makes one cell stretch across two columns. Use it for a title or a value that belongs to several columns at once.</p>
+<table class="tp-mini"><caption>A title spanning both columns</caption>
+<tr><th scope="col" colspan="2">Class Schedule</th></tr>
+<tr><td>Monday</td><td>9:00 AM</td></tr>
+<tr><td>Wednesday</td><td>9:00 AM</td></tr></table>
+</div>
+<div class="tp-card">
+<h3>rowspan — merge down</h3>
+<p><code>rowspan="2"</code> makes one cell stretch down two rows. Use it when the same value applies to several rows, like one room for two class days.</p>
+<table class="tp-mini"><caption>One room for two days</caption>
+<tr><th scope="col">Day</th><th scope="col">Room</th></tr>
+<tr><td>Monday</td><td rowspan="2">A308</td></tr>
+<tr><td>Wednesday</td></tr></table>
+</div>
+</div>
+<p><strong>Accessibility note:</strong> give every table a <code>&lt;caption&gt;</code> that says what it contains, and mark header cells with <code>&lt;th&gt;</code> and a <code>scope</code>. That is how a screen reader announces “Room: A308” instead of reading bare values with no context.</p>
+</section>
+
+<section aria-labelledby="tp-bench-h">
+<h2 id="tp-bench-h">Practice bench</h2>
+<p id="tp-how">Select a cell by clicking it or tabbing to it. Arrow keys move between cells. To change a cell's text, select the cell and type in the “Selected cell text” field below the table (or double-click the cell, or press Enter or F2 while it is selected). To select a block of cells for merging, turn on Multi-select below the table and then click the far corner cell — or hold Shift and click, or hold Shift with the arrow keys. Every action is also a button below the table.</p>
+<div class="tp-bench">
+<div class="tp-pane">
+<div class="tp-pane-head">preview — your table</div>
+<div class="tp-pane-body">
+<div class="tp-tablewrap" id="tp-tablewrap">
+<table class="tp-grid" id="tp-table">
+<caption>Class Schedule</caption>
+<tr><th scope="col">Day</th><th scope="col">Time</th><th scope="col">Room</th></tr>
+<tr><td>Monday</td><td>9:00 AM</td><td>A308</td></tr>
+<tr><td>Wednesday</td><td>9:00 AM</td><td>A308</td></tr>
+<tr><td>Friday</td><td>10:00 AM</td><td>Lab B</td></tr>
+</table>
+</div>
+<div class="tp-field">
+<label for="tp-cell-text">Selected cell text</label>
+<input id="tp-cell-text" type="text" autocomplete="off">
+</div>
+<div class="tp-field">
+<label for="tp-caption-text">Table caption</label>
+<input id="tp-caption-text" type="text" value="Class Schedule" autocomplete="off">
+</div>
+<div class="tp-controls" role="group" aria-label="Table editing tools">
+<button type="button" class="tp-btn" id="tp-edit-cell">Edit selected cell</button>
+<button type="button" class="tp-btn" id="tp-add-row">Add row below</button>
+<button type="button" class="tp-btn" id="tp-add-col">Add column right</button>
+<button type="button" class="tp-btn" id="tp-del-row">Delete row</button>
+<button type="button" class="tp-btn" id="tp-del-col">Delete column</button>
+<button type="button" class="tp-btn" id="tp-multiselect" aria-pressed="false">Multi-select: off</button>
+<button type="button" class="tp-btn" id="tp-merge">Merge selected cells</button>
+<button type="button" class="tp-btn" id="tp-split">Split merged cell</button>
+<button type="button" class="tp-btn" id="tp-header">Toggle header cell</button>
+<button type="button" class="tp-btn" id="tp-first-col-headers">Make first column headers</button>
+<button type="button" class="tp-btn" id="tp-reset">Reset table</button>
+</div>
+<p class="tp-feedback" id="tp-status">Starter table loaded: 4 rows, 3 columns.</p>
+</div>
+</div>
+<div>
+<div class="tp-pane">
+<div class="tp-pane-head">table.css — starter style</div>
+<pre class="tp-code" id="tp-code-css" tabindex="0" role="region" aria-label="CSS starter style for your table">table {
+  border-collapse: collapse;
+}
+caption {
+  font-weight: bold;
+  text-align: left;
+  padding-bottom: 0.5rem;
+}
+th, td {
+  border: 1px solid #666;
+  padding: 0.5rem 0.75rem;
+}
+th {
+  background-color: #e8eef7;
+}</pre>
+<div class="tp-pane-body">
+<p>This is a starter style for your own page — it is what gives a table its borders and header shading. The preview uses this page's theme colors instead.</p>
+<button type="button" class="tp-btn" id="tp-copy-css">Copy the CSS</button>
+</div>
+</div>
+<div class="tp-pane" style="margin-top:1.25rem">
+<div class="tp-pane-head">table.html — live HTML</div>
+<pre class="tp-code" id="tp-code" tabindex="0" role="region" aria-label="HTML code for your table"></pre>
+<div class="tp-pane-body">
+<button type="button" class="tp-btn" id="tp-copy">Copy the HTML</button>
+<p class="tp-feedback" id="tp-copy-status"></p>
+</div>
+</div>
+</div>
+</div>
+<noscript><p>The practice bench needs JavaScript to reshape the table. The four ideas above and the starter table are complete without it.</p></noscript>
+</section>
+
+<section class="tp-challenges" aria-labelledby="tp-ch-h">
+<h2 id="tp-ch-h">Challenges</h2>
+<p>Try each one on the bench, then check your work. <span id="tp-score">0 of 4 complete.</span></p>
+
+<div class="tp-challenge">
+<h3>Challenge 1 — Add a class day</h3>
+<p>Add one more row to the table so it has at least 5 rows, and type a day name into the new row's first cell.</p>
+<button type="button" class="tp-btn" data-check="1">Check challenge 1</button>
+<p class="tp-feedback" id="tp-fb-1"></p>
+</div>
+
+<div class="tp-challenge">
+<h3>Challenge 2 — Merge across with colspan</h3>
+<p>Select two or more cells side by side in the same row and merge them, so one cell spans across columns with <code>colspan</code>.</p>
+<button type="button" class="tp-btn" data-check="2">Check challenge 2</button>
+<p class="tp-feedback" id="tp-fb-2"></p>
+</div>
+
+<div class="tp-challenge">
+<h3>Challenge 3 — Merge down with rowspan</h3>
+<p>Monday and Wednesday meet in the same room. Select those two room cells, one above the other, and merge them so one cell spans down rows with <code>rowspan</code>.</p>
+<button type="button" class="tp-btn" data-check="3">Check challenge 3</button>
+<p class="tp-feedback" id="tp-fb-3"></p>
+</div>
+
+<div class="tp-challenge">
+<h3>Challenge 4 — Header cells for the days</h3>
+<p>Make each day name a header cell for its row: select a day cell, use “Toggle header cell,” and repeat until the first column uses <code>&lt;th scope="row"&gt;</code>.</p>
+<button type="button" class="tp-btn" data-check="4">Check challenge 4</button>
+<p class="tp-feedback" id="tp-fb-4"></p>
+</div>
+</section>
+<p class="tp-sr" id="tp-announce" role="status" aria-live="polite"></p>
+</main>
+</div>
+<script>
+(function(){
+var root=document.getElementById('cit155-table-practice');if(!root)return;
+var modeBtn=document.getElementById('tp-mode');modeBtn.hidden=false;
+var plain=false;try{plain=localStorage.getItem('cit155-tablepractice-view')==='text';}catch(e){}
+function applyMode(){root.classList.toggle('tp-textonly',plain);
+modeBtn.textContent=plain?'Show editor theme':'Text only';
+try{localStorage.setItem('cit155-tablepractice-view',plain?'text':'theme');}catch(e){}}
+modeBtn.addEventListener('click',function(){plain=!plain;applyMode();say(plain?'Text only view.':'Editor theme shown.');});
+applyMode();
+
+var announce=document.getElementById('tp-announce');
+function say(m){announce.textContent='';setTimeout(function(){announce.textContent=m;},40);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+var caption='Class Schedule',cells=[],rows=0,cols=0;
+var anchor={r:0,c:0},focusPos={r:0,c:0},multi=false;
+function starter(){
+caption='Class Schedule';rows=4;cols=3;cells=[];
+var data=[['Day','Time','Room'],['Monday','9:00 AM','A308'],['Wednesday','9:00 AM','A308'],['Friday','10:00 AM','Lab B']];
+data.forEach(function(row,r){row.forEach(function(t,c){cells.push({r:r,c:c,cs:1,rs:1,text:t,header:r===0});});});
+anchor={r:0,c:0};focusPos={r:0,c:0};
+document.getElementById('tp-caption-text').value=caption;
+}
+function cellAt(r,c){for(var i=0;i<cells.length;i++){var x=cells[i];
+if(r>=x.r&&r<x.r+x.rs&&c>=x.c&&c<x.c+x.cs)return x;}return null;}
+function selRange(){return{r1:Math.min(anchor.r,focusPos.r),r2:Math.max(anchor.r,focusPos.r),
+c1:Math.min(anchor.c,focusPos.c),c2:Math.max(anchor.c,focusPos.c)};}
+function inSel(x){var s=selRange();return x.r<=s.r2&&x.r+x.rs-1>=s.r1&&x.c<=s.c2&&x.c+x.cs-1>=s.c1;}
+
+function render(keepFocus){
+var wrap=document.getElementById('tp-tablewrap');
+var html='<table class="tp-grid" id="tp-table"><caption>'+esc(caption)+'</caption>';
+for(var r=0;r<rows;r++){html+='<tr>';
+for(var c=0;c<cols;c++){var x=cellAt(r,c);if(!x||x.r!==r||x.c!==c)continue;
+var tag=x.header?'th':'td';
+var scope=x.header?(x.r===0?' scope="col"':' scope="row"'):'';
+html+='<'+tag+scope+(x.cs>1?' colspan="'+x.cs+'"':'')+(x.rs>1?' rowspan="'+x.rs+'"':'')
++' tabindex="0" data-r="'+r+'" data-c="'+c+'"'+(inSel(x)?' class="tp-sel"':'')+'">'
++esc(x.text)+'</'+tag+'>';}
+html+='</tr>';}
+html+='</table>';
+wrap.innerHTML=html;
+var cur=cellAt(focusPos.r,focusPos.c);
+document.getElementById('tp-cell-text').value=cur?cur.text:'';
+document.getElementById('tp-code').textContent=codeText();
+var s=selRange();
+document.getElementById('tp-status').textContent='Table: '+rows+' rows, '+cols+' columns. Selected: row '+(s.r1+1)+(s.r2>s.r1?' to '+(s.r2+1):'')+', column '+(s.c1+1)+(s.c2>s.c1?' to '+(s.c2+1):'')+'.';
+if(keepFocus){var el=wrap.querySelector('[data-r="'+(cur?cur.r:0)+'"][data-c="'+(cur?cur.c:0)+'"]');if(el)el.focus();}
+}
+function codeText(){
+var out='<table>\n  <caption>'+esc(caption)+'</caption>\n';
+for(var r=0;r<rows;r++){out+='  <tr>\n';
+for(var c=0;c<cols;c++){var x=cellAt(r,c);if(!x||x.r!==r||x.c!==c)continue;
+var tag=x.header?'th':'td';
+out+='    <'+tag+(x.header?(x.r===0?' scope="col"':' scope="row"'):'')
++(x.cs>1?' colspan="'+x.cs+'"':'')+(x.rs>1?' rowspan="'+x.rs+'"':'')+'>'+esc(x.text)+'</'+tag+'>\n';}
+out+='  </tr>\n';}
+return out+'</table>';
+}
+
+var wrap=document.getElementById('tp-tablewrap');
+wrap.addEventListener('click',function(e){
+var el=e.target.closest?e.target.closest('td,th'):null;if(!el)return;
+var r=+el.getAttribute('data-r'),c=+el.getAttribute('data-c');
+if(e.shiftKey||multi){focusPos={r:r,c:c};}
+else{anchor={r:r,c:c};focusPos={r:r,c:c};}
+render(true);
+});
+wrap.addEventListener('keydown',function(e){
+var el=e.target.closest?e.target.closest('td,th'):null;if(!el)return;
+var r=focusPos.r,c=focusPos.c,moved=true;
+if(e.key==='ArrowDown')r=Math.min(rows-1,r+1);
+else if(e.key==='ArrowUp')r=Math.max(0,r-1);
+else if(e.key==='ArrowRight')c=Math.min(cols-1,c+1);
+else if(e.key==='ArrowLeft')c=Math.max(0,c-1);
+else if(e.key==='Enter'||e.key==='F2'){e.preventDefault();editSelected();return;}
+else moved=false;
+if(!moved)return;e.preventDefault();
+focusPos={r:r,c:c};
+if(!e.shiftKey)anchor={r:r,c:c};
+render(true);
+var cur=cellAt(r,c);
+say((cur?cur.text:'')+', row '+(r+1)+', column '+(c+1)+(e.shiftKey?'. Selection extended.':'.'));
+});
+
+function editSelected(){var inp=document.getElementById('tp-cell-text');
+inp.focus();inp.select();
+say('Editing selected cell. Type the new text; it appears in the table and the code as you type.');}
+document.getElementById('tp-edit-cell').addEventListener('click',editSelected);
+wrap.addEventListener('dblclick',function(e){
+var el=e.target.closest?e.target.closest('td,th'):null;if(!el)return;
+anchor={r:+el.getAttribute('data-r'),c:+el.getAttribute('data-c')};
+focusPos={r:anchor.r,c:anchor.c};render(false);editSelected();});
+document.getElementById('tp-cell-text').addEventListener('input',function(){
+var cur=cellAt(focusPos.r,focusPos.c);if(!cur)return;cur.text=this.value;render(false);});
+document.getElementById('tp-caption-text').addEventListener('input',function(){
+caption=this.value;render(false);});
+
+function insertRow(at){cells.forEach(function(x){
+if(x.r>=at)x.r++;else if(x.r+x.rs>at)x.rs++;});
+for(var c=0;c<cols;c++){if(!cellAt(at,c))cells.push({r:at,c:c,cs:1,rs:1,text:'',header:false});}
+rows++;}
+function insertCol(at){cells.forEach(function(x){
+if(x.c>=at)x.c++;else if(x.c+x.cs>at)x.cs++;});
+for(var r=0;r<rows;r++){if(!cellAt(r,at))cells.push({r:r,c:at,cs:1,rs:1,text:'',header:r===0});}
+cols++;}
+document.getElementById('tp-add-row').addEventListener('click',function(){
+insertRow(focusPos.r+1);focusPos.r++;anchor={r:focusPos.r,c:focusPos.c};
+render(true);say('Row added. The table now has '+rows+' rows.');});
+document.getElementById('tp-add-col').addEventListener('click',function(){
+insertCol(focusPos.c+1);focusPos.c++;anchor={r:focusPos.r,c:focusPos.c};
+render(true);say('Column added. The table now has '+cols+' columns.');});
+document.getElementById('tp-del-row').addEventListener('click',function(){
+if(rows<=1){say('The table needs at least one row.');return;}
+var at=focusPos.r;
+cells=cells.filter(function(x){return !(x.r===at&&x.rs===1);});
+cells.forEach(function(x){if(x.r>at)x.r--;else if(x.r<=at&&x.r+x.rs>at)x.rs--;});
+rows--;focusPos.r=Math.min(focusPos.r,rows-1);anchor={r:focusPos.r,c:focusPos.c};
+render(true);say('Row deleted. The table now has '+rows+' rows.');});
+document.getElementById('tp-del-col').addEventListener('click',function(){
+if(cols<=1){say('The table needs at least one column.');return;}
+var at=focusPos.c;
+cells=cells.filter(function(x){return !(x.c===at&&x.cs===1);});
+cells.forEach(function(x){if(x.c>at)x.c--;else if(x.c<=at&&x.c+x.cs>at)x.cs--;});
+cols--;focusPos.c=Math.min(focusPos.c,cols-1);anchor={r:focusPos.r,c:focusPos.c};
+render(true);say('Column deleted. The table now has '+cols+' columns.');});
+document.getElementById('tp-multiselect').addEventListener('click',function(){
+multi=!multi;this.setAttribute('aria-pressed',multi?'true':'false');
+this.textContent=multi?'Multi-select: on':'Multi-select: off';
+say(multi?'Multi-select on. Click another cell to extend the selection from the current cell.':'Multi-select off. Clicking a cell selects just that cell.');});
+document.getElementById('tp-first-col-headers').addEventListener('click',function(){
+cells.forEach(function(x){if(x.c===0&&x.r>0)x.header=true;});
+render(true);say('First column cells are now header cells, th with scope row.');});
+document.getElementById('tp-merge').addEventListener('click',function(){
+var s=selRange();
+if(s.r1===s.r2&&s.c1===s.c2){say('Select two or more cells first: Shift-click, or Shift with the arrow keys.');return;}
+var inside=cells.filter(function(x){return x.r<=s.r2&&x.r+x.rs-1>=s.r1&&x.c<=s.c2&&x.c+x.cs-1>=s.c1;});
+var partial=inside.some(function(x){return x.r<s.r1||x.r+x.rs-1>s.r2||x.c<s.c1||x.c+x.cs-1>s.c2;});
+if(partial){say('That selection cuts through an already merged cell. Split it first, or select the whole merged cell.');return;}
+var texts=[];inside.forEach(function(x){if(x.text&&texts.indexOf(x.text)<0)texts.push(x.text);});
+var header=inside.some(function(x){return x.header;});
+cells=cells.filter(function(x){return inside.indexOf(x)<0;});
+cells.push({r:s.r1,c:s.c1,cs:s.c2-s.c1+1,rs:s.r2-s.r1+1,text:texts.join(' '),header:header});
+anchor={r:s.r1,c:s.c1};focusPos={r:s.r1,c:s.c1};
+multi=false;var mb=document.getElementById('tp-multiselect');
+mb.setAttribute('aria-pressed','false');mb.textContent='Multi-select: off';
+render(true);
+say('Merged into one cell spanning '+(s.c2-s.c1+1)+' columns and '+(s.r2-s.r1+1)+' rows. Watch the code pane for colspan and rowspan.');});
+document.getElementById('tp-split').addEventListener('click',function(){
+var cur=cellAt(focusPos.r,focusPos.c);
+if(!cur||(cur.cs===1&&cur.rs===1)){say('The selected cell is not merged.');return;}
+cells=cells.filter(function(x){return x!==cur;});
+for(var r=cur.r;r<cur.r+cur.rs;r++)for(var c=cur.c;c<cur.c+cur.cs;c++)
+cells.push({r:r,c:c,cs:1,rs:1,text:(r===cur.r&&c===cur.c)?cur.text:'',header:cur.header&&r===0});
+anchor={r:cur.r,c:cur.c};focusPos={r:cur.r,c:cur.c};
+render(true);say('Cell split back into individual cells.');});
+document.getElementById('tp-header').addEventListener('click',function(){
+var cur=cellAt(focusPos.r,focusPos.c);if(!cur)return;
+cur.header=!cur.header;render(true);
+say(cur.header?'Cell is now a header cell, th with scope '+(cur.r===0?'col':'row')+'.':'Cell is now a data cell, td.');});
+document.getElementById('tp-reset').addEventListener('click',function(){
+starter();render(true);say('Table reset to the starter schedule.');});
+document.getElementById('tp-copy-css').addEventListener('click',function(){
+var st=document.getElementById('tp-copy-status');
+function done(){st.textContent='CSS copied. Paste it into your stylesheet.';say('CSS copied.');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(document.getElementById('tp-code-css').textContent).then(done,function(){st.textContent='Copy was blocked. Select the CSS above and copy it manually.';});}
+else{st.textContent='Select the CSS above and copy it manually.';}});
+document.getElementById('tp-copy').addEventListener('click',function(){
+var code=codeText(),st=document.getElementById('tp-copy-status');
+function done(){st.textContent='HTML copied. Paste it into your page and style it with CSS.';say('HTML copied.');}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,function(){st.textContent='Copy was blocked. Select the code above and copy it manually.';});}
+else{st.textContent='Select the code above and copy it manually.';}});
+
+var passed={};
+function check(n){
+var ok=false,msg='';
+if(n===1){ok=rows>=5&&cells.some(function(x){return x.c===0&&x.r>=4&&x.text.trim();});
+msg=ok?'Challenge 1 complete — new row added with a day in it.':'Not yet: add a row below one of the day rows, then type a day name in its first cell.';}
+if(n===2){ok=cells.some(function(x){return x.cs>=2;});
+msg=ok?'Challenge 2 complete — a cell now spans columns with colspan. Check the code pane.':'Not yet: select two cells side by side (Shift-click or Shift+Right arrow), then Merge selected cells.';}
+if(n===3){ok=cells.some(function(x){return x.rs>=2;});
+msg=ok?'Challenge 3 complete — a cell now spans rows with rowspan. Check the code pane.':'Not yet: select the two A308 room cells one above the other (Shift+Down arrow), then Merge selected cells.';}
+if(n===4){var firstCol=cells.filter(function(x){return x.c===0&&x.r>0;});
+ok=firstCol.length>0&&firstCol.every(function(x){return x.header;});
+msg=ok?'Challenge 4 complete — the day names are row headers now.':'Not yet: select each day name cell and use Toggle header cell until every day is a th.';}
+var fb=document.getElementById('tp-fb-'+n);
+fb.textContent=(ok?'✓ ':'')+msg;fb.classList.toggle('tp-pass',ok);
+passed[n]=ok;
+var count=[1,2,3,4].filter(function(i){return passed[i];}).length;
+document.getElementById('tp-score').textContent=count+' of 4 complete.';
+say(msg);
+}
+root.querySelectorAll('[data-check]').forEach(function(b){
+b.addEventListener('click',function(){check(+b.getAttribute('data-check'));});});
+
+starter();render(false);
+})();
+</script>
+</div>
